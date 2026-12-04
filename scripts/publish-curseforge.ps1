@@ -57,7 +57,7 @@ try {
         changelogType = 'markdown'
         displayName = $assetName
         releaseType = 'release'
-        relations = @{ projects = @(@{ slug = $config.requiredDependency; type = 'requiredDependency' }) }
+        relations = @{ projects = @($config.optionalDependencies | ForEach-Object { @{ slug = $_; type = 'optionalDependency' } }) }
     }
     if ($DryRun) {
         Write-Output "Validated $assetName for CurseForge project $($config.projectId), WoW Forever $gameVersion. No upload performed."

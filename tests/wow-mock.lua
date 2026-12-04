@@ -69,6 +69,9 @@ function methods:Hide() self:SetShown(false) end
 function methods:IsShown() return self.shown end
 function methods:SetSize(width, height) self.width, self.height = width, height end
 function methods:GetSize() return self.width, self.height end
+function methods:SetResizeBounds(minWidth, minHeight, maxWidth, maxHeight)
+  self.resizeBounds = {minWidth, minHeight, maxWidth, maxHeight}
+end
 function methods:SetWidth(width) self.width = width end
 function methods:GetWidth() return self.width end
 function methods:SetHeight(height) self.height = height end
@@ -84,9 +87,35 @@ function methods:GetFont() return "mock.ttf", 12, "" end
 function methods:SetText(text) self.text = text end
 function methods:GetText() return self.text or "" end
 function methods:SetFormattedText(format, ...) self:SetText(format:format(...)) end
-function methods:GetStringWidth() return #self:GetText() * 6 end
-methods.GetUnboundedStringWidth = methods.GetStringWidth
-function methods:GetStringHeight() return 12 end
+function wow.visibleText(text)
+  return (text:gsub("|H.-|h(.-)|h", "%1"))
+end
+local function lineWidth(line)
+  line = wow.visibleText(line)
+  local extra = 0
+  line = line:gsub("|T(.-)|t", function(tag)
+    extra = extra + (tonumber(tag:match(":(%d+)")) or 12)
+    return ""
+  end):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+  return #line * 6 + extra
+end
+function methods:GetUnboundedStringWidth()
+  local width = 0
+  for line in (self:GetText() .. "\n"):gmatch("(.-)\n") do width = math.max(width, lineWidth(line)) end
+  return width
+end
+methods.GetStringWidth = methods.GetUnboundedStringWidth
+function methods:SetWordWrap(value) self.wrap = value end
+function methods:SetMaxLines(value) self.maxLines = value end
+function methods:GetStringHeight()
+  local count = 0
+  for line in (self:GetText() .. "\n"):gmatch("(.-)\n") do
+    local lines = self.wrap and math.ceil(lineWidth(line) / math.max(1, self:GetWidth())) or 1
+    count = count + math.max(1, lines)
+  end
+  if self.maxLines and self.maxLines > 0 then count = math.min(count, self.maxLines) end
+  return math.max(1, count) * 12
+end
 function methods:SetVerticalScroll(value) self.scroll = value end
 function methods:GetVerticalScroll() return self.scroll end
 function methods:GetVerticalScrollRange() return 1000 end
@@ -106,9 +135,10 @@ function methods:SetMinMaxValues(minimum, maximum)
   self:SetValue(self.value or minimum)
 end
 
-local buttons = {}
+local buttons, eventFrames = {}, {}
 function CreateFrame(kind, name, parent, template)
   local frame = widget(name, parent)
+  eventFrames[#eventFrames + 1] = frame
   if name then _G[name] = frame end
   if template == "PortraitFrameTemplate" then
     frame.Bg = widget(nil, frame)
@@ -131,6 +161,12 @@ function wow.button(text)
     if button:GetText() == text then return button end
   end
   error("Missing button " .. text)
+end
+
+function wow.broadcast(event, ...)
+  for _, frame in ipairs(eventFrames) do
+    if frame.events[event] then frame:RunScript("OnEvent", event, ...) end
+  end
 end
 
 function wow.event(frame, event, ...)
@@ -180,6 +216,20 @@ function wow.equal(actual, expected, description)
   if actual ~= expected then
     error(description .. ": expected " .. tostring(expected) .. ", got " .. tostring(actual), 2)
   end
+end
+
+function wow.shoppingQuantity(plan, name)
+  for _, term in ipairs(wow.addon.AuctionatorSearchTerms(plan)) do
+    if term.searchString == name then return term.quantity end
+  end
+end
+
+function wow.shoppingSignature(plan)
+  local terms = {}
+  for _, term in ipairs(wow.addon.AuctionatorSearchTerms(plan)) do
+    terms[#terms + 1] = term.searchString .. "=" .. term.quantity
+  end
+  return table.concat(terms, "\n")
 end
 
 function wow.loadAddon()

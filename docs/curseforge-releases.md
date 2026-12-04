@@ -1,6 +1,6 @@
 # CurseForge releases
 
-The `Publish to CurseForge` workflow uploads the existing stable GitHub release ZIP. It copies the GitHub release notes, derives the WoW Forever game version from the ZIP's TOC, and sets the required dependency in `scripts/curseforge.json`. It does not rebuild the addon or include uncommitted local files.
+The `Publish to CurseForge` workflow uploads the existing stable GitHub release ZIP. It copies the GitHub release notes, derives the WoW Forever game version from the ZIP's TOC, and sets the optional dependencies in `scripts/curseforge.json`. It does not rebuild the addon or include uncommitted local files.
 
 ## One-time setup
 

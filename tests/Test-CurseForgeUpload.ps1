@@ -63,7 +63,8 @@ try {
     & $publisher -Tag v1.2.3
     $m = $global:curseForgeUploadTestState.metadata
     if ($global:curseForgeUploadTestState.posts -ne 1 -or $m.gameVersions.Count -ne 1 -or $m.gameVersions[0] -ne 123 -or
-        $m.relations.projects[0].slug -ne $config.requiredDependency -or $m.changelog -notmatch 'multiple lines') {
+        ($m.relations.projects.slug -join ',') -ne ($config.optionalDependencies -join ',') -or
+        @($m.relations.projects | Where-Object type -ne 'optionalDependency').Count -ne 0 -or $m.changelog -notmatch 'multiple lines') {
         throw 'Incorrect upload metadata.'
     }
     $global:curseForgeUploadTestState.version = '0.0.0'

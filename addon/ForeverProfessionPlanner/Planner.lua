@@ -13,6 +13,7 @@ local professionIcons = {
   Cooking = "INV_Misc_Food_15",
   ["First Aid"] = "Spell_Holy_SealOfSacrifice",
 }
+addon.professionIcons = professionIcons
 local gameIconPath = "Interface\\Icons\\"
 local plannerIcon = gameIconPath .. "INV_Misc_Book_09"
 -- Trainer locations and outdoor map coordinates follow the WoW Professions, Method, and Icy Veins Forever guides.
@@ -24,12 +25,12 @@ local nextRanks = {
 local cookingRanks = {
   [75] = { name = "Journeyman", skill = 50 },
   [150] = {
-    name = "Expert", skill = 125, action = "Read Expert Cookbook",
-    instructions = "Buy and read Expert Cookbook to unlock Cooking 225.",
+    name = "Expert", skill = 125, action = "Read |Hitem:16072|hExpert Cookbook|h",
+    instructions = "Buy and read |Hitem:16072|hExpert Cookbook|h to unlock Cooking 225.",
   },
   [225] = {
     name = "Artisan", skill = 225, level = 35, action = "Complete Clamlette Surprise",
-    instructions = "Bring 12 Giant Eggs, 10 Zesty Clam Meat,\nand 20 Alterac Swiss to Dirge Quikcleave.",
+    instructions = "Bring 12 |Hitem:12207|hGiant Eggs|h, 10 |Hitem:7974|hZesty Clam Meat|h,\nand 20 |Hitem:8932|hAlterac Swiss|h to Dirge Quikcleave.",
   },
 }
 local expertCookingVendors = {
@@ -39,8 +40,8 @@ local expertCookingVendors = {
 local firstAidRanks = {
   [75] = { name = "Journeyman", skill = 50 },
   [150] = {
-    name = "Expert", skill = 125, action = "Read Expert First Aid - Under Wraps",
-    instructions = "Buy and read Expert First Aid - Under Wraps to unlock First Aid 225.",
+    name = "Expert", skill = 125, action = "Read |Hitem:16084|hExpert First Aid - Under Wraps|h",
+    instructions = "Buy and read |Hitem:16084|hExpert First Aid - Under Wraps|h to unlock First Aid 225.",
   },
   [225] = {
     name = "Artisan", skill = 225, level = 35, action = "Complete Triage",
@@ -52,40 +53,118 @@ local expertFirstAidVendors = {
   Horde = { name = "Balai Lok'Wein", location = "Brackenwall Village, Dustwallow Marsh", mapID = 1445, x = 36.5, y = 30.4 },
   Alliance = { name = "Deneb Walker", location = "Stromgarde Keep, Arathi Highlands", mapID = 1417, x = 27.1, y = 58.8 },
 }
-local expertTrainingCities = {
-  Alchemy = { Horde = "Undercity", Alliance = "Darnassus" },
-  Blacksmithing = { Horde = "Orgrimmar", Alliance = "Ironforge" },
-  Engineering = { Horde = "Orgrimmar", Alliance = "Ironforge" },
-  Leatherworking = { Horde = "Thunder Bluff", Alliance = "Darnassus" },
-  Tailoring = { Horde = "Undercity", Alliance = "Stormwind" },
+-- Each faction uses a capital trainer listed for this rank at wow-professions.com/forever/<profession>-trainers.
+local apprenticeTrainers = {
+  Alchemy = {
+    Horde = { name = "Doctor Martin Felben", location = "The Apothecarium, Undercity", mapID = 1458, x = 46.7, y = 74.5 },
+    Alliance = { name = "Milla Fairancora", location = "Craftsmen's Terrace, Darnassus", mapID = 1457, x = 55.3, y = 22.8 },
+  },
+  Blacksmithing = {
+    Horde = { name = "Ug'thok", location = "Valley of Honor, Orgrimmar", mapID = 1454, x = 80.7, y = 23.6 },
+    Alliance = { name = "Groum Stonebeard", location = "The Great Forge, Ironforge", mapID = 1455, x = 52.1, y = 41.9 },
+  },
+  Enchanting = {
+    Horde = { name = "Jhag", location = "The Drag, Orgrimmar", mapID = 1454, x = 53.5, y = 38.4 },
+    Alliance = { name = "Betty Quin", location = "The Canals, Stormwind City", mapID = 1453, x = 53.1, y = 73.8 },
+  },
+  Engineering = {
+    Horde = { name = "Thund", location = "Valley of Honor, Orgrimmar", mapID = 1454, x = 75.9, y = 24.4 },
+    Alliance = { name = "Jemma Quikswitch", location = "Tinker Town, Ironforge", mapID = 1455, x = 67.8, y = 44.2 },
+  },
+  Leatherworking = {
+    Horde = { name = "Mak", location = "Thunder Bluff", mapID = 1456, x = 42.2, y = 43.3 },
+    Alliance = { name = "Darianna", location = "Darnassus", mapID = 1457, x = 64.5, y = 21 },
+  },
+  Tailoring = {
+    Horde = { name = "Victor Ward", location = "Magic Quarter, Undercity", mapID = 1458, x = 70.2, y = 29.7 },
+    Alliance = { name = "Lawrence Schneider", location = "Mage Quarter, Stormwind City", mapID = 1453, x = 53.4, y = 81.5 },
+  },
+  Cooking = {
+    Horde = { name = "Zamja", location = "The Drag, Orgrimmar", mapID = 1454, x = 57.5, y = 53.9 },
+    Alliance = { name = "Stephen Ryback", location = "Old Town, Stormwind City", mapID = 1453, x = 78.2, y = 53.2 },
+  },
+  ["First Aid"] = {
+    Horde = { name = "Arnok", location = "Valley of Spirits, Orgrimmar", mapID = 1454, x = 34.1, y = 84.4 },
+    Alliance = { name = "Shaina Fuller", location = "Cathedral of Light, Stormwind City", mapID = 1453, x = 52.9, y = 44.7 },
+  },
+}
+local journeymanTrainers = {
+  Alchemy = {
+    Horde = { name = "Doctor Marsh", location = "The Apothecarium, Undercity", mapID = 1458, x = 51.3, y = 74.1 },
+    Alliance = { name = "Sylvanna Forestmoon", location = "Craftsmen's Terrace, Darnassus", mapID = 1457, x = 56.1, y = 24.1 },
+  },
+  Blacksmithing = {
+    Horde = { name = "Snarl", location = "Valley of Honor, Orgrimmar", mapID = 1454, x = 79.6, y = 23.2 },
+    Alliance = { name = "Rotgath Stonebeard", location = "The Great Forge, Ironforge", mapID = 1455, x = 51.9, y = 42.4 },
+  },
+  Enchanting = {
+    Horde = { name = "Godan", location = "The Drag, Orgrimmar", mapID = 1454, x = 53.9, y = 38.4 },
+    Alliance = { name = "Lucan Cordell", location = "The Canals, Stormwind City", mapID = 1453, x = 53.1, y = 74.3 },
+  },
+  Engineering = {
+    Horde = { name = "Nogg", location = "Valley of Honor, Orgrimmar", mapID = 1454, x = 75.8, y = 25.4 },
+    Alliance = { name = "Trixie Quikswitch", location = "Tinker Town, Ironforge", mapID = 1455, x = 67.6, y = 43.1 },
+  },
+  Leatherworking = {
+    Horde = { name = "Tarn", location = "Thunder Bluff", mapID = 1456, x = 42.1, y = 43 },
+    Alliance = { name = "Faldron", location = "Darnassus", mapID = 1457, x = 64.9, y = 21.6 },
+  },
+  Tailoring = {
+    Horde = { name = "Rhiannon Davis", location = "Magic Quarter, Undercity", mapID = 1458, x = 70.1, y = 30.1 },
+    Alliance = { name = "Sellandus", location = "Mage Quarter, Stormwind City", mapID = 1453, x = 52.3, y = 83.4 },
+  },
+  Cooking = apprenticeTrainers.Cooking,
+  ["First Aid"] = apprenticeTrainers["First Aid"],
+}
+local expertTrainers = {
+  Alchemy = {
+    Horde = { name = "Doctor Herbert Halsey", location = "The Apothecarium, Undercity", mapID = 1458, x = 47.9, y = 73.1 },
+    Alliance = { name = "Ainethil", location = "Craftsmen's Terrace, Darnassus", mapID = 1457, x = 54.9, y = 24 },
+  },
+  Blacksmithing = {
+    Horde = { name = "Saru Steelfury", location = "Valley of Honor, Orgrimmar", mapID = 1454, x = 82.3, y = 23 },
+    Alliance = { name = "Bengus Deepforge", location = "The Great Forge, Ironforge", mapID = 1455, x = 52.4, y = 41.2 },
+  },
+  Engineering = {
+    Horde = { name = "Roxxik", location = "Valley of Honor, Orgrimmar", mapID = 1454, x = 76, y = 25.1 },
+    Alliance = { name = "Springspindle Fizzlegear", location = "Ironforge", mapID = 1455, x = 68.5, y = 43.5 },
+  },
+  Leatherworking = {
+    Horde = { name = "Una", location = "Thunder Bluff", mapID = 1456, x = 41.7, y = 42.6 },
+    Alliance = { name = "Telonis", location = "Darnassus", mapID = 1457, x = 64.4, y = 21.5 },
+  },
+  Tailoring = {
+    Horde = { name = "Josef Gregorian", location = "Magic Quarter, Undercity", mapID = 1458, x = 70.8, y = 30.6 },
+    Alliance = { name = "Georgio Bolero", location = "Mage Quarter, Stormwind City", mapID = 1453, x = 53.3, y = 81.5 },
+  },
 }
 local expertEnchantingTrainers = {
-  Horde = { name = "Hgarth", location = "Sun Rock Retreat, Stonetalon Mountains", mapID = 1442, x = 49.2, y = 57.2 },
-  Alliance = { name = "Kitta Firewind", location = "Tower of Azora, Elwynn Forest", mapID = 1429, x = 64.8, y = 70.6 },
+  Horde = { name = "Hgarth", location = "Sun Rock Retreat, Stonetalon Mountains", mapID = 1442, x = 49.2, y = 57.1 },
+  Alliance = { name = "Kitta Firewind", location = "Tower of Azora, Elwynn Forest", mapID = 1429, x = 64.9, y = 70.6 },
 }
 local artisanTrainers = {
   Alchemy = {
     Horde = { name = "Rogvar", location = "Stonard, Swamp of Sorrows", mapID = 1435, x = 48.5, y = 55.8 },
     Alliance = { name = "Kylanna Windwhisper", location = "Feathermoon Stronghold, Feralas", mapID = 1444, x = 32.6, y = 43.8 },
   },
-  Blacksmithing = { name = "Brikk Keencraft", location = "Booty Bay, Stranglethorn Vale", mapID = 1434, x = 29.0, y = 75.6 },
+  Blacksmithing = { name = "Brikk Keencraft", location = "Booty Bay, Stranglethorn Vale", mapID = 1434, x = 29.0, y = 75.5 },
   Cooking = { name = "Dirge Quikcleave", location = "Gadgetzan, Tanaris", mapID = 1446, x = 52.6, y = 28.1 },
   ["First Aid"] = {
     Horde = { name = "Doctor Gregory Victor", location = "Hammerfall, Arathi Highlands", mapID = 1417, x = 73.4, y = 36.8 },
-    Alliance = { name = "Doctor Gustaf VanHowzen", location = "Foothold Citadel, Theramore", mapID = 1445, x = 67.8, y = 49.0 },
+    Alliance = { name = "Doctor Gustaf VanHowzen", location = "Foothold Citadel, Dustwallow Marsh", mapID = 1445, x = 67.8, y = 49.0 },
   },
   Enchanting = {
     name = "Annora", location = "Inside Uldaman, Badlands", mapID = 1418, x = 65.3, y = 42.6,
     waypointLabel = "Uldaman's rear entrance",
   },
-  Engineering = { name = "Buzzek Bracketswing", location = "Gadgetzan, Tanaris", mapID = 1446, x = 52.2, y = 27.6 },
+  Engineering = { name = "Buzzek Bracketswing", location = "Gadgetzan, Tanaris", mapID = 1446, x = 52.3, y = 27.7 },
   Leatherworking = {
-    Horde = { name = "Hahrana Ironhide", location = "Camp Mojache, Feralas", mapID = 1444, x = 74.4, y = 43.0 },
-    Alliance = { name = "Drakk Stonehand", location = "Aerie Peak, The Hinterlands", mapID = 1425, x = 13.4, y = 43.3 },
+    Horde = { name = "Hahrana Ironhide", location = "Camp Mojache, Feralas", mapID = 1444, x = 74.4, y = 43.1 },
+    Alliance = { name = "Drakk Stonehand", location = "Wildhammer Keep, The Hinterlands", mapID = 1425, x = 13.4, y = 43.3 },
   },
   Tailoring = {
-    Horde = { name = "Daryl Stack", location = "Tarren Mill, Hillsbrad Foothills", mapID = 1424, x = 63.6, y = 20.8 },
-    Alliance = { name = "Timothy Worthington", location = "Theramore Isle, Dustwallow Marsh", mapID = 1445, x = 66.2, y = 51.6 },
+    Horde = { name = "Daryl Stack", location = "Tarren Mill, Hillsbrad Foothills", mapID = 1424, x = 63.7, y = 20.8 },
+    Alliance = { name = "Timothy Worthington", location = "Theramore Isle, Dustwallow Marsh", mapID = 1445, x = 66.2, y = 51.8 },
   },
 }
 
@@ -93,12 +172,13 @@ local frame
 local plannerTheme
 local active
 local debugSelected
-local stepRowHeight = 36
+local stepRowHeight = 40
+local rowPadding = 8
 local targetStep = 5
 local defaultTarget, maxTarget = 75, 300
 local skillMilestones = { defaultTarget, 150, 225, maxTarget }
-local defaultWindowWidth, defaultWindowHeight = 750, 620
-local stepColumns = { skill = 12, icon = 79, recipe = 109, crafts = 60 }
+local defaultWindowWidth, defaultWindowHeight = 1280, 790
+local stepColumns = { skill = 14, icon = 83, recipe = 115 }
 local anchoredPlans = {}
 local selectedPlan
 local settings
@@ -138,7 +218,9 @@ local function nextSkillTarget(rank)
   return maxTarget
 end
 
-local function snapTarget(value, minimum)
+local function snapTarget(value, minimum, index)
+  -- Enchanting can stop before the optional endgame rod on the last point.
+  if value == 299 and index and routes[index].name == "Enchanting" then return math.max(value, minimum) end
   local snapped = math.min(maxTarget, math.floor(value / targetStep + 0.5) * targetStep)
   -- The first drag interval may be shorter than a full step.
   if value - minimum < snapped - value then return minimum end
@@ -184,6 +266,11 @@ local fonts = {
   caption = plannerFont("Caption", 13, colors.muted),
 }
 
+local function centeredFontInset(height, font)
+  local _, size = font:GetFont()
+  return math.floor((height - size) / 2)
+end
+
 local function label(parent, font, x, y, width)
   local region = parent:CreateFontString(nil, "OVERLAY")
   region:SetFontObject(font)
@@ -194,7 +281,7 @@ local function label(parent, font, x, y, width)
   return region
 end
 
-local function footerCheckButton(parent, caption, tooltip, onClick)
+local function labeledCheckButton(parent, caption, tooltip, onClick, after)
   local check = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
   check:SetSize(24, 24)
   local title = check:CreateFontString(nil, "OVERLAY")
@@ -204,7 +291,11 @@ local function footerCheckButton(parent, caption, tooltip, onClick)
   title:SetText(caption)
   local labelWidth = math.ceil(title:GetUnboundedStringWidth()) + 2
   title:SetWidth(labelWidth)
-  check:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -(labelWidth + 3), -1)
+  if after then
+    check:SetPoint("LEFT", after, "RIGHT", 10, 0)
+  else
+    check:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -(labelWidth + 3), -1)
+  end
   check:SetHitRectInsets(0, -(labelWidth + 3), 0, 0)
   check:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_TOP")
@@ -232,60 +323,78 @@ local function floatAndFade(region, height, duration, fadeDelay)
   return animation
 end
 
-local function openTrainerMap(link)
-  local trainer = link.trainer
-  if not trainer then return end
-  hideTooltip(link)
-  if InCombatLockdown and InCombatLockdown() then
-    UIErrorsFrame:AddMessage("Open the trainer map after combat.", unpack(colors.red))
-    return
-  end
-  if not (C_Map and C_Map.OpenWorldMap) then
-    UIErrorsFrame:AddMessage("The world map is unavailable.", unpack(colors.red))
-    return
-  end
-  local mapID = trainer.mapID
-  if C_Map.CanSetUserWaypointOnMap and C_Map.CanSetUserWaypointOnMap(mapID)
-    and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
-    C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(mapID, trainer.x / 100, trainer.y / 100))
-  else
-    UIErrorsFrame:AddMessage("Waypoints are unavailable for this map.", unpack(colors.red))
-  end
-  C_Map.OpenWorldMap(mapID)
-  -- The planner can cover the windowed world map.
-  if WorldMapFrame and WorldMapFrame:IsShown() then frame:Hide() end
+local function canPinLocation(location)
+  if type(location) ~= "table" then return false end
+  local mapID, x, y = location.mapID, location.x, location.y
+  return type(mapID) == "number" and mapID > 0 and mapID % 1 == 0
+    and type(x) == "number" and x >= 0 and x <= 100
+    and type(y) == "number" and y >= 0 and y <= 100
+    and C_Map and C_Map.SetUserWaypoint and C_Map.OpenWorldMap and UiMapPoint
+    and UiMapPoint.CreateFromCoordinates and C_Map.CanSetUserWaypointOnMap
+    and C_Map.CanSetUserWaypointOnMap(mapID) or false
 end
 
-local function createTrainerMapLink(parent, text, textColor)
-  local link = CreateFrame("Button", nil, parent)
-  link:SetPoint("TOPLEFT", text, "TOPLEFT")
-  link:SetHeight(20)
-  link.label, link.textColor = text, textColor
-  link:SetScript("OnClick", openTrainerMap)
-  link:SetScript("OnEnter", function(self)
-    local trainer = self.trainer
-    if not trainer then return end
-    paint(self.label, colors.gold)
+local function waypointError(message)
+  if UIErrorsFrame and UIErrorsFrame.AddMessage then
+    UIErrorsFrame:AddMessage(message, unpack(colors.red))
+  else
+    print(message)
+  end
+end
+
+local function openPinnedLocation(pin)
+  local location = pin.location
+  hideTooltip(pin)
+  if InCombatLockdown and InCombatLockdown() then
+    waypointError("Open the map after combat.")
+    return
+  end
+  if not canPinLocation(location) then
+    pin:Hide()
+    waypointError("Waypoints are unavailable for this location.")
+    return
+  end
+  local point = UiMapPoint.CreateFromCoordinates(location.mapID, location.x / 100, location.y / 100)
+  if not point or C_Map.SetUserWaypoint(point) == false then
+    waypointError("The map could not place this waypoint.")
+    return
+  end
+  C_Map.OpenWorldMap(location.mapID)
+  if WorldMapFrame and WorldMapFrame:IsShown() and frame then frame:Hide() end
+end
+
+local function createMapPin(parent)
+  local pin = CreateFrame("Button", nil, parent)
+  pin:SetSize(19, 19)
+  local icon = pin:CreateTexture(nil, "ARTWORK")
+  icon:SetAllPoints()
+  icon:SetAtlas("Waypoint-MapPin-Untracked")
+  pin:RegisterForClicks("LeftButtonUp")
+  pin:SetScript("OnClick", openPinnedLocation)
+  pin:SetScript("OnEnter", function(self)
+    local location = self.location
+    if not location then return end
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:SetText(trainer.waypointLabel or trainer.name)
-    GameTooltip:AddLine("Click to open the map and place a pin.")
+    GameTooltip:SetText(location.waypointLabel or location.name or location.zone or "Map waypoint")
+    local context = location.location or location.zone
+    local faction = self.faction or location.faction
+    if faction then context = context and (faction .. " · " .. context) or faction end
+    if context then GameTooltip:AddLine(context) end
     GameTooltip:Show()
   end)
-  link:SetScript("OnLeave", function(self)
-    paint(self.label, self.trainer and colors.current or self.textColor)
-    hideTooltip(self)
-  end)
-  link:SetScript("OnHide", hideTooltip)
-  link:Hide()
-  return link
+  pin:SetScript("OnLeave", hideTooltip)
+  pin:SetScript("OnHide", hideTooltip)
+  pin:Hide()
+  return pin
 end
 
-local function setTrainerMapLink(link, trainer, caption)
-  link.trainer = trainer
-  link.label:SetText(trainer and (caption .. "  |A:Waypoint-MapPin-Untracked:14:14|a") or caption)
-  paint(link.label, trainer and colors.current or link.textColor)
-  if trainer then link:SetWidth(math.ceil(link.label:GetUnboundedStringWidth()) + 2) end
-  link:SetShown(trainer ~= nil)
+local function setMapPin(pin, location)
+  hideTooltip(pin)
+  local shown = canPinLocation(location)
+  pin.location = shown and location or nil
+  pin.faction = nil
+  pin:SetShown(shown)
+  return shown
 end
 
 local function surface(parent, x, y, width, height, r, g, b)
@@ -359,10 +468,12 @@ local function showMoney(region, value, net, component)
     or (value > 0 and colors.green) or colors.text)
 end
 
-local function formatDuration(milliseconds)
-  local seconds = math.ceil(milliseconds / 1000)
-  return seconds >= 60 and string.format("%dm %02ds", math.floor(seconds / 60), seconds % 60)
+local function formatDuration(milliseconds, untimed, knownMilliseconds)
+  if not milliseconds and (not knownMilliseconds or knownMilliseconds == 0) then return "Unknown" end
+  local seconds = math.ceil((milliseconds or knownMilliseconds) / 1000)
+  local text = seconds >= 60 and string.format("%dm %02ds", math.floor(seconds / 60), seconds % 60)
     or string.format("%ds", seconds)
+  return untimed and (text .. " + unknown") or text
 end
 
 local function showCraftingFeedback(self, milliseconds)
@@ -460,141 +571,337 @@ end
 
 local searchRecipe, showRoute
 
+local function acquisitionFor(profession, recipe)
+  if addon.GetAcquisition then return addon.GetAcquisition(profession, recipe) end
+end
+
+local function acquisitionText(data, profession)
+  if not data then return "" end
+  local words = {}
+  if data.skill then words[#words + 1] = profession .. " " .. data.skill end
+  if data.level or data.characterLevel then words[#words + 1] = "Character level " .. (data.level or data.characterLevel) end
+  local faction = UnitFactionGroup and UnitFactionGroup("player")
+  local source = data.description or (faction == "Horde" and data.horde) or (faction == "Alliance" and data.alliance) or data.source
+  if source then words[#words + 1] = source end
+  return table.concat(words, " · ")
+end
+
+-- Chat handles worldmap links natively. The guide notes reuse the same links
+-- in an interactive frame, where clicks go through the planner's map opener.
+local function locationLinks(text, pins)
+  local matches, extra, destinations, nextPosition, seen = {}, {}, {}, {}, {}
+  for _, pin in ipairs(pins or {}) do
+    if pin.name and canPinLocation(pin) then
+      local link = ("worldmap:%d:%d:%d"):format(pin.mapID, math.floor(pin.x * 100 + 0.5), math.floor(pin.y * 100 + 0.5))
+      local source = pin.name .. link
+      if not seen[source] then
+        seen[source] = true
+        destinations[link] = pin
+        local first, last = text:find(pin.name, nextPosition[pin.name] or 1, true)
+        local name = pin.name
+        if not first and nextPosition[name] and pin.location then name = name .. " · " .. pin.location end
+        if not first and pin.faction then name = name .. " (" .. pin.faction .. ")" end
+        local caption = "|cffffd100|H" .. link .. "|h" .. name .. " |A:Waypoint-MapPin-Untracked:14:14|a|h|r"
+        if first then
+          matches[#matches + 1] = { first = first, last = last, caption = caption }
+          nextPosition[pin.name] = last + 1
+        else
+          extra[#extra + 1] = caption
+        end
+      end
+    end
+  end
+  table.sort(matches, function(a, b)
+    if a.first == b.first then return a.last > b.last end
+    return a.first < b.first
+  end)
+  local parts, cursor = {}, 1
+  for _, match in ipairs(matches) do
+    if match.first >= cursor then
+      parts[#parts + 1] = text:sub(cursor, match.first - 1)
+      parts[#parts + 1] = match.caption
+      cursor = match.last + 1
+    else
+      extra[#extra + 1] = match.caption
+    end
+  end
+  parts[#parts + 1] = text:sub(cursor)
+  if #extra > 0 then parts[#parts + 1] = "  " .. table.concat(extra, "  ") end
+  return table.concat(parts), destinations
+end
+
+local function needsRecipeSource(spellID, patternID)
+  if spellID then
+    local info = C_TradeSkillUI and C_TradeSkillUI.GetRecipeInfo and C_TradeSkillUI.GetRecipeInfo(spellID)
+    if info and info.learned then return false end
+    local inSpellBook = C_SpellBook and (C_SpellBook.IsSpellKnownOrInSpellBook or C_SpellBook.IsSpellKnown)
+    if inSpellBook and inSpellBook(spellID) then return false end
+  end
+  local count = C_Item and C_Item.GetItemCount or GetItemCount
+  return not (patternID and count and count(patternID, false) > 0)
+end
+
+local function displaySteps(steps, profession, rank)
+  local result, seen = {}, {}
+  for _, step in ipairs(steps) do
+    result[#result + 1] = step
+    if not step.pathSelector and step.to > rank then
+      local data = acquisitionFor(profession, step.recipe) or step.acquisition
+      local spellID = data and (data.spellID or (step.details and step.details.spellID) or step.spellID)
+      local key = data and (spellID or step.recipe)
+      if key and not seen[key] then
+        seen[key] = true
+        if needsRecipeSource(spellID, data.patternID or (step.details and step.details.patternID)) then
+          result[#result + 1] = { learn = true, recipe = step.recipe, from = step.from, to = step.to,
+            acquisition = data, outputID = step.details and step.details.outputID,
+            patternID = step.details and step.details.patternID }
+        end
+      end
+    end
+  end
+  return result
+end
+
+local function coinAmount(copper)
+  copper = math.max(0, math.floor(copper + 0.5))
+  local formatCoins = C_CurrencyInfo and C_CurrencyInfo.GetCoinTextureString or GetCoinTextureString
+  if formatCoins then
+    local formatted = formatCoins(copper, 12)
+    if formatted and formatted ~= "" then return formatted end
+  end
+  local parts = {}
+  for _, coin in ipairs({ { 10000, "Gold" }, { 100, "Silver" }, { 1, "Copper" } }) do
+    local amount = math.floor(copper / coin[1])
+    copper = copper % coin[1]
+    if amount > 0 or (coin[1] == 1 and #parts == 0) then
+      parts[#parts + 1] = ("%.0f|TInterface\\MoneyFrame\\UI-%sIcon:12:12:1:0|t"):format(amount, coin[2])
+    end
+  end
+  return table.concat(parts, " ")
+end
+
+local function chanceText(detail)
+  if not detail or not detail.chance then return "" end
+  local percent = ("%.1f"):format(detail.chance * 100):gsub("%.0$", "")
+  return percent .. "% skill-up chance"
+end
+
+local function learningCaption(data, source)
+  if not data then return "Learn recipe" end
+  if data.fromTrainer then
+    local name = source and source.trainerName or data.trainerName
+    return "From " .. (name or "Trainer")
+  end
+  return (source and source.caption) or data.shortSource or "Learn recipe"
+end
+
+local function bindLearningSources(row, color)
+  local data = row.learning and row.acquisition
+  local sources = data and data.sources
+  local count = row.learning and math.max(1, sources and #sources or 0) or 0
+  row.learnSourceCount = count
+  if count > 0 and not row.learnSources then row.learnSources = {} end
+  row.fullSourceWidth = 0
+  for i = 1, count do
+    local source = sources and sources[i]
+    local location = source and source.pin
+    if not source and data and data.pins then location = data.pins[1] end
+    local line = row.learnSources[i]
+    if not line then
+      line = { label = i == 1 and row.recipe or label(row, fonts.note, stepColumns.recipe, 0, 1) }
+      line.label:SetWordWrap(true)
+      row.learnSources[i] = line
+    end
+    local caption = learningCaption(data, source)
+    if i > 1 then caption = caption:gsub("^Buy from ", "or "):gsub("^From ", "or ") end
+    line.caption = caption
+    line.label:SetText(caption)
+    paint(line.label, color)
+    line.label:Show()
+    if location and not line.pin then line.pin = createMapPin(row) end
+    if line.pin and setMapPin(line.pin, location) and source then line.pin.faction = source.faction end
+    local pinned = line.pin and line.pin:IsShown()
+    line.shortCaption = nil
+    if count > 1 then
+      if pinned and location.name and location.location then
+        local town = " · " .. location.location
+        if caption:sub(-#town) == town and caption:find(location.name, 1, true) then
+          line.shortCaption = caption:sub(1, -#town - 1)
+        end
+      end
+      row.fullSourceWidth = row.fullSourceWidth + math.ceil(line.label:GetUnboundedStringWidth()) + 1
+        + (pinned and line.pin:GetWidth() + 3 or 0) + (i > 1 and 12 or 0)
+    end
+  end
+  if row.learnSources then
+    for i = count + 1, #row.learnSources do
+      local line = row.learnSources[i]
+      if i > 1 then line.label:Hide() end
+      if line.pin then setMapPin(line.pin, nil) end
+    end
+  end
+end
+
+local function layoutLearning(row, width)
+  local left, top = stepColumns.recipe + row.icon:GetWidth() + 6, 5
+  local bandHeight = 19 -- Center the note text and recipe scroll with the waypoint button.
+  local textInset = centeredFontInset(bandHeight, fonts.note)
+  row.icon:SetPoint("TOPLEFT", stepColumns.recipe, -(top + math.floor((bandHeight - row.icon:GetHeight()) / 2)))
+  local available = math.max(1, width - left - rowPadding)
+  local priceWidth = math.min(available, math.ceil(row.learnPrice:GetUnboundedStringWidth()) + 1)
+  local used, lineHeight = 0, 0
+  for i = 1, row.learnSourceCount do
+    local line = row.learnSources[i]
+    local text, pin = line.label, line.pin
+    local caption = row.fullSourceWidth + 12 + priceWidth > available and line.shortCaption or line.caption
+    if text:GetText() ~= caption then text:SetText(caption) end
+    local hasPin = pin and pin:IsShown()
+    local gap = hasPin and pin:GetWidth() + 3 or 0
+    local ink = math.ceil(text:GetUnboundedStringWidth())
+    local pairWidth = math.min(available, ink + 1 + gap)
+    if used > 0 and used + pairWidth > available then
+      top, used, lineHeight = top + lineHeight + 3, 0, 0
+    end
+    local x = left + used
+    text:SetWidth(math.max(1, math.min(ink + 1, available - gap)))
+    text:SetPoint("TOPLEFT", x, -(top + textInset))
+    if hasPin then pin:SetPoint("TOPLEFT", x + text:GetWidth() + 2, -top) end
+    lineHeight = math.max(lineHeight, bandHeight, textInset + math.ceil(text:GetStringHeight()))
+    used = used + pairWidth + 12
+  end
+  if used + priceWidth > available then
+    top, used, lineHeight = top + lineHeight + 2, 0, 0
+  end
+  row.learnPrice:SetWidth(priceWidth)
+  row.learnPrice:SetPoint("TOPLEFT", left + used, -(top + textInset))
+  return top + math.max(lineHeight, bandHeight, textInset + math.ceil(row.learnPrice:GetStringHeight())) + 4
+end
+
+local function addChoicePanel(row)
+  local panel = CreateFrame("Button", nil, row)
+  panel.tint = panel:CreateTexture(nil, "BACKGROUND")
+  panel.tint:SetAllPoints()
+  local hover = panel:CreateTexture(nil, "HIGHLIGHT")
+  hover:SetAllPoints()
+  hover:SetColorTexture(0.72, 0.86, 1.0, 0.12)
+  panel:SetHighlightTexture(hover)
+  panel.selection = panel:CreateTexture(nil, "OVERLAY")
+  panel.selection:SetColorTexture(1.0, 0.78, 0.26, 1)
+  panel.selection:SetPoint("BOTTOMLEFT")
+  panel.selection:SetPoint("BOTTOMRIGHT")
+  panel.selection:SetHeight(2)
+  panel.icon = panel:CreateTexture(nil, "ARTWORK")
+  panel.icon:SetPoint("TOPLEFT", 8, -6)
+  panel.icon:SetSize(15, 15)
+  panel.name = label(panel, fonts.caption, 29, 6, 1)
+  panel.price = label(panel, fonts.caption, 0, 4, 1)
+  panel.price:SetWordWrap(false)
+  panel.price:SetJustifyH("RIGHT")
+  panel.name:SetWordWrap(true)
+  panel:RegisterForClicks("LeftButtonUp")
+  panel:SetScript("OnClick", function(self, mouseButton)
+    if mouseButton ~= "LeftButton" then return end
+    local choices = settings.recipeChoices[row.profession] or {}
+    settings.recipeChoices[row.profession] = choices
+    local id = self.choiceId
+    local changed = false
+    for groupID, optionID in pairs(self.picks) do
+      if choices[groupID] ~= optionID then
+        choices[groupID] = optionID
+        changed = true
+      end
+    end
+    if not changed then return end
+    local scroll = frame.stepScroll
+    local relativeTop = row.offset - scroll:GetVerticalScroll()
+    anchoredPlans[active].refreshInputs = true
+    showRoute(active, true)
+    for _, candidate in ipairs(frame.steps) do
+      if candidate:IsShown() and candidate.groupID == id then
+        stopWheelScroll(scroll)
+        scroll:SetVerticalScroll(math.max(0, math.min(scroll:GetVerticalScrollRange(), candidate.offset - relativeTop)))
+        break
+      end
+    end
+  end)
+  row.choicePanels[#row.choicePanels + 1] = panel
+end
+
 local function addStepRow()
-  local index = #frame.steps + 1
-  local y = (index - 1) * stepRowHeight
   local row = CreateFrame("Button", nil, frame.stepContent)
-  row:SetPoint("TOPLEFT", 0, -y)
-  row:SetPoint("TOPRIGHT", 0, -y)
-  row:SetHeight(stepRowHeight)
-  local background = surface(row, 0, 0, 1, stepRowHeight, 1, 1, 1)
-  background:SetPoint("BOTTOMRIGHT")
-  row.background = background
+  row.background = row:CreateTexture(nil, "BACKGROUND")
+  row.background:SetAllPoints()
   local highlight = row:CreateTexture(nil, "HIGHLIGHT")
   highlight:SetAllPoints()
   highlight:SetColorTexture(1, 0.82, 0.52, 0.09)
   row:SetHighlightTexture(highlight)
-
-  local marker = surface(row, 3, 6, 2, stepRowHeight - 12, 0.84, 0.65, 0.34)
-  marker:Hide()
-  local skill = label(row, fonts.caption, stepColumns.skill, 0, stepColumns.icon - stepColumns.skill - 4)
-  skill:SetHeight(stepRowHeight)
-  skill:SetJustifyV("MIDDLE")
-  skill:SetWordWrap(false)
-  local icon = row:CreateTexture(nil, "ARTWORK")
-  icon:SetPoint("LEFT", stepColumns.icon, 0)
-  icon:SetSize(24, 24)
-  local recipe = label(row, fonts.body, stepColumns.recipe, 0, 1)
-  recipe:SetJustifyV("MIDDLE")
-  recipe:SetWordWrap(true)
-  local keep = label(row, fonts.note, stepColumns.recipe, 21, 1)
-  keep:SetHeight(14)
-  keep:SetJustifyV("MIDDLE")
-  paint(keep, colors.muted)
-  local crafts = label(row, fonts.body, 0, 0, stepColumns.crafts - 24)
-  crafts:ClearAllPoints()
-  crafts:SetPoint("TOPRIGHT", -6, 0)
-  crafts:SetHeight(stepRowHeight)
-  crafts:SetJustifyV("MIDDLE")
-  crafts:SetJustifyH("RIGHT")
-  local made = label(row, fonts.note, 0, 0, stepColumns.crafts - 6)
-  made:ClearAllPoints()
-  made:SetPoint("BOTTOMRIGHT", -6, 3)
-  made:SetJustifyH("RIGHT")
-  made:SetWordWrap(false)
-  paint(made, colors.complete)
-  local check = row:CreateTexture(nil, "ARTWORK")
-  check:SetPoint("RIGHT", crafts, "LEFT", -2, 0)
-  check:SetSize(16, 16)
-  check:SetTexture("Interface\\Buttons\\UI-CheckBox-Check")
-  check:SetDesaturated(true)
-  check:SetVertexColor(unpack(colors.complete))
-  check:Hide()
-  row.skill, row.recipe, row.crafts, row.keep, row.made = skill, recipe, crafts, keep, made
-  row.icon, row.marker, row.check = icon, marker, check
+  row.marker = surface(row, 4, rowPadding, 2, 24, 0.84, 0.65, 0.34)
+  row.skill = label(row, fonts.caption, stepColumns.skill, rowPadding, stepColumns.icon - stepColumns.skill - 4)
+  row.icon = row:CreateTexture(nil, "ARTWORK")
+  row.icon:SetPoint("TOPLEFT", stepColumns.icon, -rowPadding)
+  row.icon:SetSize(24, 24)
+  row.recipe = label(row, fonts.body, stepColumns.recipe, 5, 1)
+  row.recipe:SetWordWrap(true)
+  row.learnPrice = label(row, fonts.note, stepColumns.recipe, 0, 1)
+  paint(row.learnPrice, colors.muted)
+  row.chance = label(row, fonts.caption, 0, 5, 1)
+  row.cost = label(row, fonts.caption, 0, 5, 1)
+  row.cost:ClearAllPoints()
+  row.chance:ClearAllPoints()
+  row.chance:SetJustifyH("RIGHT")
+  row.cost:SetWordWrap(false)
+  row.keep = label(row, fonts.caption, stepColumns.recipe, 5, 1)
+  row.keep:SetWordWrap(true)
+  paint(row.keep, colors.muted)
+  row.made = label(row, fonts.note, 0, 0, 82)
+  row.made:ClearAllPoints()
+  row.made:SetPoint("TOPRIGHT", -28, -(rowPadding + centeredFontInset(row.icon:GetHeight(), fonts.note)))
+  row.made:SetJustifyH("RIGHT")
+  paint(row.made, colors.complete)
+  row.check = row:CreateTexture(nil, "ARTWORK")
+  row.check:SetSize(16, 16)
+  row.check:SetPoint("TOPRIGHT", -rowPadding, -(rowPadding + (row.icon:GetHeight() - row.check:GetHeight()) / 2))
+  row.check:SetTexture("Interface\\Buttons\\UI-CheckBox-Check")
   row.choicePanels = {}
-  for option = 1, 2 do
-    local panel = CreateFrame("Button", nil, row)
-    panel:SetHeight(stepRowHeight - 4)
-    local fill = panel:CreateTexture(nil, "BACKGROUND")
-    fill:SetAllPoints()
-    panel.fill = fill
-    local selection = panel:CreateTexture(nil, "ARTWORK")
-    selection:SetPoint("BOTTOMLEFT", 1, 0)
-    selection:SetPoint("BOTTOMRIGHT", -1, 0)
-    selection:SetHeight(2)
-    selection:SetColorTexture(0.95, 0.73, 0.34, 1)
-    panel.selection = selection
-    local icon = panel:CreateTexture(nil, "ARTWORK")
-    icon:SetPoint("LEFT", 5, 0)
-    icon:SetSize(20, 20)
-    panel.icon = icon
-    local name = label(panel, fonts.note, 30, 1, 1)
-    name:SetHeight(stepRowHeight - 6)
-    name:SetJustifyV("MIDDLE")
-    name:SetWordWrap(true)
-    name:SetMaxLines(2)
-    panel.name = name
-    local count = label(panel, fonts.note, 0, 0, 28)
-    count:ClearAllPoints()
-    count:SetPoint("RIGHT", -4, 0)
-    count:SetJustifyH("RIGHT")
-    panel.count = count
-    local completedCheck = panel:CreateTexture(nil, "ARTWORK")
-    completedCheck:SetPoint("RIGHT", -5, 0)
-    completedCheck:SetSize(14, 14)
-    completedCheck:SetTexture("Interface\\Buttons\\UI-CheckBox-Check")
-    completedCheck:SetDesaturated(true)
-    completedCheck:SetVertexColor(unpack(colors.complete))
-    panel.completedCheck = completedCheck
-    panel:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-    panel:SetScript("OnEnter", function(self)
-      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-      GameTooltip:SetText(self.optionName)
-      if self.isSelected then GameTooltip:AddLine("Selected for this plan", 1, 0.82, 0.52, true) end
-      if self.completed then
-        if self.made then GameTooltip:AddLine("Made ×" .. self.made) end
-      else
-        GameTooltip:AddLine("Left-click to select this recipe and update the plan.", 1, 0.82, 0.52, true)
-      end
-      if self.optionName == "Mithril Spurs" then
-        GameTooltip:AddLine("Requires Plans: Mithril Spurs. Craft counts are estimates.", 1, 1, 1, true)
-      end
-      GameTooltip:AddLine("Right-click to search your profession recipes.", 1, 1, 1, true)
-      GameTooltip:Show()
-    end)
-    panel:SetScript("OnLeave", hideTooltip)
-    panel:SetScript("OnHide", hideTooltip)
-    panel:SetScript("OnClick", function(self, mouseButton)
-      hideTooltip(self)
-      if mouseButton == "RightButton" then
-        searchRecipe(row.profession, self.optionName)
-      elseif not self.completed then
-        settings.recipeChoices[row.profession] = settings.recipeChoices[row.profession] or {}
-        settings.recipeChoices[row.profession][self.choiceId] = self.optionName
-        if self.optionName ~= self.selectedName then
-          anchoredPlans[active] = nil
-          showRoute(active, true)
-        end
-      end
-    end)
-    row.choicePanels[option] = panel
-  end
-  row:SetScript("OnEnter", function(self)
-    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:SetText(self.recipe:GetText())
-    if self.keep:IsShown() then GameTooltip:AddLine(self.keep:GetText()) end
-    GameTooltip:AddLine(self.professionLearned and ("Click to search in " .. self.profession .. ".")
-      or ("Learn " .. self.profession .. " to search its recipes."), 1, 0.82, 0.52, true)
-    GameTooltip:Show()
-  end)
   row:SetScript("OnClick", function(self)
-    hideTooltip(self)
-    searchRecipe(self.profession, self.recipe:GetText())
+    if not self.pathSelector then searchRecipe(self.profession, self.searchName, self.details and self.details.spellID) end
   end)
-  row:SetScript("OnLeave", hideTooltip)
-  row:SetScript("OnHide", hideTooltip)
-  frame.steps[index] = row
+  frame.steps[#frame.steps + 1] = row
+end
+
+-- Reused frames always point at their current item/spell, even if the server
+-- completes an earlier request after the player changes professions or choices.
+local iconRows = {}
+local function paintIcon(row)
+  local icon = addon.ResolveIcon(row.iconItemID, row.iconSpellID, row.iconLabel, row.iconProfession)
+  if row.iconName ~= icon then
+    row.icon:SetTexture(icon)
+    row.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    row.iconName = icon
+  end
+end
+
+local function bindIcon(row, itemID, spellID, name, profession, complete)
+  row.iconItemID, row.iconSpellID, row.iconLabel, row.iconProfession = itemID, spellID, name, profession
+  iconRows[row] = itemID or spellID
+  paintIcon(row)
+  local desaturated = not not complete
+  if row.iconDesaturated ~= desaturated then
+    row.icon:SetDesaturated(desaturated)
+    row.iconDesaturated = desaturated
+  end
+end
+
+local function bindRecipeIcon(row, details, acquisition, name, profession, learn, complete)
+  if learn then
+    -- Item-taught recipes use their teaching item. Without one, ResolveIcon uses the book.
+    local patternID = (details and details.patternID) or (acquisition and acquisition.patternID)
+    bindIcon(row, patternID, nil, nil, nil, complete)
+    return
+  end
+  local itemID = (details and details.outputID) or (acquisition and acquisition.outputID)
+  local spellID = (details and details.spellID) or (acquisition and acquisition.spellID)
+  bindIcon(row, itemID, spellID, name, profession, complete)
 end
 
 local function showShoppingItems(group, items)
@@ -603,11 +910,14 @@ local function showShoppingItems(group, items)
     local row = group.rows[i]
     if not row then
       row = CreateFrame("Frame", nil, frame.itemContent)
-      row.name = label(row, fonts.body, 0, 0, 1)
+      row.icon = row:CreateTexture(nil, "ARTWORK")
+      row.icon:SetPoint("TOPLEFT", 3, -4)
+      row.icon:SetSize(17, 17)
+      row.name = label(row, fonts.body, 27, 4, 1)
       row.name:SetWordWrap(true)
       row.count = label(row, fonts.caption, 0, 1, 1)
       row.count:ClearAllPoints()
-      row.count:SetPoint("TOPRIGHT", 0, -1)
+      row.count:SetPoint("TOPRIGHT", -3, -4)
       row.count:SetJustifyH("RIGHT")
       row.count:SetWordWrap(false)
       row.loss = label(row, fonts.body, 0, 0, 54)
@@ -631,7 +941,14 @@ local function showShoppingItems(group, items)
       row.loss:Hide()
       row.itemKey = item.id or item.name
     end
-    row.name:SetText(item.name .. (item.keep and "  |cff91c497Keep|r" or ""))
+    bindIcon(row, item.id, nil, item.name, nil, ready)
+    addon.BindTooltipTarget(row, "iconTarget", row.icon, item.id)
+    addon.BindTooltipTarget(row, "nameTarget", row.name, item.id, nil, true)
+    row.name:SetText(item.name)
+    if row.nameTarget then
+      row.nameTarget.inkWidth = item.keep and math.ceil(row.name:GetUnboundedStringWidth()) or nil
+    end
+    if item.keep then row.name:SetText(item.name .. "  |cff91c497Keep|r") end
     row.count:SetText(string.format("%d/%d", item.inBags, item.quantity))
     row.count:SetWidth(math.ceil(row.count:GetUnboundedStringWidth()) + 2)
     paint(row.count, ready and colors.complete or colors.text)
@@ -655,23 +972,6 @@ local function showMaterialLosses(losses, groups)
   end
 end
 
-local function showRecipeIcon(row, step, complete)
-  local icon = step and addon.recipeIcons[step.item or step.recipe]
-  if row.iconName ~= icon then
-    row.iconName = icon
-    if icon then
-      row.icon:SetTexture("Interface\\Icons\\" .. icon)
-      row.icon:SetTexelSnappingBias(0)
-      row.icon:SetSnapToPixelGrid(false)
-    end
-  end
-  row.icon:SetShown(icon ~= nil)
-  if icon and row.iconDesaturated ~= complete then
-    row.iconDesaturated = complete
-    row.icon:SetDesaturated(complete)
-  end
-end
-
 local function learnedProfessions()
   local learned = {}
   if not GetProfessions or not GetProfessionInfo then return learned end
@@ -690,57 +990,102 @@ local function learnedProfessions()
 end
 
 local recipeSearchRequest = 0
-searchRecipe = function(profession, recipe)
+searchRecipe = function(profession, recipe, spellID)
   recipeSearchRequest = recipeSearchRequest + 1
   local request = recipeSearchRequest
-  local skillLine = professionSkillLines[profession]
-  if not skillLine or not learnedProfessions()[skillLine] then
-    print(plannerTitle .. ": Learn " .. profession .. " before searching its recipes.")
+  local line = professionSkillLines[profession]
+  local guidance = acquisitionFor(profession, recipe)
+  local function how()
+    return locationLinks(acquisitionText(guidance, profession), guidance and guidance.pins)
+  end
+  spellID = spellID or (guidance and guidance.spellID)
+  if not line or not learnedProfessions()[line] then
+    print(plannerTitle .. ": Learn " .. profession .. " before opening " .. recipe .. ". " .. how())
     return
   end
   if InCombatLockdown and InCombatLockdown() then
     print(plannerTitle .. ": Wait until combat ends to open the profession window.")
     return
   end
-  if not OpenProfessionUIToSkillLine or not C_TradeSkillUI or not C_TradeSkillUI.GetBaseProfessionInfo then
+  local api = C_TradeSkillUI
+  if not OpenProfessionUIToSkillLine or not api or not api.GetBaseProfessionInfo then
     print(plannerTitle .. ": The profession search is unavailable.")
     return
   end
 
-  OpenProfessionUIToSkillLine(skillLine)
-  local attempts = 0
-  local function applySearch()
-    if request ~= recipeSearchRequest then return end
-    local professions = ProfessionsFrame
-    if not professions or not professions:IsShown() then return end
-    local page = professions.CraftingPage
+  OpenProfessionUIToSkillLine(line)
+  local attempts, searched, previousTree = 0
+  local seenWindow = ProfessionsFrame and ProfessionsFrame:IsShown()
+  local function selectWhenReady()
+    if request ~= recipeSearchRequest or (InCombatLockdown and InCombatLockdown()) then return end
+    local window = ProfessionsFrame
+    local visible = window and window:IsShown()
+    if seenWindow and not visible then return end
+    seenWindow = seenWindow or visible
+    local page = visible and window.CraftingPage
     local info = page and page.professionInfo
-    local baseInfo = C_TradeSkillUI.GetBaseProfessionInfo()
-    local changing = C_TradeSkillUI.IsDataSourceChanging and C_TradeSkillUI.IsDataSourceChanging()
-    -- SetProfessionInfo clears the old search when switching professions. Wait for that refresh.
-    if not changing and baseInfo and baseInfo.professionID == skillLine
-      and info and (info.parentProfessionID or info.professionID) == skillLine
-      and page:IsShown() and page.RecipeList and page.RecipeList.SearchBox then
-      page.RecipeList.SearchBox:SetText(recipe)
-      page.RecipeList.SearchBox:ClearFocus()
-      return
+    local base = api.GetBaseProfessionInfo()
+    local changing = api.IsDataSourceChanging and api.IsDataSourceChanging()
+    if info and base and (base.parentProfessionID or base.professionID) == line
+      and (info.parentProfessionID or info.professionID) == line and not changing and page:IsShown() then
+      local list = page.RecipeList
+      local box = list and list.SearchBox
+      local target = spellID and api.GetRecipeInfo and api.GetRecipeInfo(spellID)
+      local scroll = list and list.ScrollBox
+      local tree = scroll and scroll:GetDataProvider()
+      local searchName = target and target.name or recipe
+      if searched and box and box:GetText() ~= searched then return end
+      if box and searched ~= searchName then
+        searched = searchName
+        if box:GetText() ~= searched then previousTree = tree end
+        box:SetText(searched)
+        box:ClearFocus()
+      elseif box and searched then
+        if target and target.learned == false then
+          print(plannerTitle .. ": Learn " .. recipe .. ". " .. how())
+          return
+        end
+        -- The stock page replaces this tree when the search takes effect. Inspect the
+        -- same nodes it renders; a stale prefix match must never open a different recipe.
+        if tree and tree ~= previousTree and tree.EnumerateEntireRange then
+          local match
+          for _, node in tree:EnumerateEntireRange() do
+            local data = node:GetData()
+            local candidate = data and data.recipeInfo
+            if candidate and (spellID and candidate.recipeID == spellID or not spellID and candidate.name == searched) then
+              if match and match.recipeID ~= candidate.recipeID then
+                print(plannerTitle .. ": Multiple recipes are named " .. recipe .. ". Select the one you know in the recipe list.")
+                return
+              end
+              match = candidate
+            end
+          end
+          if match and match.learned ~= false and page.SelectRecipe then
+            page:SelectRecipe(match, false)
+            return
+          elseif match and match.learned == false then
+            print(plannerTitle .. ": Learn " .. recipe .. ". " .. how())
+            return
+          end
+        end
+      end
     end
     attempts = attempts + 1
-    if attempts < 20 then
-      C_Timer.After(0.1, applySearch)
+    if attempts < 35 then
+      C_Timer.After(0.1, selectWhenReady)
     else
-      print(plannerTitle .. ": The profession window is not ready. Click the recipe again.")
+      print(plannerTitle .. ": " .. recipe .. " is unavailable in the current recipe list. Check your recipe filters. " .. how())
     end
   end
-  C_Timer.After(0, applySearch)
+  C_Timer.After(0, selectWhenReady)
 end
 
 local function trackCraftingCast(self)
   local guide = active and anchoredPlans[active]
   if not guide then return end
-  local name, _, _, startTime, _, isTradeSkill, castID = UnitCastingInfo("player")
-  if not isTradeSkill or (issecretvalue
-    and (issecretvalue(name) or issecretvalue(startTime) or issecretvalue(castID))) then return end
+  local name, _, _, startTime, _, isTradeSkill, castID, _, spellID = UnitCastingInfo("player")
+  if (issecretvalue and (issecretvalue(name) or issecretvalue(startTime) or issecretvalue(castID)
+      or issecretvalue(isTradeSkill) or issecretvalue(spellID))) or not isTradeSkill then return end
   if not castID or not startTime or not name or (self.craftingCast and self.craftingCast.id == castID) then return end
   local skill = learnedProfessions()[professionSkillLines[guide.plan.name]]
   if not skill or skill.rank >= guide.plan.cap then return end
@@ -748,7 +1093,10 @@ local function trackCraftingCast(self)
   local recipe = name:lower()
   local matched, prep
   for _, step in ipairs(guide.steps) do
-    if skill.rank < step.to and step.recipe:lower() == recipe then
+    local plannedID = step.details and step.details.spellID
+    local matches = spellID and plannedID and spellID == plannedID
+    if not (spellID and plannedID) then matches = step.recipe and step.recipe:lower() == recipe end
+    if matches and not step.pathSelector and not step.learn and skill.rank < step.to then
       if not step.prep and step.from <= skill.rank then
         matched = step
         break
@@ -769,27 +1117,335 @@ local function trackCraftingCast(self)
         end
       end
     end
+    local paths = {}
+    if matched then
+      for _, selector in ipairs(guide.plan.selectors or {}) do
+        local choice = selector.choice
+        local distinctCraft = false
+        for _, optionID in ipairs(choice.options) do
+          for _, candidate in ipairs(choice.details[optionID].steps) do
+            if candidate.from <= skill.rank and skill.rank < candidate.to and candidate.recipe ~= step.recipe then
+              distinctCraft = true
+              break
+            end
+          end
+          if distinctCraft then break end
+        end
+        for groupID, optionID in pairs(choice.details[choice.selected].picks) do
+          local block = guide.plan.source.blocksByID[groupID]
+          if distinctCraft and block and skill.rank >= math.max(block.from, block.selected.from)
+            and skill.rank < math.min(block.to, block.selected.to) then
+            paths[groupID] = optionID
+          end
+        end
+      end
+    end
     self.craftingCast = { id = castID, startTime = startTime, guide = guide, step = step,
-      rank = skill.rank, before = before }
+      rank = skill.rank, before = before, paths = paths }
   end
+end
+
+local pendingPathNames = {}
+local function paintPathName(panel, requestIfMissing)
+  -- Single-recipe titles can use the client's translation. Sequence and
+  -- acquisition titles describe the whole path, even halfway through it.
+  local id = panel.pathTitle == panel.iconLabel and panel.iconSpellID
+  local recipe = id and C_TradeSkillUI and C_TradeSkillUI.GetRecipeInfo and C_TradeSkillUI.GetRecipeInfo(id)
+  local name = recipe and recipe.name
+  if not name and id and C_Spell and C_Spell.GetSpellInfo then
+    local spell = C_Spell.GetSpellInfo(id)
+    name = spell and spell.name
+    if not name and requestIfMissing and not pendingPathNames[id] and C_Spell.RequestLoadSpellData then
+      pendingPathNames[id] = true
+      addon.RequestRecipeSpellData(id)
+    end
+  end
+  local caption = name or panel.pathTitle
+  if panel.name:GetText() ~= caption then
+    panel.name:SetText(caption)
+    return true
+  end
+end
+
+local function renderPaths(row, choice)
+  row.optionCount = choice and #choice.options or 0
+  row.hasChoiceHeadings = choice and choice.hasHeadings
+  row.recipe:SetShown(not row.hasChoiceHeadings)
+  if choice and not row.pathRule then
+    row.pathRule = row:CreateTexture(nil, "ARTWORK")
+    row.pathRule:SetPoint("BOTTOMLEFT", 5, 0)
+    row.pathRule:SetPoint("BOTTOMRIGHT", -5, 0)
+    row.pathRule:SetHeight(1)
+    row.pathRule:SetColorTexture(0.42, 0.58, 0.72, 0.55)
+  end
+  if row.pathRule then row.pathRule:SetShown(not not choice) end
+  while #row.choicePanels < row.optionCount do addChoicePanel(row) end
+  for i, panel in ipairs(row.choicePanels) do
+    local id = choice and choice.options[i]
+    panel:SetShown(id ~= nil)
+    if id then
+      local detail = choice.details[id]
+      panel.headingText = row.hasChoiceHeadings and detail.heading
+      if panel.headingText and not panel.heading then
+        panel.heading = label(panel, fonts.heading, 0, 0, 1)
+        panel.heading:SetJustifyH("CENTER")
+        panel.heading:SetWordWrap(true)
+        panel.separator = label(panel, fonts.heading, 0, 0, 1)
+        panel.separator:SetText("or")
+        panel.separator:SetWidth(math.ceil(panel.separator:GetUnboundedStringWidth()) + 2)
+        panel.separator:SetJustifyH("CENTER")
+        paint(panel.heading, colors.gold)
+        paint(panel.separator, colors.gold)
+      end
+      if panel.heading then
+        panel.heading:Hide()
+        panel.separator:Hide()
+      end
+      local selected = id == choice.selected
+      panel.choiceId, panel.optionID, panel.isSelected, panel.picks = choice.id, id, selected, detail.picks
+      panel.tint:SetColorTexture(0.53, 0.72, 0.90, selected and 0.26 or 0.08)
+      panel.selection:SetShown(selected)
+      local price = detail.toBuy and coinAmount(detail.toBuy) or "Price missing"
+      panel.pathTitle = detail.name
+      local recipe = detail.iconRecipe or detail.recipe
+      local acquisition = acquisitionFor(row.profession, recipe)
+      bindRecipeIcon(panel, acquisition or detail, acquisition, recipe, row.profession, false, false)
+      paintPathName(panel, true)
+      panel.price:SetText(price)
+      panel.priceInk = math.ceil(panel.price:GetUnboundedStringWidth()) + 1
+      paint(panel.name, selected and colors.recipeCurrent or colors.text)
+    else
+      panel.picks = nil
+      iconRows[panel] = nil
+    end
+  end
+end
+
+-- Size the window for the full set of estimates, even on a route with no odds.
+local costWidth, chanceWidth = 144, 146
+local estimateWidth
+local panelSizing = { outer = 36, gap = 10, guideInsets = 36, shoppingShare = 0.30, shoppingMin = 248, recipeMin = 180 }
+
+local function inlineGuideWidth()
+  return stepColumns.recipe + panelSizing.recipeMin + 2 * rowPadding + estimateWidth
+end
+
+local function measureEstimateColumns(parent)
+  local ruler = parent:CreateFontString(nil, "OVERLAY")
+  ruler:SetFontObject(fonts.body)
+  -- Measure all significant digits against WoW's current font and actual coin
+  -- textures. This also accommodates fonts where the digit widths differ.
+  for digit = 1, 9 do
+    local gold = tonumber(tostring(digit):rep(7))
+    ruler:SetText("−" .. coinAmount(gold * 10000 + digit * 1111))
+    costWidth = math.max(costWidth, math.ceil(ruler:GetUnboundedStringWidth()) + 12)
+  end
+  ruler:SetFontObject(fonts.caption)
+  ruler:SetText("99.9% skill-up chance")
+  chanceWidth = math.max(chanceWidth, math.ceil(ruler:GetUnboundedStringWidth()) + 8)
+  ruler:Hide()
+  estimateWidth = costWidth + chanceWidth
+end
+
+local function fitRowCost(row, width)
+  if row.fittedWidth == width then return end
+  row.fittedWidth = width
+  local copper = row.copper
+  local expense = copper and copper > 0
+  local sign = expense and "−" or ""
+  paint(row.cost, expense and colors.red or (copper and colors.text or colors.muted))
+  row.cost:SetText(copper and (sign .. coinAmount(copper)) or "Price missing")
+  if copper and row.cost:GetUnboundedStringWidth() > width then
+    -- Unusually high totals use a short gold amount in the reserved slot.
+    local gold = copper / 10000
+    local amount = gold >= 1000000000000 and ("%.3gT"):format(gold / 1000000000000)
+      or gold >= 1000000000 and ("%.3gB"):format(gold / 1000000000)
+      or gold >= 1000000 and ("%.3gM"):format(gold / 1000000)
+      or gold >= 1000 and ("%.3gK"):format(gold / 1000) or ("%.3g"):format(gold)
+    row.cost:SetText(sign .. amount .. "|TInterface\\MoneyFrame\\UI-GoldIcon:12:12:1:0|t")
+  end
+end
+
+local function measureRouteEstimates(rows)
+  local cost, chance = 0, 0
+  for _, row in ipairs(rows) do
+    if not row:IsShown() then break end
+    if row.cost:IsShown() then
+      fitRowCost(row, costWidth - 6)
+      cost = math.max(cost, math.ceil(row.cost:GetUnboundedStringWidth()) + 1)
+      if row.chance:GetText() ~= "" then
+        chance = math.max(chance, math.ceil(row.chance:GetUnboundedStringWidth()) + 1)
+      end
+    end
+  end
+  local chanceSpace = chance > 0 and chance + rowPadding or 0
+  return { cost = cost, chance = chance, chanceSpace = chanceSpace, width = cost + chanceSpace }
+end
+
+local function layoutRowEstimate(row, width, top, columns)
+  local wrapChance = columns.chance > 0 and width - 2 * rowPadding < columns.width
+  local costRight = -rowPadding - (wrapChance and 0 or columns.chanceSpace)
+  row.cost:SetPoint("TOPRIGHT", costRight, -top)
+  row.cost:SetWidth(columns.cost)
+  local chanceTop = wrapChance and top + 17 or top
+  row.chance:SetPoint("TOPRIGHT", -rowPadding, -chanceTop)
+  row.chance:SetWidth(columns.chance)
+  return chanceTop + 17
+end
+
+local function layoutCraft(row, width, columns)
+  local recipeTop = rowPadding + centeredFontInset(row.icon:GetHeight(), fonts.body)
+  local captionTop = rowPadding + centeredFontInset(row.icon:GetHeight(), fonts.caption)
+  row.skill:SetPoint("TOPLEFT", stepColumns.skill, -captionTop)
+  local inline = width >= inlineGuideWidth()
+  local right = width - rowPadding
+  if row.check:IsShown() then
+    right = right - (row.made:IsShown() and 110 or 24)
+  elseif inline then
+    right = right - columns.width - rowPadding
+  end
+  row.recipe:SetWidth(math.max(1, right - stepColumns.recipe))
+  row.recipe:SetPoint("TOPLEFT", stepColumns.recipe, -recipeTop)
+  local bottom = recipeTop + math.ceil(row.recipe:GetStringHeight()) + 4
+  if row.keep:IsShown() then
+    local keepX = stepColumns.recipe + math.ceil(row.recipe:GetUnboundedStringWidth()) + 7
+    local keepWidth = math.ceil(row.keep:GetUnboundedStringWidth()) + 1
+    local beside = keepX + keepWidth <= right
+    row.keep:SetWidth(keepWidth)
+    row.keep:SetPoint("TOPLEFT", beside and keepX or stepColumns.recipe, beside and -captionTop or -bottom)
+    if not beside then bottom = bottom + math.ceil(row.keep:GetStringHeight()) + 2 end
+  end
+  if row.cost:IsShown() then
+    local estimateBottom = layoutRowEstimate(row, width, inline and captionTop or bottom, columns)
+    bottom = math.max(bottom, estimateBottom)
+  end
+  if row.fallback and row.fallback:IsShown() then
+    row.fallback:SetWidth(math.max(1, width - stepColumns.recipe - 6))
+    row.fallback:SetPoint("TOPLEFT", stepColumns.recipe, -bottom)
+    bottom = bottom + math.ceil(row.fallback:GetStringHeight()) + 4
+  end
+  if row.hasLearningLine then return math.max(rowPadding + 24, bottom) end
+  return math.max(stepRowHeight, bottom + rowPadding)
+end
+
+local function remainingCraft(step, made)
+  if step.prep and made and made > 0 then
+    return math.max(0, step.crafts - made), addon.RemainingPrepCost(step, made)
+  end
+  return step.crafts, step.details and step.details.materialCost
+end
+
+local function layoutChoiceHeadings(row, first, last, inset, gap, top)
+  local tabs = row.choicePanels
+  local separatorWidth = tabs[first].separator:GetWidth()
+  if first > 1 and tabs[first - 1].headingText ~= tabs[first].headingText then
+    local separator = tabs[first].separator
+    separator:SetPoint("TOP", row, "TOP", 0, -top)
+    separator:Show()
+    top = top + math.ceil(separator:GetStringHeight()) + 2
+  end
+  local height, i = 16, first
+  while i <= last do
+    local tab, finish = tabs[i], i
+    while finish < last and tabs[finish + 1].headingText == tab.headingText do finish = finish + 1 end
+    local span = tabs[finish].left + tabs[finish]:GetWidth() - tab.left
+    local padding = math.ceil(separatorWidth / 2) + 3
+    tab.heading:SetText(tab.headingText)
+    if i == 1 then
+      local skillSpace = stepColumns.skill + math.ceil(row.skill:GetUnboundedStringWidth()) + 5 - inset
+      if tab.heading:GetUnboundedStringWidth() > span - 2 * skillSpace then
+        top = top + math.ceil(row.skill:GetStringHeight()) + 2
+      else
+        padding = math.max(padding, skillSpace)
+      end
+    end
+    tab.heading:SetWidth(math.max(1, span - 2 * padding))
+    tab.heading:SetPoint("TOPLEFT", row, "TOPLEFT", inset + tab.left + padding, -top)
+    tab.heading:Show()
+    height = math.max(height, math.ceil(tab.heading:GetStringHeight()))
+    if i > first then
+      tab.separator:SetPoint("TOPLEFT", row, "TOPLEFT", inset + tab.left - (gap + separatorWidth) / 2, -top)
+      tab.separator:Show()
+    end
+    i = finish + 1
+  end
+  return top + height + 6
+end
+
+local function layoutPathTabs(row, width)
+  row.skill:SetPoint("TOPLEFT", stepColumns.skill, -rowPadding)
+  local inset, gap = rowPadding, 6
+  local available = math.max(1, width - 2 * inset)
+  local minTabWidth = 162
+  for i = 1, row.optionCount do
+    minTabWidth = math.max(minTabWidth, row.choicePanels[i].priceInk + 86)
+  end
+  local columns = math.max(1, math.min(row.optionCount, math.floor((available + gap) / (minTabWidth + gap))))
+  local top = rowPadding
+  if not row.hasChoiceHeadings then
+    row.recipe:SetPoint("TOPLEFT", stepColumns.recipe, -rowPadding)
+    row.recipe:SetWidth(math.max(1, width - stepColumns.recipe - inset))
+    top = top + math.max(16, math.ceil(row.recipe:GetStringHeight())) + 6
+  end
+  for first = 1, row.optionCount, columns do
+    local last = math.min(first + columns - 1, row.optionCount)
+    local bandHeight = 27
+    for i = first, last do
+      local tab = row.choicePanels[i]
+      local column = i - first
+      local left = math.floor((available + gap) * column / columns)
+      local right = math.floor((available + gap) * (column + 1) / columns) - gap
+      local tabWidth = right - left
+      local priceWidth = math.min(tab.priceInk, math.max(1, tabWidth - 30))
+      local priceLeft = tabWidth - 8 - priceWidth
+      local titleWidth = math.max(1, priceLeft - 35)
+      tab.left = left
+      if tab.heading then
+        tab.heading:Hide()
+        tab.separator:Hide()
+        tab.separator:ClearAllPoints()
+      end
+      tab:SetWidth(tabWidth)
+      tab.name:SetWidth(titleWidth)
+      local titleHeight = math.ceil(tab.name:GetStringHeight())
+      tab.price:SetPoint("TOPLEFT", priceLeft, -6)
+      tab.price:SetWidth(priceWidth)
+      bandHeight = math.max(bandHeight, titleHeight + 12, math.ceil(tab.price:GetStringHeight()) + 12)
+    end
+    if row.hasChoiceHeadings then top = layoutChoiceHeadings(row, first, last, inset, gap, top) end
+    for i = first, last do
+      local tab = row.choicePanels[i]
+      tab:SetPoint("TOPLEFT", row, "TOPLEFT", inset + tab.left, -top)
+      tab:SetHeight(bandHeight)
+    end
+    top = top + bandHeight + gap
+  end
+  return top
 end
 
 local function updateScrollAreas()
   local stepWidth, stepHeight = frame.stepScroll:GetSize()
   local itemWidth, itemHeight = frame.itemScroll:GetSize()
-  frame.stepContent:SetSize(stepWidth, math.max(stepHeight, (frame.stepCount or 0) * stepRowHeight))
-  local recipeWidth = stepWidth - stepColumns.recipe - stepColumns.crafts
+  local columns = measureRouteEstimates(frame.steps)
+  local y = 0
   for _, row in ipairs(frame.steps) do
-    row.recipe:SetWidth(recipeWidth)
-    row.keep:SetWidth(recipeWidth)
-    local panelWidth = math.max(1, (stepWidth - stepColumns.icon - 8) / 2)
-    for option, panel in ipairs(row.choicePanels) do
-      panel:ClearAllPoints()
-      panel:SetPoint("LEFT", row, "LEFT", stepColumns.icon + (option - 1) * panelWidth, 0)
-      panel:SetWidth(panelWidth - 3)
-      panel.name:SetWidth(math.max(1, panelWidth - (panel.reserveRight and 62 or 35)))
+    if not row:IsShown() then break end
+    local height = stepRowHeight
+    if row.optionCount > 0 then
+      height = layoutPathTabs(row, stepWidth)
+    elseif row.learning then
+      height = layoutLearning(row, stepWidth)
+    else
+      height = layoutCraft(row, stepWidth, columns)
     end
+    if y > 0 and not row.learning then y = y + 2 end
+    row.offset = y
+    row:SetPoint("TOPLEFT", 0, -y)
+    row:SetPoint("TOPRIGHT", 0, -y)
+    row:SetHeight(height)
+    y = y + height
   end
+  frame.stepContent:SetSize(stepWidth, math.max(stepHeight, y))
   frame.itemContent:SetWidth(itemWidth)
   local y = 0
   for _, group in ipairs(frame.shoppingGroups) do
@@ -802,8 +1458,9 @@ local function updateScrollAreas()
         row:SetPoint("TOPLEFT", 0, -y)
         row:SetPoint("TOPRIGHT", 0, -y)
         local countWidth = row.count:GetWidth() + (row.check:IsShown() and 14 or 0)
-        row.name:SetWidth(math.max(1, itemWidth - countWidth - 8))
-        local height = math.max(18, math.ceil(row.name:GetStringHeight()))
+        row.name:SetWidth(math.max(1, itemWidth - countWidth - 38))
+        addon.SizeTooltipName(row.nameTarget)
+        local height = math.max(17, math.ceil(row.name:GetStringHeight()), math.ceil(row.count:GetStringHeight())) + 8
         row:SetHeight(height)
         y = y + height + 6
       end
@@ -818,30 +1475,74 @@ local function updateScrollAreas()
   end
 end
 
-local function guardDirections(profession, city)
-  return string.format("Ask a guard in %s for the %s trainer.", city or "a capital city", profession)
-end
-
 local function nextTrainer(profession, maximum)
   local faction = UnitFactionGroup and UnitFactionGroup("player")
   local trainers = (maximum == 225 and artisanTrainers[profession])
     or (maximum == 150 and profession == "Enchanting" and expertEnchantingTrainers)
     or (maximum == 150 and profession == "Cooking" and expertCookingVendors)
     or (maximum == 150 and profession == "First Aid" and expertFirstAidVendors)
+    or (maximum == 150 and expertTrainers[profession])
+    or (maximum == 75 and journeymanTrainers[profession])
+    or (maximum == 0 and apprenticeTrainers[profession])
   if trainers then
     local trainer = trainers.name and trainers or trainers[faction]
-    if trainer then return trainer, trainer.location end
-    return nil, string.format("%s · %s / %s · %s", trainers.Horde.name, trainers.Horde.location,
-      trainers.Alliance.name, trainers.Alliance.location)
+    if trainer then return { trainer } end
+    return { trainers.Alliance, trainers.Horde }
   end
-  local cities = maximum == 150 and expertTrainingCities[profession]
-  local city = cities and (cities[faction] or (cities.Horde .. " or " .. cities.Alliance))
-  return nil, guardDirections(profession, city)
+  return nil, "Ask a guard in a capital city for the " .. profession .. " trainer."
 end
 
 local function nextTraining(profession, maximum)
   local ranks = specialRanks[profession] or nextRanks
   return ranks[maximum]
+end
+
+local function createRankLocations(parent, x, y, font, width)
+  local group = CreateFrame("Frame", nil, parent)
+  group:SetPoint("TOPLEFT", x, -y)
+  group:SetWidth(width)
+  group.lines = {}
+  for i = 1, 2 do
+    local caption = label(group, font, 0, 0, width)
+    caption:SetWordWrap(true)
+    caption:Hide()
+    group.lines[i] = { caption = caption, pin = createMapPin(group) }
+  end
+  return group
+end
+
+local function layoutRankLocations(group, width)
+  local y = 0
+  group:SetWidth(width)
+  for _, line in ipairs(group.lines) do
+    if line.caption:IsShown() then
+      local pin = line.pin
+      local textWidth = math.max(1, math.min(line.textWidth, width - (pin:IsShown() and 23 or 0)))
+      line.caption:SetPoint("TOPLEFT", 0, -y)
+      line.caption:SetWidth(textWidth)
+      pin:SetPoint("TOPLEFT", textWidth + 3, -y + 3)
+      y = y + (textWidth < line.textWidth and math.max(20, math.ceil(line.caption:GetStringHeight()) + 4) or 20)
+    end
+  end
+  group:SetHeight(math.max(1, y))
+  return y
+end
+
+local function setRankLocations(group, locations, fallback)
+  for i, line in ipairs(group.lines) do
+    local location = locations and locations[i]
+    local faction = locations and #locations > 1 and (i == 1 and "Alliance" or "Horde")
+    local pinned = setMapPin(line.pin, location)
+    line.location = location
+    line.pin.faction = faction
+    local caption = location and (location.name .. " · " .. location.location) or (i == 1 and fallback)
+    if pinned and location.waypointLabel then caption = caption .. " · pin at " .. location.waypointLabel end
+    if faction then caption = faction .. " · " .. caption end
+    line.caption:SetText(caption or "")
+    line.caption:SetShown(caption and caption ~= "" or false)
+    if line.caption:IsShown() then line.textWidth = math.ceil(line.caption:GetUnboundedStringWidth()) + 1 end
+  end
+  return layoutRankLocations(group, group:GetWidth())
 end
 
 local function showNextTrainer(profession, rank, maximum)
@@ -851,39 +1552,50 @@ local function showNextTrainer(profession, rank, maximum)
     if rank < training.skill then status = string.format("%s at skill %d", status, training.skill) end
     if training.level then status = string.format("%s (character level %d)", status, training.level) end
     frame.trainerStatus:SetText(status)
-    local trainer, location = nextTrainer(profession, maximum)
-    setTrainerMapLink(frame.trainerMapLink, trainer, trainer and (trainer.name .. " · " .. location) or location)
+    setRankLocations(frame.trainerLocations, nextTrainer(profession, maximum))
   else
     frame.trainerStatus:SetText("Highest rank in this guide learned")
-    setTrainerMapLink(frame.trainerMapLink, nil, "")
+    setRankLocations(frame.trainerLocations)
   end
 end
 
-local function professionGuide(index, minimum, skill, skipWool, resetPlan)
+local function professionGuide(index, minimum, skill, resetPlan)
   local rank, maximum = skill and skill.rank or 1, skill and skill.maximum
   local guide = anchoredPlans[index]
-  if not guide or resetPlan or guide.requestedTarget ~= settings.target or guide.skipWool ~= skipWool
-    or guide.learned ~= (skill ~= nil) or rank < guide.plan.from then
-    local target = snapTarget(settings.target, minimum)
-    local plan = addon.GetPlan(index, target, true, rank, nil, skipWool, maximum,
-      settings.recipeChoices[routes[index].name])
+  local decisionsChanged
+  if guide and (guide.checkBags or guide.checkPrices) then
+    decisionsChanged = (guide.checkPrices and addon.AutomaticPathsChanged(guide.plan, true))
+      or (guide.checkBags and (addon.PathAvailabilityChanged(guide.plan) or addon.AutomaticPathsChanged(guide.plan, false)))
+    guide.checkBags, guide.checkPrices = nil, nil
+  end
+  local overtimeRank = addon.GetOvertimeRank and addon.GetOvertimeRank() or 0
+  local options = { overtimeRank = overtimeRank, actualSkill = skill and rank or false }
+  local choices = not settings.pickCheapest and settings.recipeChoices[routes[index].name] or nil
+  if not guide or guide.learned ~= (skill ~= nil) or rank < guide.plan.from then
+    local target = snapTarget(settings.target, minimum, index)
+    local plan = addon.GetPlan(index, target, true, rank, nil, false, maximum,
+      choices, nil, options)
     guide = {
-      plan = plan, steps = addon.GetGuideSteps(index, plan), skipWool = skipWool, made = {},
-      anchorSkill = rank,
+      plan = plan, steps = addon.GetGuideSteps(index, plan, settings.pickCheapest), made = {},
+      anchorSkill = rank, overtimeRank = overtimeRank,
       requestedTarget = settings.target, learned = skill ~= nil, maximum = maximum,
-      craftingTime = formatDuration(addon.GetCraftingMilliseconds(plan)), bagSpace = addon.GetShoppingBagSpace(plan),
     }
     anchoredPlans[index] = guide
-  elseif rank > guide.plan.from or (routes[index].name == "First Aid" and maximum ~= guide.maximum) then
+  elseif guide.refreshInputs or resetPlan or decisionsChanged or rank > guide.plan.from or maximum ~= guide.maximum
+    or guide.requestedTarget ~= settings.target or guide.overtimeRank ~= overtimeRank then
     local oldSteps, oldMade = guide.steps, guide.made
-    guide.maximum = maximum
-    -- A skill-up craft can put a reagent for later steps into the bags.
-    guide.plan = addon.GetPlan(index, guide.plan.cap, true, rank, guide.plan, skipWool, maximum,
-      nil, guide.anchorSkill)
-    guide.steps, guide.made = addon.GetGuideSteps(index, guide.plan), {}
+    -- Keep the guide object that owns the current cast and rebind surviving rows below.
+    guide.maximum, guide.overtimeRank, guide.requestedTarget = maximum, overtimeRank, settings.target
+    guide.refreshInputs = nil
+    options.startedPaths = guide.plan.startedPaths
+    local target = guide.plan.cap
+    if resetPlan or target ~= settings.target then target = snapTarget(settings.target, minimum, index) end
+    guide.plan = addon.GetPlan(index, target, true, rank, nil, false, maximum,
+      choices, guide.anchorSkill, options)
+    guide.steps, guide.made = addon.GetGuideSteps(index, guide.plan, settings.pickCheapest), {}
     for _, step in ipairs(guide.steps) do
       for _, old in ipairs(oldSteps) do
-        if old.recipe == step.recipe and old.from == step.from and old.to == step.to and old.prep == step.prep then
+        if step.recipe and old.recipe == step.recipe and old.from == step.from and old.to == step.to and old.prep == step.prep then
           guide.made[step] = oldMade[old]
           if frame.craftingCast and frame.craftingCast.guide == guide and frame.craftingCast.step == old then
             frame.craftingCast.step = step
@@ -957,7 +1669,6 @@ showRoute = function(index, keepScroll, resetPlan)
   local rank, maximum = skill and skill.rank or 1, skill and skill.maximum
   if resetPlan then
     settings.target = nextSkillTarget(rank)
-    settings.skipWool = nil
   end
   local profession = index and routes[index].name
   local portraitIcon = profession and gameIconPath .. professionIcons[profession] or plannerIcon
@@ -966,11 +1677,7 @@ showRoute = function(index, keepScroll, resetPlan)
   frame.welcome:SetShown(index == nil)
   frame.targetControls:SetShown(index ~= nil)
   frame.applyEnchant:SetShown(profession == "Enchanting")
-  local isTailoring = profession == "Tailoring"
-  local skipWool = isTailoring and settings.skipWool ~= false
-  frame.skipWool:SetChecked(skipWool)
   if not index then
-    frame.skipWool:Hide()
     frame.potionRoute:Hide()
     frame.guideFooter:Hide()
     frame.planPage:Hide()
@@ -980,9 +1687,8 @@ showRoute = function(index, keepScroll, resetPlan)
     frame.copyPanel:Hide()
     return
   end
-  frame.skipWool:SetShown(isTailoring and rank < 150)
   local minimum = skill and math.min(rank, maxTarget) or targetStep
-  local guide = professionGuide(index, minimum, skill, skipWool, resetPlan)
+  local guide = professionGuide(index, minimum, skill, resetPlan)
   local route = guide.plan
   local target = route.cap
   frame.syncTarget(target, minimum, skill and rank)
@@ -992,7 +1698,8 @@ showRoute = function(index, keepScroll, resetPlan)
   local showTraining = capped and not frame.viewingCappedPlan
   local choices = settings.recipeChoices[profession]
   frame.potionRoute:SetChecked(choices ~= nil and choices.potions == true)
-  frame.potionRoute:SetShown(profession == "First Aid" and not showTraining)
+  frame.potionRoute:SetShown(profession == "First Aid" and not settings.pickCheapest and not showTraining)
+  frame.pickCheapest:SetChecked(settings.pickCheapest)
   frame.planPage:SetShown(not showTraining)
   frame.guideFooter:SetShown(not showTraining)
   frame.trainPage:SetShown(showTraining)
@@ -1003,7 +1710,6 @@ showRoute = function(index, keepScroll, resetPlan)
   if showTraining then
     selectedPlan = nil
     frame.copyPanel:Hide()
-    local trainer, location = nextTrainer(profession, maximum)
     frame.cappedIcon:SetTexture(skill.icon or gameIconPath .. professionIcons[profession])
     frame.cappedTitle:SetText(training.action or string.format("Train %s %s", training.name, profession))
     frame.cappedWarning:SetText(training.instructions or string.format(
@@ -1013,118 +1719,120 @@ showRoute = function(index, keepScroll, resetPlan)
       requirements = string.format("%s · Requires character level %d", requirements, training.level)
     end
     frame.cappedRequirements:SetText(requirements)
-    setTrainerMapLink(frame.cappedMapLink, trainer, trainer and trainer.name or "")
-    frame.cappedTrainer:SetShown(trainer ~= nil)
-    local locationTop = trainer and 100 or 77
-    frame.cappedLocation:SetPoint("TOPLEFT", 16, -locationTop)
-    frame.cappedLocation:SetText(location)
-    frame.cappedBanner:SetHeight(locationTop + math.max(17, frame.cappedLocation:GetStringHeight()) + 16)
+    local locationHeight = setRankLocations(frame.cappedLocations, nextTrainer(profession, maximum))
+    frame.cappedBanner:SetHeight(77 + locationHeight + 13)
     return
   end
   selectedPlan = route
-  if frame.copyPanel and frame.copyPanel:IsShown() then
-    if not keepScroll or (frame.copyingShoppingList and copyText ~= addon.ImportString(route)) then
-      frame.copyPanel:Hide()
-    end
-  end
+  if frame.copyPanel and not keepScroll then frame.copyPanel:Hide() end
   if capped then
     showNextTrainer(profession, rank, maximum)
   elseif rank >= target then
     frame.trainerStatus:SetText(string.format("Target reached at skill %d", rank))
-    setTrainerMapLink(frame.trainerMapLink, nil, "")
+    setRankLocations(frame.trainerLocations)
   elseif skill then
     showNextTrainer(profession, rank, maximum)
   else
     frame.trainerStatus:SetText("Learn " .. profession)
-    setTrainerMapLink(frame.trainerMapLink, nil, guardDirections(profession))
+    setRankLocations(frame.trainerLocations, nextTrainer(profession, 0))
   end
+  frame.layoutRankPanels(frame, frame:GetSize())
   local cost = route.cost
-  local source = ""
-  if cost.gross == nil and #route.shoppingAuction > 0 then
-    if cost.available then
-      source = string.format("Auctionator prices missing for %d item%s", #cost.missing, #cost.missing == 1 and "" or "s")
-    else
-      source = "Auctionator required for prices"
-    end
-  end
-  frame.priceStatus:SetText(source)
+  frame.updateMarketPrompt()
   showMoney(frame.costs[1], cost.gross and -cost.gross)
   showMoney(frame.costs[2], cost.toBuy, false, true)
   showMoney(frame.costs[3], cost.owned, false, true)
   showMoney(frame.costs[4], route.from < route.cap and route.revenue or nil)
   showMoney(frame.costs[5], cost.net and -cost.net, true)
   showShoppingBagSpace(guide.bagSpace)
-  frame.importButton:SetEnabled(#route.auction > 0)
-  local latestCompletedRow
-  while #frame.steps < #guide.steps do addStepRow() end
+  local latestCompletedRow, currentSelector
+  local display = displaySteps(guide.steps, profession, rank)
+  local learningMarket = addon.PriceReader()
+  local groupIndex = 0
+  while #frame.steps < #display do addStepRow() end
   for i, row in ipairs(frame.steps) do
-    local step = guide.steps[i]
-    local made = step and guide.made[step]
-    local complete = step and (rank >= step.to or (step.prep and made and made >= step.crafts))
-    local current = step and not complete and rank >= step.from and rank < step.to
+    local step = display[i]
     row:SetShown(step ~= nil)
-    showRecipeIcon(row, step, complete)
-    row.marker:SetShown(not not current)
-    row.check:SetShown(not not complete)
-    row.made:SetShown(not not (complete and made))
-    if step and rank >= step.to then latestCompletedRow = i end
     if step then
-      row.profession, row.professionLearned = profession, skill ~= nil
-      local hasChoice = not step.prep and step.choice ~= nil
-      row.icon:SetShown(not hasChoice and row.iconName ~= nil)
-      row.recipe:SetShown(not hasChoice)
-      row.crafts:SetShown(not hasChoice)
-      row.check:SetShown(not hasChoice and not not complete)
-      row.made:SetShown(not hasChoice and not not (complete and made))
-      for option, panel in ipairs(row.choicePanels) do
-        panel:SetShown(hasChoice)
-        if hasChoice then
-          local name = step.choice.options[option]
-          local selected = name == step.recipe
-          panel.optionName, panel.selectedName, panel.choiceId = name, step.recipe, step.choice.id
-          panel.completed, panel.isSelected = complete, selected
-          panel.made = selected and made
-          panel.fill:SetColorTexture(selected and 0.38 or 0.16, selected and 0.27 or 0.12,
-            selected and 0.14 or 0.08, selected and 0.55 or 0.40)
-          panel.selection:SetShown(selected)
-          panel.selection:SetColorTexture(complete and 0.57 or 0.95, complete and 0.77 or 0.73,
-            complete and 0.59 or 0.34, 1)
-          local icon = addon.recipeIcons[name] or (name == "Mithril Spurs" and "ability_rogue_sprint")
-          panel.icon:SetTexture(icon and ("Interface\\Icons\\" .. icon) or "Interface\\Icons\\INV_Misc_QuestionMark")
-          panel.icon:SetDesaturated(not not complete)
-          panel.name:SetText(name)
-          local showCount = selected and not complete and step.to > route.from
-          panel.reserveRight = showCount or (selected and complete)
-          panel.count:SetShown(showCount)
-          panel.completedCheck:SetShown(selected and complete)
-          if showCount then panel.count:SetText("×" .. step.crafts) end
-          paint(panel.name, complete and colors.recipeComplete or (selected and colors.recipeCurrent or colors.text))
-        end
+      if not step.learn then groupIndex = groupIndex + 1 end
+      local recipeStep = step.learn and display[i - 1] or step
+      local made = guide.made[recipeStep]
+      local complete = rank >= step.to or (recipeStep.prep and made and made >= recipeStep.crafts)
+      local current = not complete and rank >= step.from and rank < step.to
+      if rank >= step.to then latestCompletedRow = i end
+      row.profession, row.searchName, row.learning = profession, step.recipe, step.learn
+      row.pathSelector, row.groupID = step.pathSelector, step.pathSelector and step.choice.id
+      row.details = not complete and step.details or nil
+      row.acquisition = step.acquisition or (step.recipe and acquisitionFor(profession, step.recipe))
+      local craft = not step.pathSelector and not step.learn
+      row.hasLearningLine = craft and display[i + 1] and display[i + 1].learn
+      renderPaths(row, step.pathSelector and step.choice)
+      row.marker:SetShown(not not (current and craft))
+      row.icon:SetShown(not step.pathSelector)
+      if step.pathSelector then
+        iconRows[row] = nil
+        if current and not currentSelector then currentSelector = i end
+      else
+        bindRecipeIcon(row, step.details or step, row.acquisition, step.item or step.recipe, profession, step.learn, complete)
       end
-      if current then
+      row.check:SetShown(craft and not not complete)
+      row.made:SetShown(craft and not not (complete and made))
+      if step.pathSelector then
+        row.background:SetColorTexture(0.12, 0.19, 0.26, 1)
+      elseif current then
         row.background:SetColorTexture(0.78, 0.52, 0.20, 0.16)
       else
-        row.background:SetColorTexture(0.94, 0.76, 0.54, i % 2 == 1 and 0.035 or 0)
+        row.background:SetColorTexture(0.94, 0.76, 0.54, groupIndex % 2 == 1 and 0.035 or 0)
       end
-      local stepColor = complete and colors.complete or (current and colors.current)
-        or colors.text
-      local recipeColor = complete and colors.recipeComplete or (current and colors.recipeCurrent)
-        or colors.text
-      paint(row.recipe, recipeColor)
-      paint(row.skill, stepColor)
-      paint(row.crafts, stepColor)
-      row.skill:SetText(step.prep and "Prep" or string.format("%d–%d", step.from, step.to))
-      row.recipe:SetText(step.recipe)
-      local showMade = complete and made
-      row.crafts:SetPoint("TOPRIGHT", -6, showMade and -3 or 0)
-      row.crafts:SetHeight(showMade and 17 or stepRowHeight)
-      row.crafts:SetText(step.to <= route.from and "" or ("×" .. step.crafts))
-      if showMade then row.made:SetText("Made ×" .. made) end
+      local color = complete and colors.complete or (current and colors.current) or colors.text
+      if craft then row.icon:SetPoint("TOPLEFT", stepColumns.icon, -rowPadding) end
+      row.skill:SetShown(not step.learn)
+      if not step.learn then
+        row.skill:SetText(step.prep and "Prep" or string.format("%d - %d", step.from, step.to))
+      end
+      row.icon:SetSize(step.learn and 14 or 24, step.learn and 14 or 24)
+      row.recipe:SetFontObject(step.pathSelector and fonts.heading or step.learn and fonts.note or fonts.body)
+      paint(row.skill, color)
+      paint(row.recipe, step.pathSelector and colors.gold or color)
+      local remaining, copper
+      if craft and not complete then
+        remaining, copper = remainingCraft(step, made)
+      end
+      if craft then
+        row.recipe:SetText(remaining and (step.recipe .. " x" .. remaining) or step.recipe)
+      elseif step.pathSelector then
+        row.recipe:SetText(step.choice.name or "Choose a path")
+      end
+      bindLearningSources(row, colors.muted)
+      row.learnPrice:SetShown(not not step.learn)
+      if step.learn then
+        local price, caption = addon.GetAcquisitionPrice(profession, step.recipe, learningMarket)
+        if price then
+          local amount = price == 0 and "Free" or coinAmount(price)
+          row.learnPrice:SetText(caption and (caption .. " " .. amount) or amount)
+        else
+          row.learnPrice:SetText(caption or "Price unknown")
+        end
+      end
+      local hint = craft and not complete and step.fallbackAt and step.to >= step.fallbackAt and step.fallbackHint
+      if hint then
+        if not row.fallback then
+          row.fallback = label(row, fonts.caption, stepColumns.recipe, 0, 1)
+          row.fallback:SetWordWrap(true)
+          paint(row.fallback, colors.muted)
+        end
+        row.fallback:SetText(hint)
+      end
+      if row.fallback then row.fallback:SetShown(not not hint) end
+      if made then row.made:SetText("Made ×" .. made) end
+      if row.copper ~= copper then row.fittedWidth = nil end
+      row.copper = copper
+      row.chance:SetText(remaining and chanceText(step.details) or "")
+      row.chance:SetShown(remaining ~= nil)
+      row.cost:SetShown(remaining ~= nil)
+      if not row.cost:IsShown() then row.cost:SetText(""); row.fittedWidth = nil end
       row.keep:SetText(step.keep and ("Keep ×" .. step.keep) or "")
-      row.keep:SetShown(not hasChoice and step.keep ~= nil)
-      row.recipe:SetPoint("TOPLEFT", stepColumns.recipe, step.keep and -3 or 0)
-      row.recipe:SetHeight(step.keep and 18 or stepRowHeight)
-      row.recipe:SetMaxLines(step.keep and 1 or 2)
+      row.keep:SetShown(craft and step.keep ~= nil)
     end
   end
 
@@ -1132,11 +1840,11 @@ showRoute = function(index, keepScroll, resetPlan)
   showShoppingItems(frame.shoppingGroups[2], route.shoppingVendor)
   frame.emptyShopping:SetShown(#route.shoppingAuction == 0 and #route.shoppingVendor == 0)
   frame.emptySteps:SetShown(#guide.steps == 0)
-  frame.stepCount = #guide.steps
   frame.layoutShopping()
   if not keepScroll or latestCompletedRow ~= frame.latestCompletedRow then
     local scroll = frame.stepScroll
-    local offset = latestCompletedRow and (latestCompletedRow - 1) * stepRowHeight or 0
+    local focus = currentSelector or (latestCompletedRow and math.min(latestCompletedRow + 1, #display))
+    local offset = focus and frame.steps[focus].offset or 0
     stopWheelScroll(scroll)
     scroll:SetVerticalScroll(math.min(offset, scroll:GetVerticalScrollRange()))
   end
@@ -1229,7 +1937,6 @@ local function showDebugPage()
   frame.planPage:Hide()
   frame.trainPage:Hide()
   frame.copyPanel:Hide()
-  frame.skipWool:Hide()
   frame.potionRoute:Hide()
   frame.applyEnchant:Hide()
   clearCraftingFeedback(frame)
@@ -1245,14 +1952,19 @@ local function selectProfession(index, resetPlan)
   showRoute(index, nil, resetPlan)
 end
 
-local function showCopy(value, heading, instructions)
-  copyText = value
-  frame.copyingShoppingList = instructions ~= nil
-  frame.copyHeading:SetText(heading)
-  frame.copyInstructions:SetText(instructions or "")
-  frame.copyInstructions:SetShown(instructions ~= nil)
-  frame.copyPanel:SetHeight(instructions and 132 or 110)
+local function showGuideLink(plan)
+  copyText = plan.url
+  frame.copyHeading:SetText("Copy guide link (Ctrl+C)")
+  local notes = frame.copyNotes
+  local pins = addon.GetGuidePins and addon.GetGuidePins(plan.name)
+  local text, links = locationLinks(plan.notes or "", pins)
+  notes.destinations = links
+  notes.label:SetText(text)
+  notes:SetShown(text ~= "")
   frame.copyPanel:Show()
+  local notesHeight = text ~= "" and math.ceil(notes.label:GetStringHeight()) or 0
+  notes:SetHeight(math.max(1, notesHeight))
+  frame.copyPanel:SetHeight(110 + (text ~= "" and notesHeight + 10 or 0))
   frame.copyBox:SetText(copyText)
   frame.copyBox:SetFocus()
   frame.copyBox:HighlightText()
@@ -1264,25 +1976,29 @@ local function plannerScreenSize()
 end
 
 local function setPlannerSize(professions, width, height)
-  local stockWidth, stockHeight
   if professions and professions.ProfessionsOverviewTab then
     frame:SetScale(professions:GetEffectiveScale() / UIParent:GetEffectiveScale())
-    stockWidth, stockHeight = professions:GetSize()
   end
-  local minWidth, minHeight = 640, 560
+  local guideSpace = inlineGuideWidth() + panelSizing.guideInsets + panelSizing.gap
+  local minWidth = panelSizing.outer + math.max(guideSpace + panelSizing.shoppingMin,
+    math.ceil(guideSpace / (1 - panelSizing.shoppingShare)))
+  local minHeight = 560
   local screenWidth, screenHeight = plannerScreenSize()
   local tabOverhang = SidePanelTabButtonMixin.CalculateTabSizeBasedOnTabArt()
-  local maxWidth = math.max(minWidth, screenWidth - 24 - tabOverhang)
-  local maxHeight = math.max(minHeight, screenHeight - 24)
+  local maxWidth = math.max(1, screenWidth - 24 - tabOverhang)
+  local maxHeight = math.max(1, screenHeight - 24)
+  minWidth, minHeight = math.min(minWidth, maxWidth), math.min(minHeight, maxHeight)
   frame:SetResizeBounds(minWidth, minHeight, maxWidth, maxHeight)
-  frame:SetSize(math.min(maxWidth, math.max(minWidth, width or stockWidth or defaultWindowWidth)),
-    math.min(maxHeight, math.max(minHeight, height or stockHeight or defaultWindowHeight)))
+  frame:SetSize(math.min(maxWidth, math.max(minWidth, width or defaultWindowWidth)),
+    math.min(maxHeight, math.max(minHeight, height or defaultWindowHeight)))
 end
 
 local function createPlanner()
+  local sizing
   local tabOverhang = SidePanelTabButtonMixin.CalculateTabSizeBasedOnTabArt()
   frame = CreateFrame("Frame", "ForeverProfessionPlannerFrame", UIParent, "PortraitFrameTemplate")
   frame:SetPoint("CENTER")
+  measureEstimateColumns(frame)
   frame:SetToplevel(true)
   frame:SetClampedToScreen(true)
   frame:SetClampRectInsets(-13, tabOverhang, 16, -3)
@@ -1340,7 +2056,7 @@ local function createPlanner()
   frame.debugTab = debugTab
   frame:HookScript("OnShow", refreshDebugTab)
 
-  local contentTop = 56
+  local contentTop = 36
   local targetControlsHeight = 68
   local trainPage = CreateFrame("Frame", nil, frame)
   trainPage:SetPoint("TOPLEFT", 18, -contentTop)
@@ -1365,6 +2081,7 @@ local function createPlanner()
   local cappedBanner = insetPanel(trainPage, "TOP", 0, targetControlsHeight + 14)
   cappedBanner:SetWidth(604)
   frame.cappedBanner = cappedBanner
+  addon.EnableItemLinks(cappedBanner)
 
   frame.cappedIcon = cappedBanner:CreateTexture(nil, "ARTWORK")
   frame.cappedIcon:SetPoint("TOPLEFT", 16, -13)
@@ -1373,10 +2090,7 @@ local function createPlanner()
   frame.cappedTitle = label(cappedBanner, fonts.title, 68, 12, 520)
   frame.cappedRequirements = label(cappedBanner, fonts.caption, 68, 36, 520)
   surface(cappedBanner, 16, 63, 572, 1, 0.38, 0.28, 0.15)
-  frame.cappedTrainer = label(cappedBanner, fonts.heading, 16, 77, 572)
-  frame.cappedMapLink = createTrainerMapLink(cappedBanner, frame.cappedTrainer, colors.gold)
-  frame.cappedLocation = label(cappedBanner, fonts.body, 16, 100, 572)
-  frame.cappedLocation:SetWordWrap(true)
+  frame.cappedLocations = createRankLocations(cappedBanner, 16, 77, fonts.body, 572)
 
   local cappedWarning = cappedBanner:CreateFontString(nil, "OVERLAY")
   cappedWarning:SetFontObject(fonts.trainingWarning)
@@ -1401,7 +2115,8 @@ local function createPlanner()
   targetControls:SetPoint("TOPRIGHT", -18, -contentTop)
   targetControls:SetHeight(targetControlsHeight)
   frame.targetControls = targetControls
-  label(targetControls, fonts.caption, 13, 8, 110):SetText("Skill target")
+  -- The stock portrait ring extends into the first line of the target panel.
+  label(targetControls, fonts.caption, 52, 8, 110):SetText("Skill target")
 
   frame.targetValue = targetControls:CreateFontString(nil, "OVERLAY")
   frame.targetValue:SetFontObject(fonts.heading)
@@ -1635,8 +2350,8 @@ local function createPlanner()
   targetSlider:SetMinMaxValues(targetMinimum, maxTarget)
   targetSlider:SetScript("OnValueChanged", function(_, value)
     if updatingTarget or debugSelected then return end
-    local target = snapTarget(value, targetMinimum)
-    if target ~= snapTarget(settings.target, targetMinimum) then
+    local target = snapTarget(value, targetMinimum, active)
+    if target ~= snapTarget(settings.target, targetMinimum, active) then
       settings.target = target
       showRoute(active)
     elseif value ~= target then
@@ -1648,15 +2363,94 @@ local function createPlanner()
   frame:RegisterEvent("BAG_UPDATE_DELAYED")
   frame:RegisterEvent("SKILL_LINES_CHANGED")
   frame:RegisterEvent("CHAT_MSG_SKILL")
+  frame:RegisterEvent("TRADE_SKILL_LIST_UPDATE")
   frame:RegisterEvent("TRADE_SKILL_DETAILS_UPDATE")
   frame:RegisterEvent("TRADE_SKILL_ITEM_CRAFTED_RESULT")
   frame:RegisterEvent("NEW_RECIPE_LEARNED")
+  frame:RegisterEvent("SPELLS_CHANGED")
+  frame:RegisterEvent("ITEM_DATA_LOAD_RESULT")
+  frame:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+  frame:RegisterEvent("SPELL_DATA_LOAD_RESULT")
   frame:RegisterEvent("BN_CONNECTED")
   frame:RegisterEvent("BN_INFO_CHANGED")
+  frame:RegisterUnitEvent("UNIT_SPELL_HASTE", "player")
+  frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
   frame:RegisterUnitEvent("UNIT_SPELLCAST_START", "player")
   frame:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
+  local timeRefreshPending
+  local function scheduleCraftTimeRefresh()
+    if timeRefreshPending or not selectedPlan or not frame:IsShown() or debugSelected then return end
+    timeRefreshPending = true
+    C_Timer.After(0, function()
+      timeRefreshPending = nil
+      local guide = active and anchoredPlans[active]
+      if guide and guide.plan == selectedPlan and frame:IsShown() and not debugSelected then
+        guide.craftingTime = formatDuration(addon.GetCraftingMilliseconds(guide.plan))
+        frame.craftingTime:SetText("Est. crafting  |cfff7ead1" .. guide.craftingTime .. "|r")
+      end
+    end)
+  end
   local refreshPending
+  local function scheduleRefresh()
+    if refreshPending or not frame:IsShown() or debugSelected then return end
+    refreshPending = true
+    C_Timer.After(0, function()
+      refreshPending = nil
+      if frame:IsShown() and not debugSelected then showRoute(active, true) end
+    end)
+  end
+  addon.OnAcquisitionPricesChanged = scheduleRefresh
+  local function refreshPrices()
+    if active and anchoredPlans[active] then anchoredPlans[active].checkPrices = true end
+    scheduleRefresh()
+  end
+  addon.OnPricesChanged = function()
+    if frame:IsShown() then frame.updateMarketPrompt(addon.CheckMarketPrices(true)) end
+    refreshPrices()
+  end
+  -- Auction sources without change notifications are checked only while the planner is visible.
+  local priceTicker
+  frame:HookScript("OnShow", function()
+    if priceTicker or not C_Timer.NewTicker then return end
+    priceTicker = C_Timer.NewTicker(15, function()
+      if sizing or debugSelected or not frame:IsShown() then return end
+      frame.updateMarketPrompt(addon.CheckMarketPrices(true))
+      if selectedPlan and addon.PlanPricesChanged(selectedPlan) then refreshPrices() end
+    end)
+  end)
+  frame:HookScript("OnHide", function()
+    if priceTicker then priceTicker:Cancel(); priceTicker = nil end
+  end)
+  addon.OnLegacyRankChanged = function()
+    if frame:IsShown() and active and not debugSelected then showRoute(active, true) end
+  end
   frame:SetScript("OnEvent", function(self, event, ...)
+    if event == "UNIT_SPELL_HASTE" or event == "PLAYER_EQUIPMENT_CHANGED" then
+      scheduleCraftTimeRefresh()
+      return
+    end
+    if event == "ITEM_DATA_LOAD_RESULT" or event == "GET_ITEM_INFO_RECEIVED" or event == "SPELL_DATA_LOAD_RESULT" then
+      local id, success = ...
+      local isSpell = event == "SPELL_DATA_LOAD_RESULT"
+      addon.RefreshHoveredRecipe(isSpell, id, success)
+      if isSpell and success and selectedPlan and selectedPlan.pendingCastTimes and selectedPlan.pendingCastTimes[id] then
+        scheduleCraftTimeRefresh()
+      end
+      local refreshName = isSpell and pendingPathNames[id]
+      if refreshName then pendingPathNames[id] = nil end
+      local refreshIcon = addon.IconDataReady(isSpell, id, success)
+      if refreshIcon or (refreshName and success ~= false) then
+        for row in pairs(iconRows) do
+          if (isSpell and row.iconSpellID == id) or (not isSpell and row.iconItemID == id) then
+            if refreshIcon then paintIcon(row) end
+            if refreshName and row.optionID and row:IsShown() and row:GetParent():IsShown() then
+              if paintPathName(row) then frame.requestRowLayout() end
+            end
+          end
+        end
+      end
+      return
+    end
     if event == "UNIT_SPELLCAST_START" then
       trackCraftingCast(self)
       return
@@ -1668,6 +2462,12 @@ local function createPlanner()
       cast.finished = true
       local made = cast.guide.made
       made[cast.step] = (made[cast.step] or 0) + 1
+      local plan = cast.guide.plan
+      for group, option in pairs(cast.paths) do
+        if plan.source.selectedPaths[group] == option then
+          plan.startedPaths[group] = option
+        end
+      end
       local elapsed = GetTime() * 1000 - cast.startTime
       if elapsed > 0 and self:IsShown() and not debugSelected and anchoredPlans[active] == cast.guide then
         showCraftingFeedback(self, elapsed)
@@ -1689,74 +2489,67 @@ local function createPlanner()
         end)
       end
     end
+    if event == "BAG_UPDATE_DELAYED" and active and anchoredPlans[active] then
+      anchoredPlans[active].checkBags = true
+    end
+    if event == "NEW_RECIPE_LEARNED" or event == "TRADE_SKILL_LIST_UPDATE" then
+      for _, guide in pairs(anchoredPlans) do guide.refreshInputs = true end
+    end
     if not self:IsShown() then return end
     if event == "BN_CONNECTED" or event == "BN_INFO_CHANGED" then
       refreshDebugTab(self)
       return
     end
-    if debugSelected then return end
-    if refreshPending then return end
-    refreshPending = true
-    C_Timer.After(0, function()
-      refreshPending = nil
-      if self:IsShown() and not debugSelected then showRoute(active, true) end
-    end)
+    scheduleRefresh()
   end)
 
   local trainerTop = contentTop + targetControlsHeight + 10
   frame.trainerStatus = label(body, fonts.heading, 30, trainerTop, 1)
+  addon.EnableItemLinks(body)
   frame.trainerStatus:SetPoint("TOPRIGHT", -168, -trainerTop)
   frame.trainingButton = button(body, "Training", 0, 0, 128)
   frame.trainingButton:ClearAllPoints()
   frame.trainingButton:SetPoint("TOPRIGHT", -30, -trainerTop)
   frame.trainingButton:SetScript("OnClick", function() selectProfession(active) end)
-  frame.trainerLocation = label(body, fonts.caption, 30, trainerTop + 20, 1)
-  frame.trainerLocation:SetWordWrap(true)
-  frame.trainerMapLink = createTrainerMapLink(body, frame.trainerLocation, colors.muted)
+  frame.trainerLocations = createRankLocations(body, 30, trainerTop + 20, fonts.caption, 572)
   local panelTop = trainerTop + 49
   local stepPanel = insetPanel(body, "TOPLEFT", 18, panelTop)
-  local itemPanel = insetPanel(body, "TOPRIGHT", -18, panelTop)
+  local rightPanel = insetPanel(body, "TOPRIGHT", -18, panelTop)
+  local itemPanel = rightPanel
+  frame.shoppingPage = itemPanel
   local stepHeaderTop = 12
   local stepScrollTop = 37
   local stepInset = 9
   local columnRule = surface(stepPanel, stepInset, 33, 1, 1, 0.38, 0.28, 0.15)
   columnRule:SetPoint("TOPRIGHT", -12, -33)
   label(stepPanel, fonts.heading, stepInset + stepColumns.skill, stepHeaderTop, 66):SetText("Skill")
-  label(stepPanel, fonts.heading, stepInset + stepColumns.icon, stepHeaderTop, 180):SetText("Recipe")
+  local recipeHeading = label(stepPanel, fonts.heading, stepInset + stepColumns.recipe, stepHeaderTop, 170)
+  recipeHeading:SetText("Recipe")
+  recipeHeading:SetWidth(math.ceil(recipeHeading:GetUnboundedStringWidth()) + 1)
+  frame.pickCheapest = labeledCheckButton(stepPanel, "Pick cheapest for me",
+    "Choose the guide path with the lowest known remaining purchase cost. Uncheck to choose recipes yourself.", function(self)
+      settings.pickCheapest = not not self:GetChecked()
+      for _, guide in pairs(anchoredPlans) do guide.refreshInputs = true end
+      showRoute(active, true)
+    end, recipeHeading)
+  frame.estimateHeading = label(stepPanel, fonts.heading, 0, stepHeaderTop, 100)
+  frame.estimateHeading:ClearAllPoints()
+  frame.estimateHeading:SetJustifyH("RIGHT")
+  frame.estimateHeading:SetText("Estimates")
   frame.emptySteps = label(stepPanel, fonts.body, stepInset + stepColumns.skill, stepScrollTop + 8, 295)
   frame.emptySteps:SetText("No recipes for this skill range.")
   frame.stepScroll, frame.stepContent = scrollArea(stepPanel, stepInset, stepScrollTop, 1, 1)
-  local craftsHeading = label(stepPanel, fonts.heading, 0, stepHeaderTop, 90)
-  craftsHeading:ClearAllPoints()
-  craftsHeading:SetPoint("TOPRIGHT", frame.stepScroll, "TOPRIGHT", -6, stepScrollTop - stepHeaderTop)
-  craftsHeading:SetJustifyH("RIGHT")
-  craftsHeading:SetText("Crafts")
   frame.steps = {}
 
-  label(itemPanel, fonts.heading, 12, 12, 124):SetText("Shopping List")
-  local updatePlan = button(itemPanel, "Update plan", 0, 0, 100)
-  updatePlan:ClearAllPoints()
-  updatePlan:SetPoint("TOPRIGHT", -12, -9)
-  updatePlan:SetScript("OnClick", function()
-    if active then
-      anchoredPlans[active] = nil
-      showRoute(active, true)
-    end
-  end)
-  updatePlan:SetScript("OnEnter", function(self)
-    GameTooltip:SetOwner(self, "ANCHOR_TOP")
-    GameTooltip:SetText("Recalculate using your current skill, bags, and Auctionator prices.")
-    GameTooltip:Show()
-  end)
-  updatePlan:SetScript("OnLeave", hideTooltip)
-  updatePlan:SetScript("OnHide", hideTooltip)
+  frame.shoppingHeading = label(itemPanel, fonts.heading, 12, 10, 160)
+  frame.shoppingHeading:SetText("Shopping")
   frame.itemScroll, frame.itemContent = scrollArea(itemPanel, 12, 1, 1, 1)
   frame.emptyShopping = label(frame.itemContent, fonts.caption, 0, 0, 180)
   frame.emptyShopping:SetText("No materials needed")
   frame.emptyShopping:Hide()
   frame.shoppingCountHeading = label(frame.itemContent, fonts.caption, 0, 1, 1)
   frame.shoppingCountHeading:ClearAllPoints()
-  frame.shoppingCountHeading:SetPoint("TOPRIGHT", 0, -1)
+  frame.shoppingCountHeading:SetPoint("TOPRIGHT", -3, -1)
   frame.shoppingCountHeading:SetJustifyH("RIGHT")
   frame.shoppingCountHeading:SetWordWrap(false)
   frame.shoppingCountHeading:SetText("Have / Need")
@@ -1771,11 +2564,80 @@ local function createPlanner()
     frame.shoppingGroups[i] = { heading = heading, rows = {} }
   end
 
-  local totalRule = surface(itemPanel, 12, 119, 1, 1, 0.36, 0.26, 0.15)
-  totalRule:SetPoint("TOPRIGHT", -12, -119)
+  frame.scan = button(itemPanel, "Scan AH", 0, 0, 76)
+  frame.scan:ClearAllPoints()
+  frame.scan:SetPoint("TOPLEFT", 12, -37)
+  local prompt = CreateFrame("Frame", nil, frame)
+  frame.marketPrompt = prompt
+  prompt:SetAllPoints(frame)
+  prompt:SetFrameLevel(frame:GetFrameLevel() + 30)
+  prompt:EnableMouse(true)
+  prompt:EnableMouseWheel(true)
+  local shade = prompt:CreateTexture(nil, "BACKGROUND")
+  shade:SetAllPoints()
+  shade:SetColorTexture(0, 0, 0, 0.55)
+  local dialog = CreateFrame("Frame", nil, prompt, "BackdropTemplate")
+  dialog:SetPoint("CENTER")
+  dialog:SetSize(380, 162)
+  styleWindow(dialog)
+  label(dialog, fonts.heading, 18, 17, 344):SetText("No auction prices available")
+  prompt.message = label(dialog, fonts.body, 18, 45, 344)
+  prompt.message:SetWordWrap(true)
+  prompt.scan = button(dialog, "Scan AH", 81, 120, 90)
+  prompt.dismiss = button(dialog, "Continue without prices", 181, 120, 181)
+  prompt:Hide()
+  local sessionDismissed = {}
+  local function dismissals(scope)
+    if scope ~= addon.IdentifiedMarket() then return sessionDismissed end
+    if type(settings.dismissedMarketPrompts) ~= "table" then settings.dismissedMarketPrompts = {} end
+    return settings.dismissedMarketPrompts
+  end
+  local function dismiss()
+    if prompt.scope then dismissals(prompt.scope)[prompt.scope] = true end
+    prompt:Hide()
+  end
+  prompt.dismiss:SetScript("OnClick", dismiss)
+  local function scan()
+    local ok, message = addon.StartPriceScan()
+    if ok then dismiss() elseif message then print(plannerTitle .. ": " .. message) end
+    scheduleRefresh()
+  end
+  addon.OnPriceScanFinished = function(message) print(plannerTitle .. ": " .. message) end
+  prompt.scan:SetScript("OnClick", scan)
+  frame.scan:SetScript("OnClick", scan)
+  frame.updateMarketPrompt = function(available, scope)
+    if not frame:IsShown() then return end
+    if not scope then available, scope = addon.CheckMarketPrices() end
+    local atHouse, scanning = addon.AtAuctionHouse(), addon.PriceScanInProgress()
+    local dismissed = dismissals(scope)
+    if available then dismissed[scope] = nil end
+    prompt.scope = scope
+    local nextAction = atHouse and "Scan this auction house to add prices."
+      or "At an auction house, choose Scan AH in Shopping to add prices."
+    prompt.message:SetText("You can follow the guide and use Shopping without prices.\n" .. nextAction)
+    prompt.scan:SetShown(atHouse)
+    prompt:SetShown(available == false and not dismissed[scope] and not scanning and not debugSelected)
+    frame.scan:SetShown(available == false and atHouse and not scanning)
+    local status = scanning and addon.ScanStatus() or ""
+    local cost = selectedPlan and selectedPlan.cost
+    if cost and #cost.missing > 0 and available ~= false then
+      local missing = ("Prices missing for %d item%s."):format(#cost.missing, #cost.missing == 1 and "" or "s")
+      status = status and status ~= "" and status .. "\n" .. missing or missing
+    end
+    status = status or ""
+    if frame.priceStatus:GetText() ~= status then
+      frame.priceStatus:SetText(status)
+      if frame.layoutShopping then frame.layoutShopping() end
+    end
+  end
+  addon.OnMarketAvailabilityChanged = frame.updateMarketPrompt
+  frame:HookScript("OnShow", function() frame.updateMarketPrompt() end)
+
+  local totalRule = surface(itemPanel, 12, 149, 1, 1, 0.36, 0.26, 0.15)
+  totalRule:SetPoint("TOPRIGHT", -12, -149)
   frame.costs = {}
   for i, caption in ipairs({ "All materials", "To buy", "Already owned", "Vendor sales", "Net cost" }) do
-    local y = i == 5 and 125 or 38 + (i - 1) * 20
+    local y = i == 5 and 155 or 68 + (i - 1) * 20
     local component = i == 2 or i == 3
     label(itemPanel, component and fonts.note or (i == 5 and fonts.body or fonts.caption),
       component and 24 or 12, y, 98):SetText(caption)
@@ -1786,10 +2648,10 @@ local function createPlanner()
     value:SetMaxLines(1)
     frame.costs[i] = value
   end
-  frame.priceStatus = label(itemPanel, fonts.note, 12, 146, 1)
+  frame.priceStatus = label(itemPanel, fonts.note, 12, 176, 1)
   frame.priceStatus:SetWordWrap(true)
   paint(frame.priceStatus, colors.muted)
-  frame.bagSpace = label(itemPanel, fonts.note, 12, 146, 1)
+  frame.bagSpace = label(itemPanel, fonts.note, 12, 176, 1)
   frame.bagSpace:SetWordWrap(true)
   local shoppingRule = surface(itemPanel, 12, 0, 1, 1, 0.38, 0.28, 0.15)
 
@@ -1798,17 +2660,12 @@ local function createPlanner()
   footer:SetPoint("BOTTOMRIGHT", -18, 10)
   footer:SetHeight(25)
 
-  frame.skipWool = footerCheckButton(footer, "Less wool",
-    "Use wool only from skill 75 to 100. Switch to silk until skill 150.", function(self)
-      settings.skipWool = not not self:GetChecked()
-      showRoute(active, true)
-    end)
-  frame.potionRoute = footerCheckButton(footer, "Potion route",
+  frame.potionRoute = labeledCheckButton(footer, "Potion path",
     "Use potions and poultices at skill 1–75, 90–150, and 275–300.", function(self)
       local choices = settings.recipeChoices["First Aid"] or {}
       settings.recipeChoices["First Aid"] = choices
       choices.potions = not not self:GetChecked()
-      anchoredPlans[active] = nil
+      if anchoredPlans[active] then anchoredPlans[active].refreshInputs = true end
       showRoute(active, true)
     end)
 
@@ -1859,6 +2716,7 @@ local function createPlanner()
   credit:SetText("Guide data from")
 
   local guideLink = CreateFrame("Button", nil, guideFooter)
+  frame.guideLink = guideLink
   guideLink:SetPoint("LEFT", credit, "RIGHT", 4, 0)
   local linkText = guideLink:CreateFontString(nil, "OVERLAY")
   linkText:SetFontObject(fonts.note)
@@ -1870,9 +2728,6 @@ local function createPlanner()
     paint(linkText, colors.gold)
     GameTooltip:SetOwner(self, "ANCHOR_TOP")
     GameTooltip:SetText("Copy guide link")
-    if selectedPlan and selectedPlan.notes then
-      GameTooltip:AddLine(selectedPlan.notes, 1, 1, 1, true)
-    end
     GameTooltip:Show()
   end)
   guideLink:SetScript("OnLeave", function(self)
@@ -1881,26 +2736,36 @@ local function createPlanner()
   end)
   guideLink:SetScript("OnHide", hideTooltip)
   guideLink:SetScript("OnClick", function()
-    if selectedPlan then showCopy(selectedPlan.url, "Copy guide link (Ctrl+C)") end
+    if selectedPlan then showGuideLink(selectedPlan) end
   end)
 
-  local affiliation = guideFooter:CreateFontString(nil, "OVERLAY")
-  affiliation:SetFontObject(fonts.note)
-  paint(affiliation, colors.muted)
-  affiliation:SetPoint("LEFT", guideLink, "RIGHT", 4, 0)
-  affiliation:SetText("·  FPT is not affiliated")
-
-  local copy = button(itemPanel, "Export to Auctionator", 0, 0, 1)
-  copy:ClearAllPoints()
-  copy:SetPoint("BOTTOMLEFT", 12, 10)
-  copy:SetPoint("BOTTOMRIGHT", -12, 10)
-  copy:SetHeight(28)
-  frame.importButton = copy
-  copy:SetScript("OnClick", function()
-    local shopping = selectedPlan
-    if not shopping or #shopping.auction == 0 then return end
-    showCopy(addon.ImportString(shopping), "Copy shopping list (Ctrl+C)",
-      "Paste into Auctionator's Shopping tab using Import.")
+  local shop = button(itemPanel, "Shop in Auctionator", 0, 0, 1)
+  shop:ClearAllPoints()
+  shop:SetPoint("BOTTOMLEFT", 12, 10)
+  shop:SetPoint("BOTTOMRIGHT", -12, 10)
+  shop:SetHeight(28)
+  frame.shopButton = shop
+  shop:SetScript("OnClick", function()
+    local search = Auctionator and Auctionator.API and Auctionator.API.v1 and Auctionator.API.v1.MultiSearchAdvanced
+    local function feedback(message)
+      UIErrorsFrame:AddMessage(message, unpack(colors.gold))
+    end
+    if type(search) ~= "function" then feedback("Enable Auctionator to use its shopping search.") return end
+    if not ((AuctionHouseFrame and AuctionHouseFrame:IsShown()) or (AuctionFrame and AuctionFrame:IsShown())) then
+      feedback("Open the auction house to shop in Auctionator.")
+      return
+    end
+    if not selectedPlan then feedback("Choose a profession to shop for its materials.") return end
+    -- Re-read bags on click, including intermediates bought since the last bag event.
+    local skill = learnedProfessions()[professionSkillLines[selectedPlan.name]]
+    local plan = addon.GetPlan(active, selectedPlan.cap, true, skill and skill.rank or selectedPlan.from,
+      selectedPlan, false, skill and skill.maximum, nil, nil,
+      { freezePaths = true, overtimeRank = selectedPlan.options.overtimeRank, actualSkill = skill and skill.rank or false })
+    local terms = addon.AuctionatorSearchTerms(plan)
+    if #terms == 0 then feedback("You have all the auction materials for this path.") return end
+    if not pcall(search, "Forever Profession Trainer", terms) then
+      feedback("Auctionator is not ready. Reopen the auction house and try again.")
+    end
   end)
 
   frame.copyPanel = CreateFrame("Frame", nil, frame, "BackdropTemplate")
@@ -1910,8 +2775,6 @@ local function createPlanner()
   frame.copyPanel:EnableMouse(true)
   styleWindow(frame.copyPanel)
   frame.copyHeading = label(frame.copyPanel, fonts.heading, 14, 14, 526)
-  frame.copyInstructions = label(frame.copyPanel, fonts.body, 14, 76, 550)
-  frame.copyInstructions:SetSpacing(4)
   local dismiss = button(frame.copyPanel, "Close", 502, 72, 68)
   dismiss:ClearAllPoints()
   dismiss:SetPoint("BOTTOMRIGHT", -14, 14)
@@ -1929,6 +2792,26 @@ local function createPlanner()
     end
   end)
   frame.copyBox = box
+  local notes = CreateFrame("Frame", nil, frame.copyPanel)
+  notes:SetPoint("TOPLEFT", 14, -76)
+  notes:SetWidth(552)
+  notes:EnableMouse(true)
+  addon.EnableItemLinks(notes)
+  notes.label = label(notes, fonts.note, 0, 0, 552)
+  notes.label:SetWordWrap(true)
+  notes:SetScript("OnHyperlinkClick", function(self, link, _, buttonName)
+    if buttonName ~= "LeftButton" then return end
+    local location = self.destinations and self.destinations[link]
+    if location then
+      if canPinLocation(location) then
+        self.location = location
+        openPinnedLocation(self)
+      else
+        waypointError("Waypoints are unavailable for this location.")
+      end
+    end
+  end)
+  frame.copyNotes = notes
   frame.copyPanel:SetScript("OnHide", function() box:ClearFocus() end)
   frame.copyPanel:Hide()
 
@@ -1938,27 +2821,12 @@ local function createPlanner()
   resize:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
   resize:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
   resize:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
-  local resizing
-  local function stopResizing()
-    if not resizing then return end
-    frame:StopMovingOrSizing()
-    settings.windowWidth, settings.windowHeight = frame:GetSize()
-    resizing = nil
-  end
-  resize:SetScript("OnMouseDown", function(_, mouseButton)
-    if mouseButton == "LeftButton" then
-      resizing = true
-      frame:StartSizing("BOTTOMRIGHT")
-    end
-  end)
-  resize:SetScript("OnMouseUp", stopResizing)
-  frame:HookScript("OnHide", stopResizing)
 
   frame.layoutShopping = function()
-    local itemWidth, panelHeight = itemPanel:GetSize()
+    local itemWidth, panelHeight = rightPanel:GetSize()
     frame.priceStatus:SetWidth(itemWidth - 24)
     frame.bagSpace:SetWidth(itemWidth - 24)
-    local y = 146
+    local y = 176
     local priceStatus = frame.priceStatus:GetText()
     if priceStatus and priceStatus ~= "" then
       y = y + math.max(12, math.ceil(frame.priceStatus:GetStringHeight())) + 5
@@ -1975,19 +2843,73 @@ local function createPlanner()
     updateScrollAreas()
   end
 
-  local function layout(_, width, height)
-    local contentWidth = width - 36
-    frame.trainerLocation:SetWidth(width - 60)
-    local itemWidth = math.min(330, math.max(248, math.floor(contentWidth * 0.34)))
-    local stepWidth = contentWidth - 10 - itemWidth
+  local layoutDirty, layoutScheduled
+  local lastWidth, lastHeight, lastTrainerHeight
+  local function layoutPanels(_, width, height)
+    local locations = frame.trainerLocations
+    if locations:GetWidth() ~= width - 60 then layoutRankLocations(locations, width - 60) end
+    local trainerHeight = math.max(20, locations:GetHeight())
+    if width == lastWidth and height == lastHeight and trainerHeight == lastTrainerHeight then return end
+    lastWidth, lastHeight, lastTrainerHeight, layoutDirty = width, height, trainerHeight, true
+    local contentWidth = width - panelSizing.outer
+    panelTop = trainerTop + 29 + trainerHeight
+    stepPanel:SetPoint("TOPLEFT", 18, -panelTop)
+    rightPanel:SetPoint("TOPRIGHT", -18, -panelTop)
+    local itemWidth = math.max(panelSizing.shoppingMin, math.floor(contentWidth * panelSizing.shoppingShare))
+    local stepWidth = contentWidth - panelSizing.gap - itemWidth
     local panelHeight = height - panelTop - footer:GetHeight() - 17
     stepPanel:SetSize(stepWidth, panelHeight)
-    itemPanel:SetSize(itemWidth, panelHeight)
-    frame.stepScroll:SetSize(stepWidth - 36, panelHeight - stepScrollTop - 8)
-    frame.layoutShopping()
+    rightPanel:SetSize(itemWidth, panelHeight)
+    local recipeWidth = stepWidth - panelSizing.guideInsets
+    local inline = recipeWidth >= inlineGuideWidth()
+    local headerTop = inline and stepHeaderTop or stepHeaderTop + 20
+    local scrollTop = inline and stepScrollTop or stepScrollTop + 20
+    frame.estimateHeading:SetPoint("TOPRIGHT", frame.stepScroll, "TOPRIGHT", -rowPadding, scrollTop - headerTop)
+    columnRule:SetPoint("TOPLEFT", stepInset, -scrollTop + 4)
+    columnRule:SetPoint("TOPRIGHT", -12, -scrollTop + 4)
+    frame.emptySteps:SetPoint("TOPLEFT", stepInset + stepColumns.skill, -scrollTop - 8)
+    frame.stepScroll:SetPoint("TOPLEFT", stepInset, -scrollTop)
+    frame.stepScroll:SetSize(recipeWidth, panelHeight - scrollTop - 8)
   end
-  frame:SetScript("OnSizeChanged", layout)
-  layout(frame, frame:GetSize())
+  frame.layoutRankPanels = layoutPanels
+  local function finishLayout()
+    if layoutDirty then
+      layoutDirty = false
+      frame.layoutShopping()
+    end
+  end
+  frame.requestRowLayout = function()
+    layoutDirty = true
+    if not sizing and not layoutScheduled then
+      layoutScheduled = true
+      C_Timer.After(0, function()
+        layoutScheduled = false
+        if not sizing then finishLayout() end
+      end)
+    end
+  end
+  frame:SetScript("OnSizeChanged", function(self, width, height)
+    layoutPanels(self, width, height)
+    if layoutDirty then frame.requestRowLayout() end
+  end)
+  resize:SetScript("OnMouseDown", function(_, mouseButton)
+    if mouseButton == "LeftButton" then
+      sizing = true
+      frame:StartSizing("BOTTOMRIGHT")
+    end
+  end)
+  local function stopResizing()
+    if not sizing then return end
+    frame:StopMovingOrSizing()
+    sizing = false
+    settings.windowWidth, settings.windowHeight = frame:GetSize()
+    layoutPanels(frame, settings.windowWidth, settings.windowHeight)
+    finishLayout()
+  end
+  resize:SetScript("OnMouseUp", stopResizing)
+  frame:HookScript("OnHide", stopResizing)
+  layoutPanels(frame, frame:GetSize())
+  finishLayout()
   frame:Hide()
   if plannerTheme then plannerTheme(frame) end
 end
@@ -2002,6 +2924,9 @@ local function ensurePlanner()
   if not frame then
     if type(ForeverProfessionPlannerSettings) ~= "table" then ForeverProfessionPlannerSettings = {} end
     settings = ForeverProfessionPlannerSettings
+    settings.routeSource, settings.useBrokerRoute, settings.skipWool = nil, nil, nil
+    settings.overtimeRank = nil
+    settings.pickCheapest = settings.pickCheapest ~= false
     if type(settings.recipeChoices) ~= "table" then settings.recipeChoices = {} end
     for profession, choices in pairs(settings.recipeChoices) do
       if type(choices) ~= "table" then settings.recipeChoices[profession] = nil end
@@ -2027,9 +2952,13 @@ local function ensurePlanner()
 end
 
 local function showPlanner(index, resetPlan)
-  selectProfession(index, resetPlan)
+  local guide = index and anchoredPlans[index]
+  if guide then guide.refreshInputs = true end
+  local resume = not frame:IsShown() and index == active and guide
+  selectProfession(index, resetPlan and not resume)
   frame:Show()
   frame:Raise()
+  frame.updateMarketPrompt(addon.CheckMarketPrices(true))
 end
 
 SLASH_FOREVERPROFESSIONTRAINER1 = "/fpt"
@@ -2069,7 +2998,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_Professions", function()
 
   local launcher = createSideTab(professions, plannerIcon, function(tab)
     ensurePlanner()
-    setPlannerSize(professions)
+    setPlannerSize(professions, tonumber(settings.windowWidth), tonumber(settings.windowHeight))
 
     local right, top = tab:GetRight(), professions:GetTop()
     if right and top then
@@ -2080,11 +3009,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_Professions", function()
         frame:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left, top)
       end
     end
-    if frame:IsShown() then
-      frame:Raise()
-    else
-      showPlanner(active)
-    end
+    showPlanner(active)
   end)
   launcher.tooltipText = plannerTitle
   launcher.smartNavigationIgnored = true

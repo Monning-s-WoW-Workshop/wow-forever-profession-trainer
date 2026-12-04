@@ -1,0 +1,698 @@
+{
+  "sources": {
+    "professionStart": "Crafter's Journal v0.75.1, Forever Data/<profession>.lua: basic records are granted on learning the profession.",
+    "foreverJournal": "Crafter's Journal v0.75.1, Forever Data/<profession>.lua: recipe.tr lists eligible instructors, including Forever-specific corrections.",
+    "classicRoster": "CMaNGOS ClassicDB_1_12_1_z2815.sql.gz: spell_template learn-spell effects, npc_trainer, npc_trainer_template and creature_template.TrainerTemplateId. These are corroborating Classic 1.12 records, not a complete Forever roster. Use Forever spell restrictions and the Forever guide for named destinations; a small or incomplete sample does not prove exclusivity.",
+    "classicURL": "https://github.com/cmangos/classic-db/blob/master/Full_DB/ClassicDB_1_12_1_z2815.sql.gz",
+    "foreverListings": "Zephras Forever spell pages under https://zephras.com/forever/enUS/spell/{spellID}/. The Taught by entries document verified instructors for Forever-only First Aid recipes. Partial lists do not prove exclusivity.",
+    "classification": "Broad spells are either granted with the profession or available from ordinary Apprentice/Journeyman teachers on both factions, using the actual per-spell roster and Forever profession trainer rank masks. Restricted spells have a specific instructor pool, including designated Expert/Artisan trainers and the post-Triage doctors. NPC pins are guide destinations. The classifier does not use a minimum skill or character level.",
+    "guideExceptions": "Current WoW-Professions Forever guides name additional trainers. Alchemy names Master Mycologist Shurome alongside its Expert and Artisan trainers. Engineering names Kaylaena Springwhisper alongside Buzzek Bracketswing for the same Artisan recipes. The Expert Enchanting list for Enchant Boots - Lesser Agility includes Vanessa Sellers and Melanie Sable on Alliance. Only Annora teaches Enchant Bracer - Greater Strength. First Aid lists the doctors who teach the three post-Triage bandages. The Blacksmithing guide and Crafter's Journal agree Green Iron Bracers requires access to Expert training."
+  },
+  "rosters": [
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1103,
+        1300,
+        1346,
+        1703,
+        2399,
+        2627,
+        2855,
+        3004,
+        3363,
+        3484,
+        3523,
+        3704,
+        4159,
+        4193,
+        4576,
+        5153,
+        5567,
+        11048,
+        11049,
+        11050,
+        11051,
+        11052,
+        11557
+      ],
+      "spellIDs": [
+        2964,
+        8776,
+        2402
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        2326,
+        2327,
+        2329,
+        2798,
+        3181,
+        3373,
+        4211,
+        4591,
+        5150,
+        5759,
+        5939,
+        5943,
+        6094
+      ],
+      "spellIDs": [
+        3276,
+        3278,
+        7928,
+        3277
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        514,
+        957,
+        1241,
+        1383,
+        2836,
+        2998,
+        3136,
+        3174,
+        3355,
+        3478,
+        3557,
+        4258,
+        4605,
+        5511,
+        6299,
+        10266,
+        10276,
+        10277,
+        10278
+      ],
+      "spellIDs": [
+        3326,
+        3320
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1386,
+        4160,
+        4611,
+        7948
+      ],
+      "spellIDs": [
+        3452
+      ]
+    },
+    {
+      "basis": "foreverJournal",
+      "teacherIDs": [
+        2836,
+        3355,
+        4258
+      ],
+      "spellIDs": [
+        3501
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        223,
+        1466,
+        1632,
+        3008,
+        3069,
+        3549,
+        3605,
+        5784,
+        5811,
+        11083,
+        11096
+      ],
+      "spellIDs": [
+        3756
+      ]
+    },
+    {
+      "basis": "foreverJournal",
+      "teacherIDs": [
+        1385,
+        3365,
+        3703,
+        3967,
+        4588,
+        5127,
+        5564,
+        11081,
+        11084,
+        251993,
+        252376
+      ],
+      "spellIDs": [
+        3759
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        223,
+        1466,
+        1632,
+        3008,
+        3069,
+        3549,
+        3605,
+        5784,
+        5811,
+        7866,
+        7867,
+        7868,
+        7869,
+        11083,
+        11096
+      ],
+      "spellIDs": [
+        3816
+      ]
+    },
+    {
+      "basis": "foreverJournal",
+      "teacherIDs": [
+        1385,
+        3365,
+        3703,
+        3967,
+        4588,
+        5127,
+        5564,
+        11081,
+        11084,
+        252376
+      ],
+      "spellIDs": [
+        3817,
+        3763
+      ]
+    },
+    {
+      "basis": "foreverJournal",
+      "teacherIDs": [
+        3007,
+        4212
+      ],
+      "spellIDs": [
+        3818,
+        3766,
+        20649,
+        3764,
+        10507,
+        3780
+      ]
+    },
+    {
+      "basis": "foreverJournal",
+      "teacherIDs": [
+        1346,
+        4576
+      ],
+      "spellIDs": [
+        3865,
+        8791
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1676,
+        1702,
+        2857,
+        3290,
+        3412,
+        3494,
+        4586,
+        5174,
+        5518,
+        8736,
+        10993,
+        11017,
+        11025,
+        11026,
+        11028,
+        11029,
+        11031,
+        11037
+      ],
+      "spellIDs": [
+        3931
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1676,
+        3412,
+        5174,
+        5518,
+        8736,
+        11017,
+        11029,
+        11031
+      ],
+      "spellIDs": [
+        3953,
+        3938,
+        3955,
+        3934,
+        3945,
+        3973,
+        3978,
+        3942
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1355,
+        1382,
+        1430,
+        1699,
+        3026,
+        3067,
+        3087,
+        3399,
+        4210,
+        4552,
+        5159,
+        5482,
+        6286,
+        8306
+      ],
+      "spellIDs": [
+        6500
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        3007,
+        4212
+      ],
+      "spellIDs": [
+        6661,
+        7156,
+        10487
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1385,
+        3365,
+        3703,
+        3967,
+        4588,
+        5127,
+        5564,
+        8153,
+        11081,
+        11084
+      ],
+      "spellIDs": [
+        7135
+      ]
+    },
+    {
+      "basis": "foreverJournal",
+      "teacherIDs": [
+        3007,
+        4212,
+        11097,
+        11098
+      ],
+      "spellIDs": [
+        7151
+      ]
+    },
+    {
+      "basis": "professionStart",
+      "teacherIDs": [],
+      "spellIDs": [
+        7183,
+        1245250,
+        2660,
+        7418,
+        7428,
+        7421,
+        3918,
+        2152,
+        2881,
+        2963,
+        3275
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        2836,
+        3355,
+        4258
+      ],
+      "spellIDs": [
+        7223,
+        9993,
+        9931,
+        9920,
+        9918
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1702,
+        2857,
+        3290,
+        3412,
+        3494,
+        4586,
+        5174,
+        5518,
+        8736,
+        10993,
+        11017,
+        11025,
+        11026,
+        11028,
+        11029,
+        11031,
+        11037
+      ],
+      "spellIDs": [
+        7430,
+        3929,
+        3922,
+        3923
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1317,
+        3011,
+        3345,
+        3606,
+        4213,
+        4616,
+        5157,
+        5695,
+        7949,
+        11065,
+        11066,
+        11067,
+        11068,
+        11070,
+        11071,
+        11072,
+        11073,
+        11074
+      ],
+      "spellIDs": [
+        7457,
+        7420,
+        7426,
+        7771,
+        14807
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1215,
+        1246,
+        1386,
+        1470,
+        2132,
+        2391,
+        2837,
+        3184,
+        3347,
+        3603,
+        3964,
+        4160,
+        4609,
+        4611,
+        4900,
+        5177,
+        5499,
+        5500,
+        7948,
+        11041,
+        11042,
+        11044,
+        11046,
+        11047
+      ],
+      "spellIDs": [
+        7845,
+        2334,
+        3171,
+        7837,
+        3173,
+        2331
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1317,
+        3011,
+        3345,
+        4213,
+        4616,
+        5157,
+        7949,
+        11072,
+        11073,
+        11074
+      ],
+      "spellIDs": [
+        7863,
+        13501,
+        13628,
+        7795
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1346,
+        2399,
+        2627,
+        3004,
+        3363,
+        3704,
+        4159,
+        4576,
+        5153,
+        5567,
+        11049,
+        11052,
+        11557
+      ],
+      "spellIDs": [
+        8760,
+        3839,
+        3848,
+        3813
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1383,
+        2836,
+        2998,
+        3136,
+        3355,
+        3478,
+        4258,
+        4596,
+        5511,
+        10276
+      ],
+      "spellIDs": [
+        9985,
+        3337,
+        2672,
+        2668,
+        3331,
+        3333
+      ]
+    },
+    {
+      "basis": "foreverJournal",
+      "teacherIDs": [
+        2836
+      ],
+      "spellIDs": [
+        10001,
+        16641,
+        9968,
+        9961
+      ]
+    },
+    {
+      "basis": "foreverJournal",
+      "teacherIDs": [
+        11097,
+        11098
+      ],
+      "spellIDs": [
+        10548
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        12920,
+        12939
+      ],
+      "spellIDs": [
+        10841,
+        18630,
+        18629
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1386,
+        7948
+      ],
+      "spellIDs": [
+        11465,
+        17551
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        1346,
+        2399,
+        4576,
+        11052,
+        11557
+      ],
+      "spellIDs": [
+        12049,
+        8799
+      ]
+    },
+    {
+      "basis": "foreverJournal",
+      "teacherIDs": [
+        2399,
+        11052
+      ],
+      "spellIDs": [
+        12074,
+        18401,
+        12079,
+        18402
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        5174,
+        8736,
+        11017
+      ],
+      "spellIDs": [
+        12590,
+        3962,
+        12599,
+        12589,
+        12585,
+        12591
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        11072,
+        11073,
+        11074
+      ],
+      "spellIDs": [
+        13637,
+        13661,
+        13746,
+        13815,
+        13702
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        11073
+      ],
+      "spellIDs": [
+        13939
+      ]
+    },
+    {
+      "basis": "classicRoster",
+      "teacherIDs": [
+        8736
+      ],
+      "spellIDs": [
+        19788,
+        12619
+      ]
+    },
+    {
+      "basis": "foreverListings",
+      "teacherIDs": [
+        2798,
+        4591,
+        5759,
+        5943,
+        6094,
+        257018
+      ],
+      "spellIDs": [
+        1244431
+      ]
+    },
+    {
+      "basis": "foreverListings",
+      "teacherIDs": [
+        2798,
+        3373,
+        4591,
+        5759,
+        6094,
+        257018
+      ],
+      "spellIDs": [
+        1244433
+      ]
+    },
+    {
+      "basis": "foreverListings",
+      "teacherIDs": [
+        2798,
+        4591,
+        5759,
+        6094,
+        257018
+      ],
+      "spellIDs": [
+        1259342
+      ]
+    }
+  ]
+}

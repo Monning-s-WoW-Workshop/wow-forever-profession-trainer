@@ -1,0 +1,829 @@
+{
+  "coordinates": "Crafter's Journal v0.75.1 Forever Sources.lua and DeffarProfessionProfit RankUpData.lua. Coordinates are percent on the recorded UiMapID. QuestieDB Forever support/Zones/dungeons.lua supplies zone entrances for dungeon mobs. Annora and the Triage doctors use the Forever profession guide rank waypoints. Targeted drops use a reported spawn or a labeled dungeon entrance.",
+  "npcs": {
+    "66": {
+      "name": "Tharynn Bouden",
+      "role": "vendor",
+      "location": "Elwynn Forest",
+      "mapID": 1429,
+      "x": 41.82,
+      "y": 67.16
+    },
+    "734": {
+      "name": "Corporal Bluth",
+      "role": "vendor",
+      "location": "Stranglethorn Vale",
+      "mapID": 1434,
+      "x": 37.96,
+      "y": 2.99
+    },
+    "1148": {
+      "name": "Nerrist",
+      "role": "vendor",
+      "location": "Stranglethorn Vale",
+      "mapID": 1434,
+      "x": 32.7,
+      "y": 29.23
+    },
+    "1318": {
+      "name": "Jessara Cordell",
+      "role": "vendor",
+      "location": "Stormwind City",
+      "mapID": 1453,
+      "x": 52.8,
+      "y": 74.26
+    },
+    "1346": {
+      "name": "Georgio Bolero",
+      "role": "trainer",
+      "location": "Stormwind City",
+      "mapID": 1453,
+      "x": 53.2,
+      "y": 81.5
+    },
+    "1386": {
+      "name": "Rogvar",
+      "role": "trainer",
+      "location": "Swamp of Sorrows",
+      "mapID": 1435,
+      "x": 48.4,
+      "y": 55.5
+    },
+    "1685": {
+      "name": "Xandar Goodbeard",
+      "role": "vendor",
+      "location": "Loch Modan",
+      "mapID": 1432,
+      "x": 82.47,
+      "y": 63.35
+    },
+    "1831": {
+      "name": "Scarlet Hunter",
+      "role": "drop",
+      "location": "Western Plaguelands",
+      "mapID": 1422,
+      "x": 47.33,
+      "y": 51.38
+    },
+    "1834": {
+      "name": "Scarlet Paladin",
+      "role": "drop",
+      "location": "Western Plaguelands",
+      "mapID": 1422,
+      "x": 44.86,
+      "y": 16.16
+    },
+    "2383": {
+      "name": "Lindea Rabonne",
+      "role": "vendor",
+      "location": "Hillsbrad Foothills",
+      "mapID": 1424,
+      "x": 50.63,
+      "y": 60.95
+    },
+    "2397": {
+      "name": "Derak Nightfall",
+      "role": "vendor",
+      "location": "Hillsbrad Foothills",
+      "mapID": 1424,
+      "x": 63.09,
+      "y": 19.41
+    },
+    "2399": {
+      "name": "Daryl Stack",
+      "role": "trainer",
+      "location": "Hillsbrad Foothills",
+      "mapID": 1424,
+      "x": 63.5,
+      "y": 20.8
+    },
+    "2664": {
+      "name": "Kelsey Yance",
+      "role": "vendor",
+      "location": "Booty Bay",
+      "mapID": 1434,
+      "x": 28.23,
+      "y": 74.34
+    },
+    "2748": {
+      "name": "Archaedas",
+      "role": "dungeon",
+      "location": "Uldaman",
+      "mapID": 1418,
+      "x": 44.6,
+      "y": 12.1,
+      "waypointLabel": "Uldaman main entrance"
+    },
+    "2805": {
+      "name": "Deneb Walker",
+      "role": "vendor",
+      "location": "Arathi Highlands",
+      "mapID": 1417,
+      "x": 27,
+      "y": 58.8
+    },
+    "2810": {
+      "name": "Hammon Karwn",
+      "role": "vendor",
+      "location": "Arathi Highlands",
+      "mapID": 1417,
+      "x": 46.49,
+      "y": 47.41
+    },
+    "2821": {
+      "name": "Keena",
+      "role": "vendor",
+      "location": "Arathi Highlands",
+      "mapID": 1417,
+      "x": 74.09,
+      "y": 32.73
+    },
+    "2836": {
+      "name": "Brikk Keencraft",
+      "role": "trainer",
+      "location": "Booty Bay",
+      "mapID": 1434,
+      "x": 29,
+      "y": 75.5
+    },
+    "2848": {
+      "name": "Glyx Brewright",
+      "role": "vendor",
+      "location": "Booty Bay",
+      "mapID": 1434,
+      "x": 28.14,
+      "y": 78.11
+    },
+    "3005": {
+      "name": "Mahu",
+      "role": "vendor",
+      "location": "Thunder Bluff",
+      "mapID": 1456,
+      "x": 43.8,
+      "y": 45.12
+    },
+    "3007": {
+      "name": "Una",
+      "role": "trainer",
+      "location": "Thunder Bluff",
+      "mapID": 1456,
+      "x": 41.6,
+      "y": 42.6
+    },
+    "3012": {
+      "name": "Nata Dawnstrider",
+      "role": "vendor",
+      "location": "Thunder Bluff",
+      "mapID": 1456,
+      "x": 44.99,
+      "y": 38.75
+    },
+    "3027": {
+      "name": "Naal Mistrunner",
+      "role": "vendor",
+      "location": "Thunder Bluff",
+      "mapID": 1456,
+      "x": 50.99,
+      "y": 52.45
+    },
+    "3029": {
+      "name": "Sewa Mistrunner",
+      "role": "vendor",
+      "location": "Thunder Bluff",
+      "mapID": 1456,
+      "x": 55.79,
+      "y": 47.02
+    },
+    "3178": {
+      "name": "Stuart Fleming",
+      "role": "vendor",
+      "location": "Wetlands",
+      "mapID": 1437,
+      "x": 8.02,
+      "y": 58.35
+    },
+    "3333": {
+      "name": "Shankys",
+      "role": "vendor",
+      "location": "Orgrimmar",
+      "mapID": 1454,
+      "x": 69.99,
+      "y": 29.77
+    },
+    "3335": {
+      "name": "Hagrus",
+      "role": "vendor",
+      "location": "Orgrimmar",
+      "mapID": 1454,
+      "x": 45.99,
+      "y": 45.68
+    },
+    "3348": {
+      "name": "Kor'geld",
+      "role": "vendor",
+      "location": "Orgrimmar",
+      "mapID": 1454,
+      "x": 56.05,
+      "y": 34.12
+    },
+    "3355": {
+      "name": "Saru Steelfury",
+      "role": "trainer",
+      "location": "Orgrimmar",
+      "mapID": 1454,
+      "x": 82.3,
+      "y": 23.3
+    },
+    "3413": {
+      "name": "Sovik",
+      "role": "vendor",
+      "location": "Orgrimmar",
+      "mapID": 1454,
+      "x": 75.49,
+      "y": 25.36
+    },
+    "3550": {
+      "name": "Martine Tramblay",
+      "role": "vendor",
+      "location": "Tirisfal Glades",
+      "mapID": 1420,
+      "x": 65.86,
+      "y": 59.64
+    },
+    "4160": {
+      "name": "Ainethil",
+      "role": "trainer",
+      "location": "Darnassus",
+      "mapID": 1457,
+      "x": 55.3,
+      "y": 24.2
+    },
+    "4212": {
+      "name": "Telonis",
+      "role": "trainer",
+      "location": "Darnassus",
+      "mapID": 1457,
+      "x": 64.5,
+      "y": 21.5
+    },
+    "4225": {
+      "name": "Saenorion",
+      "role": "vendor",
+      "location": "Darnassus",
+      "mapID": 1457,
+      "x": 63.69,
+      "y": 22.28
+    },
+    "4226": {
+      "name": "Ulthir",
+      "role": "vendor",
+      "location": "Darnassus",
+      "mapID": 1457,
+      "x": 55.84,
+      "y": 24.47
+    },
+    "4229": {
+      "name": "Mythrin'dir",
+      "role": "vendor",
+      "location": "Darnassus",
+      "mapID": 1457,
+      "x": 60.96,
+      "y": 17.67
+    },
+    "4258": {
+      "name": "Bengus Deepforge",
+      "role": "trainer",
+      "location": "Ironforge",
+      "mapID": 1455,
+      "x": 52.2,
+      "y": 41.4
+    },
+    "4305": {
+      "name": "Kriggon Talsone",
+      "role": "vendor",
+      "location": "Westfall",
+      "mapID": 1436,
+      "x": 36.23,
+      "y": 90.18
+    },
+    "4561": {
+      "name": "Daniel Bartlett",
+      "role": "vendor",
+      "location": "Undercity",
+      "mapID": 1458,
+      "x": 64.05,
+      "y": 37.37
+    },
+    "4576": {
+      "name": "Josef Gregorian",
+      "role": "trainer",
+      "location": "Undercity",
+      "mapID": 1458,
+      "x": 70.6,
+      "y": 30.2
+    },
+    "4610": {
+      "name": "Algernon",
+      "role": "vendor",
+      "location": "Undercity",
+      "mapID": 1458,
+      "x": 51.71,
+      "y": 74.67
+    },
+    "4611": {
+      "name": "Doctor Herbert Halsey",
+      "role": "trainer",
+      "location": "Undercity",
+      "mapID": 1458,
+      "x": 48,
+      "y": 72.9
+    },
+    "5158": {
+      "name": "Tilli Thistlefuzz",
+      "role": "vendor",
+      "location": "Ironforge",
+      "mapID": 1455,
+      "x": 61.03,
+      "y": 44
+    },
+    "5174": {
+      "name": "Springspindle Fizzlegear",
+      "role": "trainer",
+      "location": "Ironforge",
+      "mapID": 1455,
+      "x": 68.5,
+      "y": 44.3
+    },
+    "5175": {
+      "name": "Gearcutter Cogspinner",
+      "role": "vendor",
+      "location": "Ironforge",
+      "mapID": 1455,
+      "x": 67.84,
+      "y": 42.5
+    },
+    "5178": {
+      "name": "Soolie Berryfizz",
+      "role": "vendor",
+      "location": "Ironforge",
+      "mapID": 1455,
+      "x": 66.23,
+      "y": 54.52
+    },
+    "5594": {
+      "name": "Alchemist Pestlezugg",
+      "role": "vendor",
+      "location": "Gadgetzan",
+      "mapID": 1446,
+      "x": 50.89,
+      "y": 26.96
+    },
+    "5846": {
+      "name": "Dark Iron Taskmaster",
+      "role": "drop",
+      "location": "Searing Gorge",
+      "mapID": 1427,
+      "x": 43.12,
+      "y": 40.37
+    },
+    "6117": {
+      "name": "Highborne Lichling",
+      "role": "drop",
+      "location": "Azshara",
+      "mapID": 1447,
+      "x": 16.67,
+      "y": 70.78
+    },
+    "7025": {
+      "name": "Blackrock Soldier",
+      "role": "drop",
+      "location": "Burning Steppes",
+      "mapID": 1428,
+      "x": 45.02,
+      "y": 56.8
+    },
+    "7107": {
+      "name": "Jadefire Trickster",
+      "role": "drop",
+      "location": "Felwood",
+      "mapID": 1448,
+      "x": 42.76,
+      "y": 18.67
+    },
+    "7108": {
+      "name": "Jadefire Betrayer",
+      "role": "drop",
+      "location": "Felwood",
+      "mapID": 1448,
+      "x": 42.14,
+      "y": 18.67
+    },
+    "7155": {
+      "name": "Deadwood Pathfinder",
+      "role": "drop",
+      "location": "Felwood",
+      "mapID": 1448,
+      "x": 48.3,
+      "y": 89.46
+    },
+    "7158": {
+      "name": "Deadwood Shaman",
+      "role": "drop",
+      "location": "Felwood",
+      "mapID": 1448,
+      "x": 62.33,
+      "y": 9.25
+    },
+    "7440": {
+      "name": "Winterfall Den Watcher",
+      "role": "drop",
+      "location": "Winterspring",
+      "mapID": 1452,
+      "x": 65.95,
+      "y": 34.97
+    },
+    "7451": {
+      "name": "Raging Owlbeast",
+      "role": "drop",
+      "location": "Winterspring",
+      "mapID": 1452,
+      "x": 56.63,
+      "y": 32.11
+    },
+    "7948": {
+      "name": "Kylanna Windwhisper",
+      "role": "trainer",
+      "location": "Feralas",
+      "mapID": 1444,
+      "x": 32.5,
+      "y": 43.8
+    },
+    "8127": {
+      "name": "Antu'sul",
+      "role": "dungeon",
+      "location": "Zul'Farrak",
+      "mapID": 1446,
+      "x": 38.7,
+      "y": 20.1,
+      "waypointLabel": "Zul'Farrak entrance"
+    },
+    "8137": {
+      "name": "Gikkix",
+      "role": "vendor",
+      "location": "Steamwheedle Port",
+      "mapID": 1446,
+      "x": 66.64,
+      "y": 22.08
+    },
+    "8526": {
+      "name": "Dark Caster",
+      "role": "drop",
+      "location": "Eastern Plaguelands",
+      "mapID": 1423,
+      "x": 51.62,
+      "y": 57.6
+    },
+    "8534": {
+      "name": "Putrid Gargoyle",
+      "role": "drop",
+      "location": "Eastern Plaguelands",
+      "mapID": 1423,
+      "x": 42.7,
+      "y": 50.54
+    },
+    "8566": {
+      "name": "Dark Iron Lookout",
+      "role": "drop",
+      "location": "Searing Gorge",
+      "mapID": 1427,
+      "x": 42.72,
+      "y": 62.57
+    },
+    "8600": {
+      "name": "Plaguebat",
+      "role": "drop",
+      "location": "Eastern Plaguelands",
+      "mapID": 1423,
+      "x": 30.01,
+      "y": 64.24
+    },
+    "8736": {
+      "name": "Buzzek Bracketswing",
+      "role": "trainer",
+      "location": "Tanaris",
+      "mapID": 1446,
+      "x": 52.2,
+      "y": 27.5
+    },
+    "10406": {
+      "name": "Ghoul Ravener",
+      "role": "drop",
+      "location": "Stratholme",
+      "mapID": 1423,
+      "x": 26.52,
+      "y": 10.36,
+      "waypointLabel": "Stratholme entrance"
+    },
+    "11017": {
+      "name": "Roxxik",
+      "role": "trainer",
+      "location": "Orgrimmar",
+      "mapID": 1454,
+      "x": 75.7,
+      "y": 24.9
+    },
+    "11052": {
+      "name": "Timothy Worthington",
+      "role": "trainer",
+      "location": "Dustwallow Marsh",
+      "mapID": 1445,
+      "x": 66.2,
+      "y": 51.6
+    },
+    "11072": {
+      "name": "Kitta Firewind",
+      "role": "trainer",
+      "location": "Elwynn Forest",
+      "mapID": 1429,
+      "x": 64.8,
+      "y": 70.5
+    },
+    "11073": {
+      "name": "Annora",
+      "role": "trainer",
+      "location": "Uldaman",
+      "mapID": 1418,
+      "x": 65.3,
+      "y": 42.6,
+      "waypointLabel": "Uldaman's rear entrance"
+    },
+    "11074": {
+      "name": "Hgarth",
+      "role": "trainer",
+      "location": "Stonetalon Mountains",
+      "mapID": 1442,
+      "x": 49.2,
+      "y": 57.2
+    },
+    "11097": {
+      "name": "Drakk Stonehand",
+      "role": "trainer",
+      "location": "The Hinterlands",
+      "mapID": 1425,
+      "x": 13.4,
+      "y": 43.4
+    },
+    "11098": {
+      "name": "Hahrana Ironhide",
+      "role": "trainer",
+      "location": "Feralas",
+      "mapID": 1444,
+      "x": 74.4,
+      "y": 43
+    },
+    "11185": {
+      "name": "Xizzer Fizzbolt",
+      "role": "vendor",
+      "location": "Everlook",
+      "mapID": 1452,
+      "x": 60.8,
+      "y": 38.6
+    },
+    "11189": {
+      "name": "Qia",
+      "role": "vendor",
+      "location": "Everlook",
+      "mapID": 1452,
+      "x": 61.2,
+      "y": 37.21
+    },
+    "12022": {
+      "name": "Lorelae Wintersong",
+      "role": "vendor",
+      "location": "Moonglade",
+      "mapID": 1450,
+      "x": 48.24,
+      "y": 40.14
+    },
+    "12920": {
+      "name": "Doctor Gregory Victor",
+      "role": "trainer",
+      "location": "Hammerfall",
+      "mapID": 1417,
+      "x": 73.4,
+      "y": 36.8
+    },
+    "12939": {
+      "name": "Doctor Gustaf VanHowzen",
+      "role": "trainer",
+      "location": "Theramore",
+      "mapID": 1445,
+      "x": 67.8,
+      "y": 49
+    },
+    "12941": {
+      "name": "Jase Farlane",
+      "role": "vendor",
+      "location": "Eastern Plaguelands",
+      "mapID": 1423,
+      "x": 70.86,
+      "y": 48.06
+    },
+    "12942": {
+      "name": "Leonard Porter",
+      "role": "vendor",
+      "location": "Western Plaguelands",
+      "mapID": 1422,
+      "x": 43.08,
+      "y": 84.31
+    },
+    "12943": {
+      "name": "Werg Thickblade",
+      "role": "vendor",
+      "location": "Tirisfal Glades",
+      "mapID": 1420,
+      "x": 83.3,
+      "y": 69.72
+    },
+    "13476": {
+      "name": "Balai Lok'Wein",
+      "role": "vendor",
+      "location": "Dustwallow Marsh",
+      "mapID": 1445,
+      "x": 36.5,
+      "y": 30.5
+    },
+    "14567": {
+      "name": "Derotain Mudsipper",
+      "role": "quest",
+      "location": "Tanaris",
+      "mapID": 1446,
+      "x": 51.38,
+      "y": 28.67
+    },
+    "15179": {
+      "name": "Mishta",
+      "role": "vendor",
+      "location": "Silithus",
+      "mapID": 1451,
+      "x": 49.88,
+      "y": 36.33
+    },
+    "15419": {
+      "name": "Kania",
+      "role": "vendor",
+      "location": "Silithus",
+      "mapID": 1451,
+      "x": 51.97,
+      "y": 39.7
+    },
+    "244512": {
+      "name": "Ortak Lomgok",
+      "role": "quest",
+      "location": "Elderwild",
+      "mapID": 2482,
+      "x": 13,
+      "y": 52.8
+    },
+    "249220": {
+      "name": "Wormwing Harpy",
+      "role": "drop",
+      "location": "Mount Hyjal",
+      "mapID": 2482,
+      "x": 48.48,
+      "y": 55.66
+    },
+    "249235": {
+      "name": "Kaylaena Springwhisper",
+      "role": "trainer",
+      "location": "Mount Hyjal",
+      "mapID": 2482,
+      "x": 60.1,
+      "y": 61.18
+    },
+    "251978": {
+      "name": "Vanessa Sellers",
+      "role": "trainer",
+      "location": "Dalaran",
+      "mapID": 1416,
+      "x": 16.78,
+      "y": 62.27
+    },
+    "259287": {
+      "name": "Melanie Sable",
+      "role": "trainer",
+      "location": "Riverglades",
+      "mapID": 2548,
+      "x": 66.21,
+      "y": 83.36
+    },
+    "259585": {
+      "name": "Master Mycologist Shurome",
+      "role": "trainer",
+      "location": "Felwood",
+      "mapID": 1448,
+      "x": 51.52,
+      "y": 81.98
+    },
+    "260565": {
+      "name": "Kor'gar",
+      "role": "vendor",
+      "location": "Riverglades",
+      "mapID": 2548,
+      "x": 77.61,
+      "y": 50.91
+    },
+    "265788": {
+      "name": "Kal'tinzan",
+      "role": "quest",
+      "location": "Elderwild",
+      "mapID": 2482,
+      "x": 13.77,
+      "y": 53.06
+    },
+    "266901": {
+      "name": "Pexmit",
+      "role": "vendor",
+      "location": "Mount Hyjal",
+      "mapID": 2482,
+      "x": 48.25,
+      "y": 33.84
+    }
+  },
+  "guideNotes": {
+    "Alchemy": [
+      {
+        "id": 5594
+      }
+    ],
+    "Blacksmithing": [
+      {
+        "id": 14567
+      }
+    ],
+    "Enchanting": [
+      {
+        "id": 11073
+      }
+    ],
+    "Engineering": [
+      {
+        "id": 3413,
+        "faction": "Horde"
+      },
+      {
+        "id": 5175,
+        "faction": "Alliance"
+      },
+      {
+        "id": 11185
+      }
+    ],
+    "Tailoring": [
+      {
+        "id": 11189
+      },
+      {
+        "id": 266901
+      }
+    ],
+    "Cooking": [
+      {
+        "id": 8137
+      },
+      {
+        "id": 2664
+      }
+    ],
+    "First Aid": [
+      {
+        "id": 2805,
+        "faction": "Alliance",
+        "factionSpecific": true
+      },
+      {
+        "id": 13476,
+        "faction": "Horde",
+        "factionSpecific": true
+      },
+      {
+        "id": 12939,
+        "faction": "Alliance",
+        "factionSpecific": true
+      },
+      {
+        "id": 12920,
+        "faction": "Horde",
+        "factionSpecific": true
+      },
+      {
+        "id": 266901
+      },
+      {
+        "id": 244512,
+        "faction": "Horde",
+        "factionSpecific": true
+      }
+    ]
+  }
+}

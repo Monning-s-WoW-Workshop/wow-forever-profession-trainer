@@ -1,0 +1,6564 @@
+{
+  "sources": {
+    "guide": "WoW-Professions Forever leveling guides, December 3 2026. Each route includes the corresponding guide URL.",
+    "spells": "Crafter's Journal v0.75.1 Forever DB2 spell, item and difficulty data, cross-checked against BootyBayBroker LevelingData_Camelot and What’s Training Forever profession data.",
+    "acquisition": "Crafter's Journal Sources (NPC, quest and zone IDs), DeffarProfessionProfit RankUpData and the individual Forever guides. sourceURL records an additional drop-table source when present.",
+    "icons": "WoW Forever 1.60.1.71139 DB2: SpellEffect (crafted output), SpellMisc.SpellIconFileDataID, Item.IconFileDataID and the default ItemModifiedAppearance / ItemAppearance.DefaultIconFileDataID.",
+    "craftTimes": "WoW Forever 1.60.1.71139 DB2. SpellName and SkillLineAbility identify each craft. SpellMisc (DifficultyID 0) links CastingTimeIndex to SpellCastTimes.Base in milliseconds. One cast produces the listed yield. Regenerate with node scripts/update-craft-times.cjs.",
+    "trainers": "See data/guide-trainer-evidence.json for audited per-spell teaching rosters, Forever guide exceptions and source limits.",
+    "learningPrices": "Trainer fees in copper from Forever player observations on the exact spell at https://zephras.com/forever/enUS/spell/{spellID}/ (Taught by table, checked 2026-12-03). Highest observed fee shown where reputations differ. Classic-based fees omitted. Zero only for spells explicitly granted with the profession. Vendor recipe base buy prices and tradeability from WoW Forever 1.60.1.71139 ItemSparse.BuyPrice and Bonding for the scroll, with vendor availability checked against guide sources.",
+    "learningPriceEstimates": "Unobserved trainer fees use exact-spell costs from What's Training 11.4.11, Crafting/Recipes/Camelot, as estimates. The three post-Triage bandages use the documented free instruction at skills 240, 260 and 290 (https://wowcalc.net/en/forever/guides/professions/first-aid)."
+  },
+  "recipes": {
+    "Alchemy": {
+      "Elixir of Fire Power": {
+        "spellID": 7845,
+        "skill": 140,
+        "characterLevel": 10,
+        "green": 185,
+        "yellow": 165,
+        "gray": 205,
+        "mat": {
+          "Fire Oil": 2,
+          "Kingsblood": 1,
+          "Leaded Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 35,
+        "outputID": 6373,
+        "iconFileID": 136235,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Alchemy.",
+        "shortSource": "From Trainer",
+        "trainerFee": 3000
+      },
+      "Elixir of Greater Defense": {
+        "spellID": 17554,
+        "skill": 265,
+        "characterLevel": 35,
+        "alliance": "Buy Recipe: Elixir of Superior Defense from Soolie Berryfizz in Ironforge (66, 55). Limited stock. Requires Artisan Alchemy. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Recipe: Elixir of Superior Defense from Kor'geld in Orgrimmar (56, 34). Limited stock. Requires Artisan Alchemy. Tradable recipe. Check the Auction House.",
+        "green": 300,
+        "yellow": 280,
+        "gray": 320,
+        "mat": {
+          "Stonescale Oil": 2,
+          "Sungrass": 1,
+          "Crystal Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 500,
+        "pattern": "Recipe: Elixir of Superior Defense",
+        "outputID": 13445,
+        "patternID": 13478,
+        "iconFileID": 136235,
+        "allianceShort": "Buy from Soolie Berryfizz · Ironforge",
+        "hordeShort": "Buy from Kor'geld · Orgrimmar",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          5178
+        ],
+        "hordeNPCs": [
+          3348
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Elixir of Greater Intellect": {
+        "spellID": 11465,
+        "skill": 235,
+        "characterLevel": 35,
+        "alliance": "Train with Kylanna Windwhisper in Feralas (33, 44) or Master Mycologist Shurome in Felwood. Requires Artisan Alchemy.",
+        "horde": "Train with Rogvar in Swamp of Sorrows (48, 56) or Master Mycologist Shurome in Felwood. Requires Artisan Alchemy.",
+        "green": 270,
+        "yellow": 250,
+        "gray": 290,
+        "mat": {
+          "Blindweed": 1,
+          "Khadgar's Whisker": 1,
+          "Crystal Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 1000,
+        "outputID": 9179,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Kylanna Windwhisper · Feralas",
+        "hordeShort": "Train with Rogvar · Swamp of Sorrows",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          7948,
+          259585
+        ],
+        "hordeNPCs": [
+          1386,
+          259585
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 12000
+      },
+      "Elixir of Minor Defense": {
+        "spellID": 7183,
+        "skill": 1,
+        "green": 75,
+        "yellow": 55,
+        "gray": 95,
+        "mat": {
+          "Silverleaf": 1,
+          "Peacebloom": 1,
+          "Empty Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 5,
+        "outputID": 5997,
+        "iconFileID": 136235,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn Alchemy.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Elixir of Minor Force": {
+        "spellID": 1245250,
+        "skill": 1,
+        "green": 12,
+        "yellow": 10,
+        "gray": 15,
+        "mat": {
+          "Silverleaf": 1,
+          "Empty Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 25,
+        "outputID": 247755,
+        "iconFileID": 136235,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn Alchemy.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Elixir of Minor Fortitude": {
+        "spellID": 2334,
+        "skill": 50,
+        "green": 100,
+        "yellow": 80,
+        "gray": 120,
+        "mat": {
+          "Earthroot": 2,
+          "Peacebloom": 1,
+          "Empty Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 15,
+        "outputID": 2458,
+        "iconFileID": 136235,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 250
+      },
+      "Elixir of Wisdom": {
+        "spellID": 3171,
+        "skill": 90,
+        "characterLevel": 10,
+        "green": 140,
+        "yellow": 120,
+        "gray": 160,
+        "mat": {
+          "Mageroyal": 1,
+          "Briarthorn": 2,
+          "Empty Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 100,
+        "outputID": 3383,
+        "iconFileID": 136235,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Alchemy.",
+        "shortSource": "From Trainer",
+        "trainerFee": 500
+      },
+      "Fire Oil": {
+        "spellID": 7837,
+        "skill": 130,
+        "characterLevel": 10,
+        "green": 160,
+        "yellow": 150,
+        "gray": 170,
+        "mat": {
+          "Firefin Snapper": 2,
+          "Empty Vial": 1
+        },
+        "yield": 2,
+        "sellPrice": 12,
+        "outputID": 6371,
+        "iconFileID": 136235,
+        "castTimeMS": 5000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Alchemy.",
+        "shortSource": "From Trainer",
+        "trainerFee": 1000
+      },
+      "Lesser Mana Potion": {
+        "spellID": 3173,
+        "skill": 120,
+        "characterLevel": 10,
+        "green": 165,
+        "yellow": 145,
+        "gray": 185,
+        "mat": {
+          "Mageroyal": 1,
+          "Stranglekelp": 1,
+          "Empty Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 30,
+        "outputID": 3385,
+        "iconFileID": 136235,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Alchemy.",
+        "shortSource": "From Trainer",
+        "trainerFee": 1500
+      },
+      "Mana Potion": {
+        "spellID": 3452,
+        "skill": 160,
+        "characterLevel": 20,
+        "alliance": "Train with Ainethil in Darnassus (55, 24) or Master Mycologist Shurome in Felwood. Requires Expert Alchemy.",
+        "horde": "Train with Doctor Herbert Halsey in Undercity (48, 73) or Master Mycologist Shurome in Felwood. Requires Expert Alchemy.",
+        "green": 200,
+        "yellow": 180,
+        "gray": 220,
+        "mat": {
+          "Stranglekelp": 1,
+          "Kingsblood": 1,
+          "Leaded Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 120,
+        "outputID": 3827,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Ainethil · Darnassus",
+        "hordeShort": "Train with Doctor Herbert Halsey · Undercity",
+        "castTimeMS": 5000,
+        "allianceNPCs": [
+          4160,
+          259585
+        ],
+        "hordeNPCs": [
+          4611,
+          259585
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 5000
+      },
+      "Minor Mana Potion": {
+        "spellID": 2331,
+        "skill": 25,
+        "green": 85,
+        "yellow": 65,
+        "gray": 105,
+        "mat": {
+          "Mageroyal": 1,
+          "Peacebloom": 1,
+          "Empty Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 10,
+        "outputID": 2455,
+        "iconFileID": 136235,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 100
+      },
+      "Nature Protection Potion": {
+        "spellID": 7259,
+        "skill": 190,
+        "characterLevel": 20,
+        "source": "Buy Recipe: Nature Protection Potion from Glyx Brewright in Booty Bay or Alchemist Pestlezugg in Gadgetzan. Limited stock. Requires Expert Alchemy. Recipe binds on pickup.",
+        "green": 230,
+        "yellow": 210,
+        "gray": 250,
+        "mat": {
+          "Liferoot": 1,
+          "Stranglekelp": 1,
+          "Leaded Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 300,
+        "pattern": "Recipe: Nature Protection Potion",
+        "outputID": 6052,
+        "patternID": 6057,
+        "iconFileID": 136235,
+        "shortSource": "Buy from Glyx Brewright · Booty Bay",
+        "castTimeMS": 3000,
+        "npcIDs": [
+          2848,
+          5594
+        ],
+        "sourceKind": "vendor"
+      },
+      "Philosopher's Stone": {
+        "spellID": 11459,
+        "skill": 225,
+        "characterLevel": 20,
+        "source": "Buy Recipe: Philosopher's Stone from Alchemist Pestlezugg in Tanaris (51, 27). Requires Expert Alchemy. Keep this tool for transmutes. Tradable recipe. Check the Auction House.",
+        "green": 260,
+        "yellow": 240,
+        "gray": 280,
+        "mat": {
+          "Iron Bar": 4,
+          "Black Vitriol": 1,
+          "Purple Lotus": 4,
+          "Firebloom": 4
+        },
+        "yield": 1,
+        "sellPrice": 250,
+        "pattern": "Recipe: Philosopher's Stone",
+        "outputID": 9149,
+        "patternID": 9303,
+        "iconFileID": 136235,
+        "shortSource": "Buy from Alchemist Pestlezugg · Gadgetzan",
+        "castTimeMS": 30000,
+        "npcIDs": [
+          5594
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Rage Potion": {
+        "spellID": 6617,
+        "skill": 60,
+        "alliance": "Buy Recipe: Rage Potion from Xandar Goodbeard in Loch Modan (82, 63). Limited stock. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Recipe: Rage Potion from Hagrus in Orgrimmar (46, 46). Limited stock. Tradable recipe. Check the Auction House.",
+        "green": 110,
+        "yellow": 90,
+        "gray": 130,
+        "mat": {
+          "Sharp Claw": 1,
+          "Briarthorn": 1,
+          "Empty Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 30,
+        "pattern": "Recipe: Rage Potion",
+        "outputID": 5631,
+        "patternID": 5640,
+        "iconFileID": 136235,
+        "allianceShort": "Buy from Xandar Goodbeard · Loch Modan",
+        "hordeShort": "Buy from Hagrus · Orgrimmar",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          1685
+        ],
+        "hordeNPCs": [
+          3335
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Stonescale Oil": {
+        "spellID": 17551,
+        "skill": 250,
+        "characterLevel": 35,
+        "alliance": "Train with Kylanna Windwhisper in Feralas (33, 44) or Master Mycologist Shurome in Felwood. Requires Artisan Alchemy.",
+        "horde": "Train with Rogvar in Swamp of Sorrows (48, 56) or Master Mycologist Shurome in Felwood. Requires Artisan Alchemy.",
+        "green": 255,
+        "yellow": 250,
+        "gray": 260,
+        "mat": {
+          "Stonescale Eel": 1,
+          "Leaded Vial": 1
+        },
+        "yield": 2,
+        "sellPrice": 125,
+        "outputID": 13423,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Kylanna Windwhisper · Feralas",
+        "hordeShort": "Train with Rogvar · Swamp of Sorrows",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          7948,
+          259585
+        ],
+        "hordeNPCs": [
+          1386,
+          259585
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 15000
+      },
+      "Superior Mana Potion": {
+        "spellID": 17553,
+        "skill": 260,
+        "characterLevel": 35,
+        "alliance": "Buy Recipe: Superior Mana Potion from Ulthir in Darnassus (56, 24). Limited stock. Requires Artisan Alchemy. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Recipe: Superior Mana Potion from Algernon in Undercity (52, 75). Limited stock. Requires Artisan Alchemy. Tradable recipe. Check the Auction House.",
+        "green": 295,
+        "yellow": 275,
+        "gray": 315,
+        "mat": {
+          "Sungrass": 2,
+          "Blindweed": 2,
+          "Crystal Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 400,
+        "pattern": "Recipe: Superior Mana Potion",
+        "outputID": 13443,
+        "patternID": 13477,
+        "iconFileID": 136235,
+        "allianceShort": "Buy from Ulthir · Darnassus",
+        "hordeShort": "Buy from Algernon · Undercity",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          4226
+        ],
+        "hordeNPCs": [
+          4610
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Transmute: Iron to Gold": {
+        "spellID": 11479,
+        "skill": 225,
+        "characterLevel": 20,
+        "source": "Buy Recipe: Transmute: Iron to Gold from Alchemist Pestlezugg in Tanaris (51, 27). Requires Expert Alchemy. Requires a Philosopher's Stone. Shares a one-hour transmute cooldown. Tradable recipe. Check the Auction House.",
+        "green": 260,
+        "yellow": 240,
+        "gray": 280,
+        "mat": {
+          "Iron Bar": 1
+        },
+        "yield": 1,
+        "sellPrice": 600,
+        "pattern": "Recipe: Transmute: Iron to Gold",
+        "outputID": 3577,
+        "patternID": 9304,
+        "iconFileID": 133217,
+        "shortSource": "Buy from Alchemist Pestlezugg · Gadgetzan",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          5594
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Transmute: Mithril to Truesilver": {
+        "spellID": 11480,
+        "skill": 225,
+        "characterLevel": 20,
+        "source": "Buy Recipe: Transmute: Mithril to Truesilver from Alchemist Pestlezugg in Tanaris (51, 27). Requires Expert Alchemy. Requires a Philosopher's Stone. Shares a one-hour transmute cooldown. Recipe binds on pickup.",
+        "green": 260,
+        "yellow": 240,
+        "gray": 280,
+        "mat": {
+          "Mithril Bar": 1
+        },
+        "yield": 1,
+        "sellPrice": 1250,
+        "pattern": "Recipe: Transmute: Mithril to Truesilver",
+        "outputID": 6037,
+        "patternID": 9305,
+        "iconFileID": 133234,
+        "shortSource": "Buy from Alchemist Pestlezugg · Gadgetzan",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          5594
+        ],
+        "sourceKind": "vendor"
+      }
+    },
+    "Blacksmithing": {
+      "Big Black Mace": {
+        "spellID": 10001,
+        "skill": 205,
+        "characterLevel": 20,
+        "source": "Train with Brikk Keencraft in Stranglethorn Vale (29, 76). Requires Expert Blacksmithing.",
+        "green": 242,
+        "yellow": 230,
+        "gray": 255,
+        "mat": {
+          "Mithril Bar": 16,
+          "Black Pearl": 1,
+          "Shadowgem": 4,
+          "Solid Grinding Stone": 1,
+          "Thick Leather": 2
+        },
+        "yield": 1,
+        "sellPrice": 17291,
+        "outputID": 7945,
+        "iconFileID": 136192,
+        "shortSource": "Train with Brikk Keencraft · Booty Bay",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          2836
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 15000
+      },
+      "Blessed Plate Belt": {
+        "spellID": 1252341,
+        "skill": 270,
+        "characterLevel": 35,
+        "source": "Plans: Blessed Plate Belt drops from Plaguebat in Eastern Plaguelands (30, 64). Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 300,
+        "yellow": 290,
+        "gray": 310,
+        "mat": {
+          "Thorium Bar": 18,
+          "Blue Sapphire": 1,
+          "Iron Buckle": 1,
+          "Rugged Leather": 6
+        },
+        "yield": 1,
+        "sellPrice": 14148,
+        "outputID": 250592,
+        "patternID": 251444,
+        "iconFileID": 136192,
+        "shortSource": "Drop · Plaguebat · Eastern Plaguelands",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          8600
+        ],
+        "sourceKind": "drop"
+      },
+      "Blessed Plate Boots": {
+        "spellID": 1252336,
+        "skill": 240,
+        "characterLevel": 35,
+        "source": "Plans: Blessed Plate Boots drops from Dark Iron Lookout in Searing Gorge (43, 63). Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 270,
+        "yellow": 260,
+        "gray": 280,
+        "mat": {
+          "Thorium Bar": 24,
+          "Blue Sapphire": 1,
+          "Rugged Leather": 6
+        },
+        "yield": 1,
+        "sellPrice": 13517,
+        "outputID": 250587,
+        "patternID": 251439,
+        "iconFileID": 136192,
+        "shortSource": "Drop · Dark Iron Lookout · Searing Gorge",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          8566
+        ],
+        "sourceKind": "drop"
+      },
+      "Blessed Plate Bracers": {
+        "spellID": 1252339,
+        "skill": 255,
+        "characterLevel": 35,
+        "source": "Plans: Blessed Plate Bracers drops from Jadefire Betrayer in Felwood (42, 19). Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 285,
+        "yellow": 275,
+        "gray": 295,
+        "mat": {
+          "Thorium Bar": 16,
+          "Blue Sapphire": 1
+        },
+        "yield": 1,
+        "sellPrice": 12621,
+        "outputID": 250590,
+        "patternID": 251442,
+        "iconFileID": 136192,
+        "shortSource": "Drop · Jadefire Betrayer · Felwood",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          7108
+        ],
+        "sourceKind": "drop"
+      },
+      "Blessed Plate Chest": {
+        "spellID": 1252343,
+        "skill": 280,
+        "characterLevel": 35,
+        "source": "Plans: Blessed Plate Chest drops from Wormwing Harpy in Mount Hyjal (48, 56). Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 310,
+        "yellow": 300,
+        "gray": 320,
+        "mat": {
+          "Thorium Bar": 36,
+          "Blue Sapphire": 2
+        },
+        "yield": 1,
+        "sellPrice": 31247,
+        "outputID": 250594,
+        "patternID": 251446,
+        "iconFileID": 136192,
+        "shortSource": "Drop · Wormwing Harpy · Mount Hyjal",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          249220
+        ],
+        "sourceKind": "drop"
+      },
+      "Blessed Plate Gauntlet": {
+        "spellID": 1252337,
+        "skill": 245,
+        "characterLevel": 35,
+        "source": "Plans: Blessed Plate Gauntlet drops from Deadwood Pathfinder in Felwood (48, 89). Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 275,
+        "yellow": 265,
+        "gray": 285,
+        "mat": {
+          "Thorium Bar": 20,
+          "Blue Sapphire": 2
+        },
+        "yield": 1,
+        "sellPrice": 10241,
+        "outputID": 250588,
+        "patternID": 251440,
+        "iconFileID": 136192,
+        "shortSource": "Drop · Deadwood Pathfinder · Felwood",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          7155
+        ],
+        "sourceKind": "drop"
+      },
+      "Blessed Plate Helm": {
+        "spellID": 1252342,
+        "skill": 275,
+        "characterLevel": 35,
+        "source": "Plans: Blessed Plate Helm drops from Scarlet Paladin in Western Plaguelands (45, 16). Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 305,
+        "yellow": 295,
+        "gray": 315,
+        "mat": {
+          "Thorium Bar": 30,
+          "Blue Sapphire": 2
+        },
+        "yield": 1,
+        "sellPrice": 22196,
+        "outputID": 250593,
+        "patternID": 251445,
+        "iconFileID": 136192,
+        "shortSource": "Drop · Scarlet Paladin · Western Plaguelands",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          1834
+        ],
+        "sourceKind": "drop"
+      },
+      "Blessed Plate Leggings": {
+        "spellID": 1252340,
+        "skill": 270,
+        "characterLevel": 35,
+        "source": "Plans: Blessed Plate Leggings drops from Raging Owlbeast in Winterspring (57, 32). Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 300,
+        "yellow": 290,
+        "gray": 310,
+        "mat": {
+          "Thorium Bar": 40,
+          "Blue Sapphire": 2
+        },
+        "yield": 1,
+        "sellPrice": 28034,
+        "outputID": 250591,
+        "patternID": 251443,
+        "iconFileID": 136192,
+        "shortSource": "Drop · Raging Owlbeast · Winterspring",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          7451
+        ],
+        "sourceKind": "drop"
+      },
+      "Blessed Plate Pauldrons": {
+        "spellID": 1252335,
+        "skill": 240,
+        "characterLevel": 35,
+        "source": "Plans: Blessed Plate Pauldrons drops from Highborne Lichling in Azshara (17, 71). Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 270,
+        "yellow": 260,
+        "gray": 280,
+        "mat": {
+          "Thorium Bar": 20,
+          "Blue Sapphire": 1,
+          "Rugged Leather": 6
+        },
+        "yield": 1,
+        "sellPrice": 13467,
+        "outputID": 250586,
+        "patternID": 251438,
+        "iconFileID": 136192,
+        "shortSource": "Drop · Highborne Lichling · Azshara",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          6117
+        ],
+        "sourceKind": "drop"
+      },
+      "Bronze Warhammer": {
+        "spellID": 9985,
+        "skill": 100,
+        "characterLevel": 10,
+        "green": 170,
+        "yellow": 155,
+        "gray": 185,
+        "mat": {
+          "Bronze Bar": 8,
+          "Strong Flux": 1,
+          "Medium Leather": 1
+        },
+        "yield": 1,
+        "sellPrice": 1544,
+        "outputID": 7956,
+        "iconFileID": 136192,
+        "castTimeMS": 12500,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Blacksmithing.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 250
+      },
+      "Coarse Grinding Stone": {
+        "spellID": 3326,
+        "skill": 50,
+        "green": 70,
+        "yellow": 50,
+        "gray": 90,
+        "mat": {
+          "Coarse Stone": 2
+        },
+        "yield": 1,
+        "sellPrice": 10,
+        "outputID": 3478,
+        "iconFileID": 136192,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 250
+      },
+      "Dazzling Mithril Rapier": {
+        "spellID": 10005,
+        "skill": 215,
+        "characterLevel": 20,
+        "source": "Plans: Dazzling Mithril Rapier is a world drop. Requires Expert Blacksmithing. Tradable recipe. Check the Auction House.",
+        "green": 252,
+        "yellow": 240,
+        "gray": 265,
+        "mat": {
+          "Mithril Bar": 14,
+          "Aquamarine": 1,
+          "Lesser Moonstone": 2,
+          "Moss Agate": 2,
+          "Solid Grinding Stone": 1,
+          "Mageweave Cloth": 2
+        },
+        "yield": 1,
+        "sellPrice": 14671,
+        "pattern": "Plans: Dazzling Mithril Rapier",
+        "sourceURL": "https://www.classic-wow.com/database/item/7993/plans-dazzling-mithril-rapier",
+        "outputID": 7944,
+        "patternID": 7993,
+        "iconFileID": 136192,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 60000,
+        "sourceKind": "world",
+        "tradable": true
+      },
+      "Dense Sharpening Stone": {
+        "spellID": 16641,
+        "skill": 225,
+        "characterLevel": 20,
+        "source": "Train with Brikk Keencraft in Stranglethorn Vale (29, 76). Requires Expert Blacksmithing.",
+        "green": 232,
+        "yellow": 230,
+        "gray": 235,
+        "mat": {
+          "Dense Stone": 1
+        },
+        "yield": 1,
+        "sellPrice": 75,
+        "outputID": 12404,
+        "iconFileID": 136192,
+        "shortSource": "Train with Brikk Keencraft · Booty Bay",
+        "castTimeMS": 8000,
+        "npcIDs": [
+          2836
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 10000
+      },
+      "Golden Scale Bracers": {
+        "spellID": 7223,
+        "skill": 160,
+        "characterLevel": 20,
+        "alliance": "Train with Bengus Deepforge in Ironforge (52, 41). Requires Expert Blacksmithing.",
+        "horde": "Train with Saru Steelfury in Orgrimmar (82, 23). Requires Expert Blacksmithing.",
+        "green": 197,
+        "yellow": 185,
+        "gray": 210,
+        "mat": {
+          "Steel Bar": 5,
+          "Heavy Grinding Stone": 2
+        },
+        "yield": 1,
+        "sellPrice": 1315,
+        "outputID": 6040,
+        "iconFileID": 136192,
+        "allianceShort": "Train with Bengus Deepforge · Ironforge",
+        "hordeShort": "Train with Saru Steelfury · Orgrimmar",
+        "castTimeMS": 25000,
+        "allianceNPCs": [
+          4258
+        ],
+        "hordeNPCs": [
+          3355
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 1000
+      },
+      "Green Iron Bracers": {
+        "spellID": 3501,
+        "skill": 140,
+        "characterLevel": 20,
+        "alliance": "Train with Bengus Deepforge in Ironforge (52, 41). Requires Expert Blacksmithing.",
+        "horde": "Train with Saru Steelfury in Orgrimmar (82, 23). Requires Expert Blacksmithing.",
+        "green": 177,
+        "yellow": 165,
+        "gray": 190,
+        "mat": {
+          "Iron Bar": 6,
+          "Green Dye": 1
+        },
+        "yield": 1,
+        "sellPrice": 1106,
+        "outputID": 3835,
+        "iconFileID": 136192,
+        "allianceShort": "Train with Bengus Deepforge · Ironforge",
+        "hordeShort": "Train with Saru Steelfury · Orgrimmar",
+        "castTimeMS": 25000,
+        "allianceNPCs": [
+          4258
+        ],
+        "hordeNPCs": [
+          3355
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 1000
+      },
+      "Heavy Grinding Stone": {
+        "spellID": 3337,
+        "skill": 100,
+        "characterLevel": 10,
+        "green": 112,
+        "yellow": 100,
+        "gray": 125,
+        "mat": {
+          "Heavy Stone": 3
+        },
+        "yield": 1,
+        "sellPrice": 100,
+        "outputID": 3486,
+        "iconFileID": 136192,
+        "castTimeMS": 8000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Blacksmithing.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 1000
+      },
+      "Heavy Mithril Axe": {
+        "spellID": 9993,
+        "skill": 185,
+        "characterLevel": 20,
+        "alliance": "Train with Bengus Deepforge in Ironforge (52, 41). Requires Expert Blacksmithing.",
+        "horde": "Train with Saru Steelfury in Orgrimmar (82, 23). Requires Expert Blacksmithing.",
+        "green": 222,
+        "yellow": 210,
+        "gray": 235,
+        "mat": {
+          "Mithril Bar": 12,
+          "Citrine": 2,
+          "Solid Grinding Stone": 1,
+          "Heavy Leather": 4
+        },
+        "yield": 1,
+        "sellPrice": 12520,
+        "outputID": 7941,
+        "iconFileID": 136192,
+        "allianceShort": "Train with Bengus Deepforge · Ironforge",
+        "hordeShort": "Train with Saru Steelfury · Orgrimmar",
+        "castTimeMS": 60000,
+        "allianceNPCs": [
+          4258
+        ],
+        "hordeNPCs": [
+          3355
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 10000
+      },
+      "Heavy Mithril Boots": {
+        "spellID": 9968,
+        "skill": 210,
+        "characterLevel": 20,
+        "source": "Train with Brikk Keencraft in Stranglethorn Vale (29, 76). Requires Expert Blacksmithing.",
+        "green": 240,
+        "yellow": 230,
+        "gray": 250,
+        "mat": {
+          "Mithril Bar": 14,
+          "Thick Leather": 4
+        },
+        "yield": 1,
+        "sellPrice": 5769,
+        "outputID": 7933,
+        "iconFileID": 136192,
+        "shortSource": "Train with Brikk Keencraft · Booty Bay",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          2836
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 20000
+      },
+      "Imperial Plate Belt": {
+        "spellID": 16647,
+        "skill": 240,
+        "characterLevel": 50,
+        "source": "Complete Imperial Plate Belt with Derotain Mudsipper in Tanaris (51, 29) (character level 50). Complete A Blue Light Bargain first. Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 270,
+        "yellow": 260,
+        "gray": 280,
+        "mat": {
+          "Thorium Bar": 22,
+          "Rugged Leather": 6,
+          "Aquamarine": 1
+        },
+        "yield": 1,
+        "sellPrice": 5533,
+        "outputID": 12424,
+        "patternID": 12688,
+        "iconFileID": 136192,
+        "shortSource": "Quest · Derotain Mudsipper · Tanaris",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          14567
+        ],
+        "sourceKind": "quest"
+      },
+      "Imperial Plate Boots": {
+        "spellID": 16657,
+        "skill": 270,
+        "characterLevel": 50,
+        "source": "Complete Imperial Plate Boots with Derotain Mudsipper in Tanaris (51, 29) (character level 50). Complete A Blue Light Bargain first. Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 300,
+        "yellow": 290,
+        "gray": 310,
+        "mat": {
+          "Thorium Bar": 34,
+          "Star Ruby": 1,
+          "Aquamarine": 1
+        },
+        "yield": 1,
+        "sellPrice": 12062,
+        "outputID": 12426,
+        "patternID": 12700,
+        "iconFileID": 136192,
+        "shortSource": "Quest · Derotain Mudsipper · Tanaris",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          14567
+        ],
+        "sourceKind": "quest"
+      },
+      "Imperial Plate Bracers": {
+        "spellID": 16649,
+        "skill": 245,
+        "characterLevel": 50,
+        "source": "Complete Imperial Plate Bracer with Derotain Mudsipper in Tanaris (51, 29) (character level 50). Complete A Blue Light Bargain first. Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 275,
+        "yellow": 265,
+        "gray": 285,
+        "mat": {
+          "Thorium Bar": 20,
+          "Star Ruby": 1
+        },
+        "yield": 1,
+        "sellPrice": 6044,
+        "outputID": 12425,
+        "patternID": 12690,
+        "iconFileID": 136192,
+        "shortSource": "Quest · Derotain Mudsipper · Tanaris",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          14567
+        ],
+        "sourceKind": "quest"
+      },
+      "Imperial Plate Leggings": {
+        "spellID": 16730,
+        "skill": 280,
+        "characterLevel": 50,
+        "source": "Complete Imperial Plate Leggings with Derotain Mudsipper in Tanaris (51, 29) (character level 50). Complete A Blue Light Bargain first. Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 310,
+        "yellow": 300,
+        "gray": 320,
+        "mat": {
+          "Thorium Bar": 44,
+          "Star Ruby": 2
+        },
+        "yield": 1,
+        "sellPrice": 17923,
+        "outputID": 12429,
+        "patternID": 12715,
+        "iconFileID": 136192,
+        "shortSource": "Quest · Derotain Mudsipper · Tanaris",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          14567
+        ],
+        "sourceKind": "quest"
+      },
+      "Mithril Coif": {
+        "spellID": 9961,
+        "skill": 205,
+        "characterLevel": 20,
+        "source": "Train with Brikk Keencraft in Stranglethorn Vale (29, 76). Requires Expert Blacksmithing.",
+        "green": 235,
+        "yellow": 225,
+        "gray": 245,
+        "mat": {
+          "Mithril Bar": 10,
+          "Mageweave Cloth": 6
+        },
+        "yield": 1,
+        "sellPrice": 7955,
+        "outputID": 7931,
+        "iconFileID": 136192,
+        "shortSource": "Train with Brikk Keencraft · Booty Bay",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          2836
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 15000
+      },
+      "Mithril Plate Pants": {
+        "spellID": 9931,
+        "skill": 185,
+        "characterLevel": 20,
+        "alliance": "Train with Bengus Deepforge in Ironforge (52, 41). Requires Expert Blacksmithing.",
+        "horde": "Train with Saru Steelfury in Orgrimmar (82, 23). Requires Expert Blacksmithing.",
+        "green": 215,
+        "yellow": 205,
+        "gray": 225,
+        "mat": {
+          "Mithril Bar": 12
+        },
+        "yield": 1,
+        "sellPrice": 8053,
+        "outputID": 7920,
+        "iconFileID": 136192,
+        "allianceShort": "Train with Bengus Deepforge · Ironforge",
+        "hordeShort": "Train with Saru Steelfury · Orgrimmar",
+        "castTimeMS": 60000,
+        "allianceNPCs": [
+          4258
+        ],
+        "hordeNPCs": [
+          3355
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 5000
+      },
+      "Mithril Spurs": {
+        "spellID": 9964,
+        "skill": 210,
+        "characterLevel": 20,
+        "source": "Plans: Mithril Spurs is a world drop. Requires Expert Blacksmithing. Tradable recipe. Check the Auction House.",
+        "green": 240,
+        "yellow": 230,
+        "gray": 250,
+        "mat": {
+          "Mithril Bar": 4,
+          "Solid Grinding Stone": 3
+        },
+        "yield": 1,
+        "sellPrice": 250,
+        "pattern": "Plans: Mithril Spurs",
+        "sourceURL": "https://www.classic-wow.com/database/item/7989/plans-mithril-spurs",
+        "outputID": 7969,
+        "patternID": 7989,
+        "iconFileID": 136192,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 60000,
+        "sourceKind": "world",
+        "tradable": true
+      },
+      "Officer's Gloves": {
+        "spellID": 1252300,
+        "skill": 250,
+        "characterLevel": 35,
+        "source": "Plans: Officer's Gloves drops from dungeon bosses, including Antu'sul in Zul'Farrak and Archaedas in Uldaman. Requires Artisan Blacksmithing. Recipe binds on pickup.",
+        "green": 255,
+        "yellow": 255,
+        "gray": 255,
+        "mat": {
+          "Thorium Bar": 8,
+          "Solid Grinding Stone": 4,
+          "Jade": 4
+        },
+        "yield": 1,
+        "sellPrice": 13178,
+        "sourceURL": "https://www.classic-wow.com/database/item/251403/plans-officers-gloves",
+        "outputID": 250551,
+        "patternID": 251403,
+        "iconFileID": 136192,
+        "shortSource": "Dungeon drop · Zul’Farrak or Uldaman",
+        "castTimeMS": 25000,
+        "npcIDs": [
+          8127,
+          2748
+        ],
+        "sourceKind": "dungeon"
+      },
+      "Patterned Bronze Bracers": {
+        "spellID": 2672,
+        "skill": 95,
+        "characterLevel": 10,
+        "green": 140,
+        "yellow": 125,
+        "gray": 155,
+        "mat": {
+          "Bronze Bar": 5,
+          "Coarse Grinding Stone": 2
+        },
+        "yield": 1,
+        "sellPrice": 507,
+        "outputID": 2868,
+        "iconFileID": 136192,
+        "castTimeMS": 12500,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Blacksmithing.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 500
+      },
+      "Radiant Boots": {
+        "spellID": 16656,
+        "skill": 265,
+        "characterLevel": 35,
+        "source": "Plans: Radiant Boots is a world drop. Requires Artisan Blacksmithing. Tradable recipe. Check the Auction House.",
+        "green": 295,
+        "yellow": 285,
+        "gray": 305,
+        "mat": {
+          "Thorium Bar": 14,
+          "Heart of Fire": 4
+        },
+        "yield": 1,
+        "sellPrice": 16421,
+        "pattern": "Plans: Radiant Boots",
+        "sourceURL": "https://www.classic-wow.com/database/item/12697/plans-radiant-boots",
+        "outputID": 12419,
+        "patternID": 12697,
+        "iconFileID": 136192,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 60000,
+        "sourceKind": "world",
+        "tradable": true
+      },
+      "Radiant Leggings": {
+        "spellID": 16725,
+        "skill": 280,
+        "characterLevel": 35,
+        "source": "Plans: Radiant Leggings is a world drop. Requires Artisan Blacksmithing. Tradable recipe. Check the Auction House.",
+        "green": 310,
+        "yellow": 300,
+        "gray": 320,
+        "mat": {
+          "Thorium Bar": 20,
+          "Heart of Fire": 4
+        },
+        "yield": 1,
+        "sellPrice": 25330,
+        "pattern": "Plans: Radiant Leggings",
+        "sourceURL": "https://www.classic-wow.com/database/item/12713/plans-radiant-leggings",
+        "outputID": 12420,
+        "patternID": 12713,
+        "iconFileID": 136192,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 60000,
+        "sourceKind": "world",
+        "tradable": true
+      },
+      "Rough Bronze Leggings": {
+        "spellID": 2668,
+        "skill": 80,
+        "characterLevel": 10,
+        "green": 135,
+        "yellow": 120,
+        "gray": 150,
+        "mat": {
+          "Bronze Bar": 6
+        },
+        "yield": 1,
+        "sellPrice": 577,
+        "outputID": 2865,
+        "iconFileID": 136192,
+        "castTimeMS": 12500,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Blacksmithing.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 300
+      },
+      "Rough Grinding Stone": {
+        "spellID": 3320,
+        "skill": 25,
+        "green": 65,
+        "yellow": 45,
+        "gray": 85,
+        "mat": {
+          "Rough Stone": 2
+        },
+        "yield": 1,
+        "sellPrice": 5,
+        "outputID": 3470,
+        "iconFileID": 136192,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 100
+      },
+      "Rough Sharpening Stone": {
+        "spellID": 2660,
+        "skill": 1,
+        "green": 35,
+        "yellow": 15,
+        "gray": 55,
+        "mat": {
+          "Rough Stone": 1
+        },
+        "yield": 1,
+        "sellPrice": 3,
+        "outputID": 2862,
+        "iconFileID": 136192,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn Blacksmithing.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Runed Mithril Hammer": {
+        "spellID": 10009,
+        "skill": 220,
+        "characterLevel": 20,
+        "source": "Plans: Runed Mithril Hammer is a world drop. Requires Expert Blacksmithing. Tradable recipe. Check the Auction House.",
+        "green": 257,
+        "yellow": 245,
+        "gray": 270,
+        "mat": {
+          "Mithril Bar": 18,
+          "Core of Earth": 2,
+          "Solid Grinding Stone": 1,
+          "Thick Leather": 4
+        },
+        "yield": 1,
+        "sellPrice": 14460,
+        "pattern": "Plans: Runed Mithril Hammer",
+        "sourceURL": "https://www.classic-wow.com/database/item/8028/plans-runed-mithril-hammer",
+        "outputID": 7946,
+        "patternID": 8028,
+        "iconFileID": 136192,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 60000,
+        "sourceKind": "world",
+        "tradable": true
+      },
+      "Silvered Bronze Boots": {
+        "spellID": 3331,
+        "skill": 105,
+        "characterLevel": 10,
+        "green": 150,
+        "yellow": 135,
+        "gray": 165,
+        "mat": {
+          "Bronze Bar": 6,
+          "Silver Bar": 1,
+          "Coarse Grinding Stone": 2
+        },
+        "yield": 1,
+        "sellPrice": 918,
+        "outputID": 3482,
+        "iconFileID": 136192,
+        "castTimeMS": 25000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Blacksmithing.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 500
+      },
+      "Silvered Bronze Gauntlets": {
+        "spellID": 3333,
+        "skill": 110,
+        "characterLevel": 10,
+        "green": 155,
+        "yellow": 140,
+        "gray": 170,
+        "mat": {
+          "Bronze Bar": 8,
+          "Silver Bar": 1,
+          "Coarse Grinding Stone": 2
+        },
+        "yield": 1,
+        "sellPrice": 965,
+        "outputID": 3483,
+        "iconFileID": 136192,
+        "castTimeMS": 25000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Blacksmithing.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 1000
+      },
+      "Solid Grinding Stone": {
+        "spellID": 9920,
+        "skill": 175,
+        "characterLevel": 20,
+        "alliance": "Train with Bengus Deepforge in Ironforge (52, 41). Requires Expert Blacksmithing.",
+        "horde": "Train with Saru Steelfury in Orgrimmar (82, 23). Requires Expert Blacksmithing.",
+        "green": 180,
+        "yellow": 175,
+        "gray": 185,
+        "mat": {
+          "Solid Stone": 4
+        },
+        "yield": 1,
+        "sellPrice": 200,
+        "outputID": 7966,
+        "iconFileID": 136192,
+        "allianceShort": "Train with Bengus Deepforge · Ironforge",
+        "hordeShort": "Train with Saru Steelfury · Orgrimmar",
+        "castTimeMS": 8000,
+        "allianceNPCs": [
+          4258
+        ],
+        "hordeNPCs": [
+          3355
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 2500
+      },
+      "Solid Sharpening Stone": {
+        "spellID": 9918,
+        "skill": 175,
+        "characterLevel": 20,
+        "alliance": "Train with Bengus Deepforge in Ironforge (52, 41). Requires Expert Blacksmithing.",
+        "horde": "Train with Saru Steelfury in Orgrimmar (82, 23). Requires Expert Blacksmithing.",
+        "green": 180,
+        "yellow": 175,
+        "gray": 185,
+        "mat": {
+          "Solid Stone": 1
+        },
+        "yield": 1,
+        "sellPrice": 40,
+        "outputID": 7964,
+        "iconFileID": 136192,
+        "allianceShort": "Train with Bengus Deepforge · Ironforge",
+        "hordeShort": "Train with Saru Steelfury · Orgrimmar",
+        "castTimeMS": 5125,
+        "allianceNPCs": [
+          4258
+        ],
+        "hordeNPCs": [
+          3355
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 2500
+      },
+      "Thorium Belt": {
+        "spellID": 16643,
+        "skill": 225,
+        "characterLevel": 20,
+        "source": "Plans: Thorium Belt is a world drop. Requires Expert Blacksmithing. Tradable recipe. Check the Auction House.",
+        "green": 255,
+        "yellow": 245,
+        "gray": 265,
+        "mat": {
+          "Thorium Bar": 12,
+          "Red Power Crystal": 4
+        },
+        "yield": 1,
+        "sellPrice": 4636,
+        "pattern": "Plans: Thorium Belt",
+        "sourceURL": "https://www.classic-wow.com/database/item/12683/plans-thorium-belt",
+        "outputID": 12406,
+        "patternID": 12683,
+        "iconFileID": 136192,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 60000,
+        "sourceKind": "world",
+        "tradable": true
+      },
+      "Thorium Bracers": {
+        "spellID": 16644,
+        "skill": 230,
+        "characterLevel": 35,
+        "source": "Plans: Thorium Bracers is a world drop. Requires Artisan Blacksmithing. Tradable recipe. Check the Auction House.",
+        "green": 260,
+        "yellow": 250,
+        "gray": 270,
+        "mat": {
+          "Thorium Bar": 12,
+          "Blue Power Crystal": 4
+        },
+        "yield": 1,
+        "sellPrice": 4998,
+        "pattern": "Plans: Thorium Bracers",
+        "sourceURL": "https://www.classic-wow.com/database/item/12684/plans-thorium-bracers",
+        "outputID": 12408,
+        "patternID": 12684,
+        "iconFileID": 136192,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 60000,
+        "sourceKind": "world",
+        "tradable": true
+      },
+      "Thorium Leggings": {
+        "spellID": 16662,
+        "skill": 275,
+        "characterLevel": 35,
+        "source": "Plans: Thorium Leggings is a world drop. Requires Artisan Blacksmithing. Tradable recipe. Check the Auction House.",
+        "green": 305,
+        "yellow": 295,
+        "gray": 315,
+        "mat": {
+          "Thorium Bar": 26,
+          "Red Power Crystal": 4
+        },
+        "yield": 1,
+        "sellPrice": 17376,
+        "pattern": "Plans: Thorium Leggings",
+        "sourceURL": "https://www.classic-wow.com/database/item/12704/plans-thorium-leggings",
+        "outputID": 12414,
+        "patternID": 12704,
+        "iconFileID": 136192,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 60000,
+        "sourceKind": "world",
+        "tradable": true
+      }
+    },
+    "Enchanting": {
+      "Enchant 2H Weapon - Lesser Intellect": {
+        "spellID": 7793,
+        "skill": 100,
+        "characterLevel": 10,
+        "alliance": "Buy Formula: Enchant 2H Weapon - Lesser Intellect from Tilli Thistlefuzz in Ironforge (61, 44). Requires Journeyman Enchanting. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Formula: Enchant 2H Weapon - Lesser Intellect from Nata Dawnstrider in Thunder Bluff (45, 39). Requires Journeyman Enchanting. Tradable recipe. Check the Auction House.",
+        "green": 150,
+        "yellow": 130,
+        "gray": 170,
+        "mat": {
+          "Lesser Magic Essence": 4
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "pattern": "Formula: Enchant 2H Weapon - Lesser Intellect",
+        "patternID": 6349,
+        "iconFileID": 135913,
+        "allianceShort": "Buy from Tilli Thistlefuzz · Ironforge",
+        "hordeShort": "Buy from Nata Dawnstrider · Thunder Bluff",
+        "castTimeMS": 5000,
+        "allianceNPCs": [
+          5158
+        ],
+        "hordeNPCs": [
+          3012
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Enchant Boots - Lesser Agility": {
+        "spellID": 13637,
+        "skill": 160,
+        "characterLevel": 20,
+        "alliance": "Train with Kitta Firewind in Elwynn Forest (65, 71) or Vanessa Sellers in Dalaran or Melanie Sable in Riverglades. Requires Expert Enchanting.",
+        "horde": "Train with Hgarth in Stonetalon Mountains (49, 57). Requires Expert Enchanting.",
+        "green": 200,
+        "yellow": 180,
+        "gray": 220,
+        "mat": {
+          "Soul Dust": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "allianceShort": "Train with Kitta Firewind · Elwynn Forest",
+        "hordeShort": "Train with Hgarth · Stonetalon Mountains",
+        "castTimeMS": 5000,
+        "allianceNPCs": [
+          11072,
+          251978,
+          259287
+        ],
+        "hordeNPCs": [
+          11074
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 2800
+      },
+      "Enchant Boots - Minor Stamina": {
+        "spellID": 7863,
+        "skill": 125,
+        "characterLevel": 10,
+        "green": 170,
+        "yellow": 150,
+        "gray": 190,
+        "mat": {
+          "Strange Dust": 4
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "castTimeMS": 5000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Enchanting.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 1400
+      },
+      "Enchant Bracer - Greater Strength": {
+        "spellID": 13939,
+        "skill": 240,
+        "characterLevel": 35,
+        "source": "Train with Annora in Uldaman. Requires Artisan Enchanting.",
+        "green": 280,
+        "yellow": 260,
+        "gray": 300,
+        "mat": {
+          "Dream Dust": 1,
+          "Lesser Nether Essence": 2
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "shortSource": "Train with Annora · Uldaman",
+        "castTimeMS": 5000,
+        "npcIDs": [
+          11073
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 6200
+      },
+      "Enchant Bracer - Inferior Stamina": {
+        "spellID": 7418,
+        "skill": 1,
+        "green": 22,
+        "yellow": 20,
+        "gray": 25,
+        "mat": {
+          "Mote of Magic": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "castTimeMS": 5000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn Enchanting.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Enchant Bracer - Lesser Stamina": {
+        "spellID": 13501,
+        "skill": 130,
+        "characterLevel": 10,
+        "green": 175,
+        "yellow": 155,
+        "gray": 195,
+        "mat": {
+          "Soul Dust": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "castTimeMS": 5000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Enchanting.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 1500
+      },
+      "Enchant Bracer - Minor Deflect": {
+        "spellID": 7428,
+        "skill": 1,
+        "green": 100,
+        "yellow": 80,
+        "gray": 120,
+        "mat": {
+          "Lesser Magic Essence": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "castTimeMS": 5000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn Enchanting.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Enchant Bracer - Minor Stamina": {
+        "spellID": 7457,
+        "skill": 50,
+        "green": 120,
+        "yellow": 100,
+        "gray": 140,
+        "mat": {
+          "Strange Dust": 2
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "castTimeMS": 5000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 250
+      },
+      "Enchant Bracer - Strength": {
+        "spellID": 13661,
+        "skill": 180,
+        "characterLevel": 20,
+        "alliance": "Train with Kitta Firewind in Elwynn Forest (65, 71). Requires Expert Enchanting.",
+        "horde": "Train with Hgarth in Stonetalon Mountains (49, 57). Requires Expert Enchanting.",
+        "green": 220,
+        "yellow": 200,
+        "gray": 240,
+        "mat": {
+          "Vision Dust": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "allianceShort": "Train with Kitta Firewind · Elwynn Forest",
+        "hordeShort": "Train with Hgarth · Stonetalon Mountains",
+        "castTimeMS": 5000,
+        "allianceNPCs": [
+          11072
+        ],
+        "hordeNPCs": [
+          11074
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 3600
+      },
+      "Enchant Chest - Inferior Stamina": {
+        "spellID": 7420,
+        "skill": 15,
+        "green": 90,
+        "yellow": 70,
+        "gray": 110,
+        "mat": {
+          "Strange Dust": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "castTimeMS": 5000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 50
+      },
+      "Enchant Chest - Minor Absorption": {
+        "spellID": 7426,
+        "skill": 40,
+        "green": 110,
+        "yellow": 90,
+        "gray": 130,
+        "mat": {
+          "Lesser Magic Essence": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "castTimeMS": 5000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 100
+      },
+      "Enchant Cloak - Greater Defense": {
+        "spellID": 13746,
+        "skill": 205,
+        "characterLevel": 20,
+        "source": "Train with Annora in Uldaman. Requires Expert Enchanting.",
+        "green": 245,
+        "yellow": 225,
+        "gray": 265,
+        "mat": {
+          "Vision Dust": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "shortSource": "Train with Annora · Uldaman",
+        "castTimeMS": 5000,
+        "npcIDs": [
+          11073
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 4200
+      },
+      "Enchant Cloak - Minor Protection": {
+        "spellID": 7771,
+        "skill": 70,
+        "green": 130,
+        "yellow": 110,
+        "gray": 150,
+        "mat": {
+          "Strange Dust": 2
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "castTimeMS": 5000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 200
+      },
+      "Enchant Gloves - Agility": {
+        "spellID": 13815,
+        "skill": 210,
+        "characterLevel": 20,
+        "source": "Train with Annora in Uldaman. Requires Expert Enchanting.",
+        "green": 250,
+        "yellow": 230,
+        "gray": 270,
+        "mat": {
+          "Vision Dust": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "iconFileID": 135913,
+        "shortSource": "Train with Annora · Uldaman",
+        "castTimeMS": 5000,
+        "npcIDs": [
+          11073
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 4400
+      },
+      "Enchant Shield - Greater Stamina": {
+        "spellID": 20017,
+        "skill": 265,
+        "characterLevel": 35,
+        "alliance": "Buy Formula: Enchant Shield - Greater Stamina from Mythrin'dir in Darnassus (61, 18). Limited stock. Requires Artisan Enchanting. Recipe binds on pickup.",
+        "horde": "Buy Formula: Enchant Shield - Greater Stamina from Daniel Bartlett in Undercity (64, 37). Limited stock. Requires Artisan Enchanting. Recipe binds on pickup.",
+        "green": 305,
+        "yellow": 285,
+        "gray": 325,
+        "mat": {
+          "Dream Dust": 6
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "pattern": "Formula: Enchant Shield - Greater Stamina",
+        "patternID": 16217,
+        "iconFileID": 135913,
+        "allianceShort": "Buy from Mythrin'dir · Darnassus",
+        "hordeShort": "Buy from Daniel Bartlett · Undercity",
+        "castTimeMS": 5000,
+        "allianceNPCs": [
+          4229
+        ],
+        "hordeNPCs": [
+          4561
+        ],
+        "sourceKind": "vendor"
+      },
+      "Greater Magic Wand": {
+        "spellID": 14807,
+        "skill": 70,
+        "green": 130,
+        "yellow": 110,
+        "gray": 150,
+        "mat": {
+          "Simple Wood": 1,
+          "Lesser Magic Essence": 2
+        },
+        "yield": 1,
+        "sellPrice": 200,
+        "outputID": 11288,
+        "iconFileID": 135144,
+        "castTimeMS": 10000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 200
+      },
+      "Lesser Mana Oil": {
+        "spellID": 25127,
+        "skill": 250,
+        "characterLevel": 35,
+        "source": "Buy Formula: Lesser Mana Oil from Kania in Silithus (52, 40). Requires Artisan Enchanting. Tradable recipe. Check the Auction House.",
+        "green": 270,
+        "yellow": 260,
+        "gray": 280,
+        "mat": {
+          "Dream Dust": 1,
+          "Purple Lotus": 1,
+          "Crystal Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 1000,
+        "pattern": "Formula: Lesser Mana Oil",
+        "outputID": 20747,
+        "patternID": 20754,
+        "iconFileID": 135913,
+        "shortSource": "Buy from Kania · Silithus",
+        "castTimeMS": 5000,
+        "npcIDs": [
+          15419
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Lesser Wizard Oil": {
+        "spellID": 25126,
+        "skill": 200,
+        "characterLevel": 20,
+        "alliance": "Buy Formula: Lesser Wizard Oil from Jessara Cordell in Stormwind City (53, 74). Requires Expert Enchanting. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Formula: Lesser Wizard Oil from Nata Dawnstrider in Thunder Bluff (45, 39). Requires Expert Enchanting. Tradable recipe. Check the Auction House.",
+        "green": 220,
+        "yellow": 210,
+        "gray": 230,
+        "mat": {
+          "Vision Dust": 1,
+          "Stranglethorn Seed": 2,
+          "Leaded Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 1000,
+        "pattern": "Formula: Lesser Wizard Oil",
+        "outputID": 20746,
+        "patternID": 20753,
+        "iconFileID": 135913,
+        "allianceShort": "Buy from Jessara Cordell · Stormwind City",
+        "hordeShort": "Buy from Nata Dawnstrider · Thunder Bluff",
+        "castTimeMS": 5000,
+        "allianceNPCs": [
+          1318
+        ],
+        "hordeNPCs": [
+          3012
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Minor Mana Oil": {
+        "spellID": 25125,
+        "skill": 150,
+        "characterLevel": 10,
+        "alliance": "Buy Formula: Minor Mana Oil from Jessara Cordell in Stormwind City (53, 74). Requires Journeyman Enchanting. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Formula: Minor Mana Oil from Nata Dawnstrider in Thunder Bluff (45, 39). Requires Journeyman Enchanting. Tradable recipe. Check the Auction House.",
+        "green": 170,
+        "yellow": 160,
+        "gray": 180,
+        "mat": {
+          "Soul Dust": 1,
+          "Maple Seed": 2,
+          "Leaded Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 500,
+        "pattern": "Formula: Minor Mana Oil",
+        "outputID": 20745,
+        "patternID": 20752,
+        "iconFileID": 135913,
+        "allianceShort": "Buy from Jessara Cordell · Stormwind City",
+        "hordeShort": "Buy from Nata Dawnstrider · Thunder Bluff",
+        "castTimeMS": 5000,
+        "allianceNPCs": [
+          1318
+        ],
+        "hordeNPCs": [
+          3012
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Runed Arcanite Rod": {
+        "spellID": 20051,
+        "skill": 290,
+        "characterLevel": 35,
+        "source": "Buy Formula: Runed Arcanite Rod from Lorelae Wintersong in Moonglade (48, 40). Limited stock. Requires Artisan Enchanting. Recipe binds on pickup.",
+        "green": 330,
+        "yellow": 310,
+        "gray": 350,
+        "mat": {
+          "Arcanite Rod": 1,
+          "Golden Pearl": 1,
+          "Illusion Dust": 10,
+          "Greater Eternal Essence": 4,
+          "Small Brilliant Shard": 4,
+          "Large Brilliant Shard": 2
+        },
+        "yield": 1,
+        "sellPrice": 1250,
+        "pattern": "Formula: Runed Arcanite Rod",
+        "outputID": 16207,
+        "patternID": 16243,
+        "iconFileID": 135471,
+        "shortSource": "Buy from Lorelae Wintersong · Moonglade",
+        "castTimeMS": 30000,
+        "npcIDs": [
+          12022
+        ],
+        "sourceKind": "vendor"
+      },
+      "Runed Copper Rod": {
+        "spellID": 7421,
+        "skill": 1,
+        "green": 7,
+        "yellow": 5,
+        "gray": 10,
+        "mat": {
+          "Copper Rod": 1,
+          "Mote of Magic": 1
+        },
+        "yield": 1,
+        "sellPrice": 24,
+        "outputID": 6218,
+        "iconFileID": 135225,
+        "castTimeMS": 10000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn Enchanting.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Runed Golden Rod": {
+        "spellID": 13628,
+        "skill": 150,
+        "characterLevel": 10,
+        "green": 195,
+        "yellow": 175,
+        "gray": 215,
+        "mat": {
+          "Golden Rod": 1,
+          "Iridescent Pearl": 1,
+          "Greater Astral Essence": 1,
+          "Soul Dust": 1
+        },
+        "yield": 1,
+        "sellPrice": 500,
+        "outputID": 11130,
+        "iconFileID": 135147,
+        "castTimeMS": 30000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Enchanting.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 2500
+      },
+      "Runed Silver Rod": {
+        "spellID": 7795,
+        "skill": 100,
+        "characterLevel": 10,
+        "green": 150,
+        "yellow": 130,
+        "gray": 170,
+        "mat": {
+          "Silver Rod": 1,
+          "Strange Dust": 3,
+          "Lesser Magic Essence": 4,
+          "Shadowgem": 1
+        },
+        "yield": 1,
+        "sellPrice": 24,
+        "outputID": 6339,
+        "iconFileID": 135138,
+        "castTimeMS": 30000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Enchanting.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 1000
+      },
+      "Runed Truesilver Rod": {
+        "spellID": 13702,
+        "skill": 200,
+        "characterLevel": 20,
+        "source": "Train with Annora in Uldaman. Requires Expert Enchanting.",
+        "green": 240,
+        "yellow": 220,
+        "gray": 260,
+        "mat": {
+          "Truesilver Rod": 1,
+          "Black Pearl": 1,
+          "Greater Mystic Essence": 1,
+          "Vision Dust": 1
+        },
+        "yield": 1,
+        "sellPrice": 1250,
+        "outputID": 11145,
+        "iconFileID": 135148,
+        "shortSource": "Train with Annora · Uldaman",
+        "castTimeMS": 30000,
+        "npcIDs": [
+          11073
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 4000
+      },
+      "Wizard Oil": {
+        "spellID": 25128,
+        "skill": 275,
+        "characterLevel": 35,
+        "source": "Buy Formula: Wizard Oil from Kania in Silithus (52, 40). Requires Artisan Enchanting. Tradable recipe. Check the Auction House.",
+        "green": 295,
+        "yellow": 285,
+        "gray": 305,
+        "mat": {
+          "Illusion Dust": 3,
+          "Firebloom": 2,
+          "Crystal Vial": 1
+        },
+        "yield": 1,
+        "sellPrice": 1000,
+        "pattern": "Formula: Wizard Oil",
+        "outputID": 20750,
+        "patternID": 20755,
+        "iconFileID": 135913,
+        "shortSource": "Buy from Kania · Silithus",
+        "castTimeMS": 5000,
+        "npcIDs": [
+          15419
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      }
+    },
+    "Engineering": {
+      "Arclight Spanner": {
+        "spellID": 7430,
+        "skill": 50,
+        "green": 80,
+        "yellow": 70,
+        "gray": 90,
+        "mat": {
+          "Copper Bar": 6
+        },
+        "yield": 1,
+        "sellPrice": 144,
+        "outputID": 6219,
+        "iconFileID": 136235,
+        "castTimeMS": 8000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 150
+      },
+      "Bronze Framework": {
+        "spellID": 3953,
+        "skill": 145,
+        "characterLevel": 10,
+        "green": 170,
+        "yellow": 145,
+        "gray": 195,
+        "mat": {
+          "Bronze Bar": 2,
+          "Medium Leather": 1,
+          "Wool Cloth": 1
+        },
+        "yield": 1,
+        "sellPrice": 600,
+        "outputID": 4382,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Engineering.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 600
+      },
+      "Bronze Tube": {
+        "spellID": 3938,
+        "skill": 105,
+        "characterLevel": 10,
+        "green": 130,
+        "yellow": 105,
+        "gray": 155,
+        "mat": {
+          "Bronze Bar": 2,
+          "Weak Flux": 1
+        },
+        "yield": 1,
+        "sellPrice": 200,
+        "outputID": 4371,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Engineering.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 450
+      },
+      "Coarse Blasting Powder": {
+        "spellID": 3929,
+        "skill": 75,
+        "green": 90,
+        "yellow": 85,
+        "gray": 95,
+        "mat": {
+          "Coarse Stone": 1
+        },
+        "yield": 1,
+        "sellPrice": 12,
+        "outputID": 4364,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 250
+      },
+      "Coarse Dynamite": {
+        "spellID": 3931,
+        "skill": 75,
+        "green": 97,
+        "yellow": 90,
+        "gray": 105,
+        "mat": {
+          "Coarse Blasting Powder": 3,
+          "Linen Cloth": 1
+        },
+        "yield": 2,
+        "sellPrice": 75,
+        "outputID": 4365,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 250
+      },
+      "Dense Blasting Powder": {
+        "spellID": 19788,
+        "skill": 250,
+        "characterLevel": 35,
+        "source": "Train with Buzzek Bracketswing in Tanaris (52, 28) or Kaylaena Springwhisper in Mount Hyjal. Requires Artisan Engineering.",
+        "green": 255,
+        "yellow": 250,
+        "gray": 260,
+        "mat": {
+          "Dense Stone": 2
+        },
+        "yield": 1,
+        "sellPrice": 250,
+        "outputID": 15992,
+        "iconFileID": 136235,
+        "shortSource": "Train with Buzzek Bracketswing · Tanaris",
+        "castTimeMS": 8000,
+        "npcIDs": [
+          8736,
+          249235
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 4000
+      },
+      "Explosive Sheep": {
+        "spellID": 3955,
+        "skill": 150,
+        "characterLevel": 10,
+        "green": 187,
+        "yellow": 175,
+        "gray": 200,
+        "mat": {
+          "Bronze Framework": 1,
+          "Whirring Bronze Gizmo": 1,
+          "Heavy Blasting Powder": 2,
+          "Wool Cloth": 2
+        },
+        "yield": 1,
+        "sellPrice": 1000,
+        "outputID": 4384,
+        "iconFileID": 136235,
+        "castTimeMS": 8000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Engineering.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 750
+      },
+      "Flying Tiger Goggles": {
+        "spellID": 3934,
+        "skill": 100,
+        "characterLevel": 10,
+        "green": 145,
+        "yellow": 130,
+        "gray": 160,
+        "mat": {
+          "Light Leather": 6,
+          "Tigerseye": 2
+        },
+        "yield": 1,
+        "sellPrice": 408,
+        "outputID": 4368,
+        "iconFileID": 136235,
+        "castTimeMS": 12500,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Engineering.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 400
+      },
+      "Gyromatic Micro-Adjustor": {
+        "spellID": 12590,
+        "skill": 175,
+        "characterLevel": 20,
+        "alliance": "Train with Springspindle Fizzlegear in Ironforge (69, 44). Requires Expert Engineering.",
+        "horde": "Train with Roxxik in Orgrimmar (76, 25). Requires Expert Engineering.",
+        "green": 195,
+        "yellow": 175,
+        "gray": 215,
+        "mat": {
+          "Steel Bar": 4
+        },
+        "yield": 1,
+        "sellPrice": 16,
+        "outputID": 10498,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Springspindle Fizzlegear · Ironforge",
+        "hordeShort": "Train with Roxxik · Orgrimmar",
+        "castTimeMS": 8000,
+        "allianceNPCs": [
+          5174
+        ],
+        "hordeNPCs": [
+          11017
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 1000
+      },
+      "Handful of Copper Bolts": {
+        "spellID": 3922,
+        "skill": 30,
+        "green": 52,
+        "yellow": 45,
+        "gray": 60,
+        "mat": {
+          "Copper Bar": 1
+        },
+        "yield": 1,
+        "sellPrice": 12,
+        "outputID": 4359,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 115
+      },
+      "Heavy Blasting Powder": {
+        "spellID": 3945,
+        "skill": 125,
+        "characterLevel": 10,
+        "green": 135,
+        "yellow": 125,
+        "gray": 145,
+        "mat": {
+          "Heavy Stone": 1
+        },
+        "yield": 1,
+        "sellPrice": 150,
+        "outputID": 4377,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Engineering.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 500
+      },
+      "Hi-Explosive Bomb": {
+        "spellID": 12619,
+        "skill": 235,
+        "characterLevel": 35,
+        "source": "Train with Buzzek Bracketswing in Tanaris (52, 28) or Kaylaena Springwhisper in Mount Hyjal. Requires Artisan Engineering.",
+        "green": 255,
+        "yellow": 235,
+        "gray": 275,
+        "mat": {
+          "Mithril Casing": 2,
+          "Unstable Trigger": 1,
+          "Solid Blasting Powder": 2
+        },
+        "yield": 4,
+        "sellPrice": 750,
+        "outputID": 10562,
+        "iconFileID": 136235,
+        "shortSource": "Train with Buzzek Bracketswing · Tanaris",
+        "castTimeMS": 8000,
+        "npcIDs": [
+          8736,
+          249235
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 2400
+      },
+      "Iron Grenade": {
+        "spellID": 3962,
+        "skill": 175,
+        "characterLevel": 20,
+        "alliance": "Train with Springspindle Fizzlegear in Ironforge (69, 44). Requires Expert Engineering.",
+        "horde": "Train with Roxxik in Orgrimmar (76, 25). Requires Expert Engineering.",
+        "green": 195,
+        "yellow": 175,
+        "gray": 215,
+        "mat": {
+          "Iron Bar": 1,
+          "Heavy Blasting Powder": 1,
+          "Silk Cloth": 1
+        },
+        "yield": 3,
+        "sellPrice": 125,
+        "outputID": 4390,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Springspindle Fizzlegear · Ironforge",
+        "hordeShort": "Train with Roxxik · Orgrimmar",
+        "castTimeMS": 8000,
+        "allianceNPCs": [
+          5174
+        ],
+        "hordeNPCs": [
+          11017
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 1000
+      },
+      "Mithril Casing": {
+        "spellID": 12599,
+        "skill": 215,
+        "characterLevel": 20,
+        "source": "Train with Buzzek Bracketswing in Tanaris (52, 28) or Kaylaena Springwhisper in Mount Hyjal. Requires Expert Engineering.",
+        "green": 235,
+        "yellow": 215,
+        "gray": 255,
+        "mat": {
+          "Mithril Bar": 3
+        },
+        "yield": 1,
+        "sellPrice": 1000,
+        "outputID": 10561,
+        "iconFileID": 136235,
+        "shortSource": "Train with Buzzek Bracketswing · Tanaris",
+        "castTimeMS": 8000,
+        "npcIDs": [
+          8736,
+          249235
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 1800
+      },
+      "Mithril Tube": {
+        "spellID": 12589,
+        "skill": 195,
+        "characterLevel": 20,
+        "alliance": "Train with Springspindle Fizzlegear in Ironforge (69, 44). Requires Expert Engineering.",
+        "horde": "Train with Roxxik in Orgrimmar (76, 25). Requires Expert Engineering.",
+        "green": 215,
+        "yellow": 195,
+        "gray": 235,
+        "mat": {
+          "Mithril Bar": 3
+        },
+        "yield": 1,
+        "sellPrice": 750,
+        "outputID": 10559,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Springspindle Fizzlegear · Ironforge",
+        "hordeShort": "Train with Roxxik · Orgrimmar",
+        "castTimeMS": 8000,
+        "allianceNPCs": [
+          5174
+        ],
+        "hordeNPCs": [
+          11017
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 1300
+      },
+      "Rough Blasting Powder": {
+        "spellID": 3918,
+        "skill": 1,
+        "green": 30,
+        "yellow": 20,
+        "gray": 40,
+        "mat": {
+          "Rough Stone": 1
+        },
+        "yield": 1,
+        "sellPrice": 4,
+        "outputID": 4357,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn Engineering.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Rough Copper Bomb": {
+        "spellID": 3923,
+        "skill": 30,
+        "green": 75,
+        "yellow": 60,
+        "gray": 90,
+        "mat": {
+          "Copper Bar": 1,
+          "Handful of Copper Bolts": 1,
+          "Rough Blasting Powder": 2,
+          "Linen Cloth": 1
+        },
+        "yield": 2,
+        "sellPrice": 60,
+        "outputID": 4360,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 130
+      },
+      "Silver Contact": {
+        "spellID": 3973,
+        "skill": 90,
+        "characterLevel": 10,
+        "green": 125,
+        "yellow": 110,
+        "gray": 140,
+        "mat": {
+          "Silver Bar": 1
+        },
+        "yield": 5,
+        "sellPrice": 25,
+        "outputID": 4404,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Engineering.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 300
+      },
+      "Solid Blasting Powder": {
+        "spellID": 12585,
+        "skill": 175,
+        "characterLevel": 20,
+        "alliance": "Train with Springspindle Fizzlegear in Ironforge (69, 44). Requires Expert Engineering.",
+        "horde": "Train with Roxxik in Orgrimmar (76, 25). Requires Expert Engineering.",
+        "green": 185,
+        "yellow": 175,
+        "gray": 195,
+        "mat": {
+          "Solid Stone": 2
+        },
+        "yield": 1,
+        "sellPrice": 250,
+        "outputID": 10505,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Springspindle Fizzlegear · Ironforge",
+        "hordeShort": "Train with Roxxik · Orgrimmar",
+        "castTimeMS": 8000,
+        "allianceNPCs": [
+          5174
+        ],
+        "hordeNPCs": [
+          11017
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 1000
+      },
+      "Standard Scope": {
+        "spellID": 3978,
+        "skill": 110,
+        "characterLevel": 10,
+        "green": 147,
+        "yellow": 135,
+        "gray": 160,
+        "mat": {
+          "Bronze Tube": 1,
+          "Moss Agate": 1
+        },
+        "yield": 1,
+        "sellPrice": 600,
+        "outputID": 4406,
+        "iconFileID": 136235,
+        "castTimeMS": 8000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Engineering.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 475
+      },
+      "Thorium Grenade": {
+        "spellID": 19790,
+        "skill": 260,
+        "characterLevel": 35,
+        "alliance": "Buy Schematic: Thorium Grenade from Gearcutter Cogspinner in Ironforge (68, 43). Limited stock. Requires Artisan Engineering. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Schematic: Thorium Grenade from Sovik in Orgrimmar (75, 25). Limited stock. Requires Artisan Engineering. Tradable recipe. Check the Auction House.",
+        "green": 290,
+        "yellow": 280,
+        "gray": 300,
+        "mat": {
+          "Thorium Widget": 1,
+          "Thorium Bar": 3,
+          "Dense Blasting Powder": 3,
+          "Runecloth": 3
+        },
+        "yield": 3,
+        "sellPrice": 1500,
+        "pattern": "Schematic: Thorium Grenade",
+        "outputID": 15993,
+        "patternID": 16041,
+        "iconFileID": 136235,
+        "allianceShort": "Buy from Gearcutter Cogspinner · Ironforge",
+        "hordeShort": "Buy from Sovik · Orgrimmar",
+        "castTimeMS": 8000,
+        "allianceNPCs": [
+          5175
+        ],
+        "hordeNPCs": [
+          3413
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Thorium Shells": {
+        "spellID": 19800,
+        "skill": 285,
+        "characterLevel": 35,
+        "source": "Schematic: Thorium Shells is a world drop. Requires Artisan Engineering. Tradable recipe. Check the Auction House.",
+        "green": 315,
+        "yellow": 305,
+        "gray": 325,
+        "mat": {
+          "Thorium Bar": 2,
+          "Dense Blasting Powder": 1
+        },
+        "yield": 200,
+        "sellPrice": 10,
+        "pattern": "Schematic: Thorium Shells",
+        "sourceURL": "https://www.classic-wow.com/database/item/16051/schematic-thorium-shells",
+        "outputID": 15997,
+        "patternID": 16051,
+        "iconFileID": 136235,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 8000,
+        "sourceKind": "world",
+        "tradable": true
+      },
+      "Thorium Tube": {
+        "spellID": 19795,
+        "skill": 275,
+        "characterLevel": 35,
+        "green": 305,
+        "yellow": 295,
+        "gray": 315,
+        "mat": {
+          "Thorium Bar": 6
+        },
+        "yield": 1,
+        "sellPrice": 3750,
+        "pattern": "Schematic: Thorium Tube",
+        "outputID": 16000,
+        "patternID": 16047,
+        "iconFileID": 136235,
+        "castTimeMS": 8000,
+        "alliance": "Buy Schematic: Thorium Tube from Xizzer Fizzbolt in Everlook, Winterspring (61, 39), or Kor'gar in the Riverglades. Requires Artisan Engineering. Recipe binds on pickup.",
+        "horde": "Buy Schematic: Thorium Tube from Xizzer Fizzbolt in Everlook, Winterspring (61, 39). Requires Artisan Engineering. Recipe binds on pickup.",
+        "hordeShort": "Buy from Xizzer Fizzbolt · Everlook",
+        "allianceShort": "Buy from Xizzer Fizzbolt · Everlook",
+        "allianceNPCs": [
+          11185,
+          260565
+        ],
+        "hordeNPCs": [
+          11185
+        ],
+        "sourceKind": "vendor"
+      },
+      "Thorium Widget": {
+        "spellID": 19791,
+        "skill": 260,
+        "characterLevel": 35,
+        "alliance": "Buy Schematic: Thorium Widget from Gearcutter Cogspinner in Ironforge (68, 43). Limited stock. Requires Artisan Engineering. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Schematic: Thorium Widget from Sovik in Orgrimmar (75, 25). Limited stock. Requires Artisan Engineering. Tradable recipe. Check the Auction House.",
+        "green": 290,
+        "yellow": 280,
+        "gray": 300,
+        "mat": {
+          "Thorium Bar": 3,
+          "Runecloth": 1
+        },
+        "yield": 1,
+        "sellPrice": 2500,
+        "pattern": "Schematic: Thorium Widget",
+        "outputID": 15994,
+        "patternID": 16042,
+        "iconFileID": 136235,
+        "allianceShort": "Buy from Gearcutter Cogspinner · Ironforge",
+        "hordeShort": "Buy from Sovik · Orgrimmar",
+        "castTimeMS": 8000,
+        "allianceNPCs": [
+          5175
+        ],
+        "hordeNPCs": [
+          3413
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Unstable Trigger": {
+        "spellID": 12591,
+        "skill": 200,
+        "characterLevel": 20,
+        "source": "Train with Buzzek Bracketswing in Tanaris (52, 28) or Kaylaena Springwhisper in Mount Hyjal. Requires Expert Engineering.",
+        "green": 220,
+        "yellow": 200,
+        "gray": 240,
+        "mat": {
+          "Mithril Bar": 1,
+          "Mageweave Cloth": 1,
+          "Solid Blasting Powder": 1
+        },
+        "yield": 1,
+        "sellPrice": 1000,
+        "outputID": 10560,
+        "iconFileID": 136235,
+        "shortSource": "Train with Buzzek Bracketswing · Tanaris",
+        "castTimeMS": 8000,
+        "npcIDs": [
+          8736,
+          249235
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 1500
+      },
+      "Whirring Bronze Gizmo": {
+        "spellID": 3942,
+        "skill": 125,
+        "characterLevel": 10,
+        "green": 150,
+        "yellow": 125,
+        "gray": 175,
+        "mat": {
+          "Bronze Bar": 2,
+          "Wool Cloth": 1
+        },
+        "yield": 1,
+        "sellPrice": 115,
+        "outputID": 4375,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Engineering.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 500
+      }
+    },
+    "Leatherworking": {
+      "Barbaric Harness": {
+        "spellID": 6661,
+        "skill": 165,
+        "characterLevel": 20,
+        "alliance": "Train with Telonis in Darnassus (65, 22). Requires Expert Leatherworking.",
+        "horde": "Train with Una in Thunder Bluff (42, 43). Requires Expert Leatherworking.",
+        "green": 195,
+        "yellow": 185,
+        "gray": 205,
+        "mat": {
+          "Heavy Leather": 14,
+          "Fine Thread": 2,
+          "Iron Buckle": 1
+        },
+        "yield": 1,
+        "sellPrice": 2738,
+        "outputID": 5739,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Telonis · Darnassus",
+        "hordeShort": "Train with Una · Thunder Bluff",
+        "castTimeMS": 25000,
+        "allianceNPCs": [
+          4212
+        ],
+        "hordeNPCs": [
+          3007
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 2000
+      },
+      "Barbaric Leggings": {
+        "spellID": 7149,
+        "skill": 145,
+        "characterLevel": 10,
+        "alliance": "Buy Pattern: Barbaric Leggings from Hammon Karwn in Arathi Highlands (46, 47). Limited stock. Requires Journeyman Leatherworking. Recipe binds on pickup.",
+        "horde": "Buy Pattern: Barbaric Leggings from Keena in Arathi Highlands (74, 33). Limited stock. Requires Journeyman Leatherworking. Recipe binds on pickup.",
+        "green": 175,
+        "yellow": 165,
+        "gray": 185,
+        "mat": {
+          "Heavy Leather": 10,
+          "Fine Thread": 2,
+          "Moss Agate": 1
+        },
+        "yield": 1,
+        "sellPrice": 3151,
+        "pattern": "Pattern: Barbaric Leggings",
+        "outputID": 5963,
+        "patternID": 5973,
+        "iconFileID": 136235,
+        "allianceShort": "Buy from Hammon Karwn · Arathi Highlands",
+        "hordeShort": "Buy from Keena · Arathi Highlands",
+        "castTimeMS": 45000,
+        "allianceNPCs": [
+          2810
+        ],
+        "hordeNPCs": [
+          2821
+        ],
+        "sourceKind": "vendor"
+      },
+      "Barbaric Shoulders": {
+        "spellID": 7151,
+        "skill": 150,
+        "characterLevel": 10,
+        "alliance": "Train with Telonis in Darnassus (65, 22). Requires Journeyman Leatherworking.",
+        "horde": "Train with Una in Thunder Bluff (42, 43). Requires Journeyman Leatherworking.",
+        "green": 180,
+        "yellow": 170,
+        "gray": 190,
+        "mat": {
+          "Heavy Leather": 8,
+          "Cured Heavy Hide": 1,
+          "Fine Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 2609,
+        "outputID": 5964,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Telonis · Darnassus",
+        "hordeShort": "Train with Una · Thunder Bluff",
+        "castTimeMS": 45000,
+        "allianceNPCs": [
+          4212
+        ],
+        "hordeNPCs": [
+          3007
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 1200
+      },
+      "Blue Suede Bracers": {
+        "spellID": 1255019,
+        "skill": 275,
+        "characterLevel": 35,
+        "source": "Pattern: Blue Suede Bracers drops from Blackrock Soldier in Burning Steppes (45, 57). Requires Artisan Leatherworking. Tradable recipe. Check the Auction House.",
+        "green": 305,
+        "yellow": 295,
+        "gray": 315,
+        "mat": {
+          "Rugged Leather": 10,
+          "Rune Thread": 1,
+          "Blue Dye": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "pattern": "Pattern: Blue Suede Bracers",
+        "outputID": 252559,
+        "patternID": 252888,
+        "iconFileID": 136235,
+        "shortSource": "Drop · Blackrock Soldier · Burning Steppes",
+        "castTimeMS": 12500,
+        "npcIDs": [
+          7025
+        ],
+        "sourceKind": "drop",
+        "tradable": true
+      },
+      "Blue Suede Hat": {
+        "spellID": 1255017,
+        "skill": 280,
+        "characterLevel": 35,
+        "source": "Pattern: Blue Suede Hat drops from Winterfall Den Watcher in Winterspring (66, 35). Requires Artisan Leatherworking. Requires a camp Sewing Machine placed by a leatherworker with skill 300. Tradable recipe. Check the Auction House.",
+        "green": 310,
+        "yellow": 300,
+        "gray": 320,
+        "mat": {
+          "Rugged Leather": 16,
+          "Rune Thread": 1,
+          "Blue Dye": 4
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "pattern": "Pattern: Blue Suede Hat",
+        "outputID": 252482,
+        "patternID": 252890,
+        "iconFileID": 136235,
+        "shortSource": "Drop · Winterfall Den Watcher · Winterspring",
+        "castTimeMS": 12500,
+        "npcIDs": [
+          7440
+        ],
+        "sourceKind": "drop",
+        "tradable": true
+      },
+      "Blue Suede Shoes": {
+        "spellID": 1255048,
+        "skill": 235,
+        "characterLevel": 35,
+        "source": "Pattern: Blue Suede Shoes drops from Dark Iron Taskmaster in Searing Gorge (43, 40). Requires Artisan Leatherworking. Tradable recipe. Check the Auction House.",
+        "green": 265,
+        "yellow": 255,
+        "gray": 275,
+        "mat": {
+          "Rugged Leather": 8,
+          "Rune Thread": 1,
+          "Blue Dye": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "pattern": "Pattern: Blue Suede Shoes",
+        "outputID": 252467,
+        "patternID": 252859,
+        "iconFileID": 136235,
+        "shortSource": "Drop · Dark Iron Taskmaster · Searing Gorge",
+        "castTimeMS": 12500,
+        "npcIDs": [
+          5846
+        ],
+        "sourceKind": "drop",
+        "tradable": true
+      },
+      "Blue Suede Shoulders": {
+        "spellID": 1255026,
+        "skill": 260,
+        "characterLevel": 35,
+        "source": "Pattern: Blue Suede Shoulders drops from Scarlet Hunter in Western Plaguelands (47, 51). Requires Artisan Leatherworking. Tradable recipe. Check the Auction House.",
+        "green": 290,
+        "yellow": 280,
+        "gray": 300,
+        "mat": {
+          "Rugged Leather": 10,
+          "Rune Thread": 1,
+          "Blue Dye": 2
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "pattern": "Pattern: Blue Suede Shoulders",
+        "outputID": 252554,
+        "patternID": 252881,
+        "iconFileID": 136235,
+        "shortSource": "Drop · Scarlet Hunter · Western Plaguelands",
+        "castTimeMS": 12500,
+        "npcIDs": [
+          1831
+        ],
+        "sourceKind": "drop",
+        "tradable": true
+      },
+      "Cured Heavy Hide": {
+        "spellID": 3818,
+        "skill": 125,
+        "characterLevel": 10,
+        "alliance": "Train with Telonis in Darnassus (65, 22). Requires Journeyman Leatherworking.",
+        "horde": "Train with Una in Thunder Bluff (42, 43). Requires Journeyman Leatherworking.",
+        "green": 140,
+        "yellow": 135,
+        "gray": 145,
+        "mat": {
+          "Heavy Hide": 1,
+          "Salt": 3
+        },
+        "yield": 1,
+        "sellPrice": 225,
+        "outputID": 4236,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Telonis · Darnassus",
+        "hordeShort": "Train with Una · Thunder Bluff",
+        "castTimeMS": 12500,
+        "allianceNPCs": [
+          4212
+        ],
+        "hordeNPCs": [
+          3007
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 500
+      },
+      "Cured Light Hide": {
+        "spellID": 3816,
+        "skill": 30,
+        "green": 60,
+        "yellow": 50,
+        "gray": 70,
+        "mat": {
+          "Light Hide": 1,
+          "Salt": 1
+        },
+        "yield": 1,
+        "sellPrice": 110,
+        "outputID": 4231,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 50
+      },
+      "Cured Medium Hide": {
+        "spellID": 3817,
+        "skill": 75,
+        "green": 97,
+        "yellow": 90,
+        "gray": 105,
+        "mat": {
+          "Medium Hide": 1,
+          "Salt": 1
+        },
+        "yield": 1,
+        "sellPrice": 200,
+        "outputID": 4233,
+        "iconFileID": 136235,
+        "castTimeMS": 8000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 180
+      },
+      "Dark Leather Belt": {
+        "spellID": 3766,
+        "skill": 100,
+        "characterLevel": 10,
+        "alliance": "Train with Telonis in Darnassus (65, 22). Requires Journeyman Leatherworking.",
+        "horde": "Train with Una in Thunder Bluff (42, 43). Requires Journeyman Leatherworking.",
+        "green": 137,
+        "yellow": 125,
+        "gray": 150,
+        "mat": {
+          "Fine Leather Belt": 1,
+          "Cured Medium Hide": 1,
+          "Fine Thread": 2,
+          "Gray Dye": 1
+        },
+        "yield": 1,
+        "sellPrice": 703,
+        "outputID": 4249,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Telonis · Darnassus",
+        "hordeShort": "Train with Una · Thunder Bluff",
+        "castTimeMS": 25000,
+        "allianceNPCs": [
+          4212
+        ],
+        "hordeNPCs": [
+          3007
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 400
+      },
+      "Dark Leather Pants": {
+        "spellID": 7135,
+        "skill": 90,
+        "characterLevel": 10,
+        "green": 127,
+        "yellow": 115,
+        "gray": 140,
+        "mat": {
+          "Medium Leather": 12,
+          "Gray Dye": 1,
+          "Fine Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 1089,
+        "outputID": 5961,
+        "iconFileID": 136235,
+        "castTimeMS": 25000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Leatherworking.",
+        "shortSource": "From Trainer",
+        "estimatedTrainerFee": 400
+      },
+      "Embossed Leather Gloves": {
+        "spellID": 3756,
+        "skill": 40,
+        "green": 85,
+        "yellow": 70,
+        "gray": 100,
+        "mat": {
+          "Light Leather": 3,
+          "Coarse Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 71,
+        "outputID": 4239,
+        "iconFileID": 136235,
+        "castTimeMS": 8000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 150
+      },
+      "Embossed Leather Pants": {
+        "spellID": 3759,
+        "skill": 50,
+        "green": 95,
+        "yellow": 80,
+        "gray": 110,
+        "mat": {
+          "Cured Light Hide": 1,
+          "Light Leather": 6,
+          "Coarse Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 347,
+        "outputID": 4242,
+        "iconFileID": 136235,
+        "castTimeMS": 12500,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 200
+      },
+      "Fine Leather Belt": {
+        "spellID": 3763,
+        "skill": 55,
+        "green": 100,
+        "yellow": 85,
+        "gray": 115,
+        "mat": {
+          "Light Leather": 6,
+          "Coarse Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 125,
+        "outputID": 4246,
+        "iconFileID": 136235,
+        "castTimeMS": 8000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 300
+      },
+      "Guardian Gloves": {
+        "spellID": 7156,
+        "skill": 165,
+        "characterLevel": 20,
+        "alliance": "Train with Telonis in Darnassus (65, 22). Requires Expert Leatherworking.",
+        "horde": "Train with Una in Thunder Bluff (42, 43). Requires Expert Leatherworking.",
+        "green": 195,
+        "yellow": 185,
+        "gray": 205,
+        "mat": {
+          "Heavy Leather": 4,
+          "Cured Heavy Hide": 1,
+          "Silken Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 1374,
+        "outputID": 5966,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Telonis · Darnassus",
+        "hordeShort": "Train with Una · Thunder Bluff",
+        "castTimeMS": 25000,
+        "allianceNPCs": [
+          4212
+        ],
+        "hordeNPCs": [
+          3007
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 2400
+      },
+      "Heavy Leather": {
+        "spellID": 20649,
+        "skill": 125,
+        "characterLevel": 10,
+        "alliance": "Train with Telonis in Darnassus (65, 22). Requires Journeyman Leatherworking.",
+        "horde": "Train with Una in Thunder Bluff (42, 43). Requires Journeyman Leatherworking.",
+        "green": 130,
+        "yellow": 125,
+        "gray": 135,
+        "mat": {
+          "Medium Leather": 5
+        },
+        "yield": 1,
+        "sellPrice": 150,
+        "outputID": 4234,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Telonis · Darnassus",
+        "hordeShort": "Train with Una · Thunder Bluff",
+        "castTimeMS": 8000,
+        "allianceNPCs": [
+          4212
+        ],
+        "hordeNPCs": [
+          3007
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 1000
+      },
+      "Hillman's Leather Gloves": {
+        "spellID": 3764,
+        "skill": 120,
+        "characterLevel": 10,
+        "alliance": "Train with Telonis in Darnassus (65, 22). Requires Journeyman Leatherworking.",
+        "horde": "Train with Una in Thunder Bluff (42, 43). Requires Journeyman Leatherworking.",
+        "green": 157,
+        "yellow": 145,
+        "gray": 170,
+        "mat": {
+          "Medium Leather": 14,
+          "Fine Thread": 4
+        },
+        "yield": 1,
+        "sellPrice": 1049,
+        "outputID": 4247,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Telonis · Darnassus",
+        "hordeShort": "Train with Una · Thunder Bluff",
+        "castTimeMS": 25000,
+        "allianceNPCs": [
+          4212
+        ],
+        "hordeNPCs": [
+          3007
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 500
+      },
+      "Light Armor Kit": {
+        "spellID": 2152,
+        "skill": 1,
+        "green": 45,
+        "yellow": 30,
+        "gray": 60,
+        "mat": {
+          "Light Leather": 1
+        },
+        "yield": 1,
+        "sellPrice": 15,
+        "outputID": 2304,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn Leatherworking.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Light Leather": {
+        "spellID": 2881,
+        "skill": 1,
+        "green": 30,
+        "yellow": 20,
+        "gray": 40,
+        "mat": {
+          "Ruined Leather Scraps": 3
+        },
+        "yield": 1,
+        "sellPrice": 15,
+        "outputID": 2318,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn Leatherworking.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Nightscape Headband": {
+        "spellID": 10507,
+        "skill": 180,
+        "characterLevel": 20,
+        "alliance": "Train with Telonis in Darnassus (65, 22). Requires Expert Leatherworking.",
+        "horde": "Train with Una in Thunder Bluff (42, 43). Requires Expert Leatherworking.",
+        "green": 210,
+        "yellow": 200,
+        "gray": 220,
+        "mat": {
+          "Thick Leather": 5,
+          "Silken Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 2922,
+        "outputID": 8176,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Telonis · Darnassus",
+        "hordeShort": "Train with Una · Thunder Bluff",
+        "castTimeMS": 60000,
+        "allianceNPCs": [
+          4212
+        ],
+        "hordeNPCs": [
+          3007
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 3000
+      },
+      "Nightscape Pants": {
+        "spellID": 10548,
+        "skill": 205,
+        "characterLevel": 20,
+        "alliance": "Train with Drakk Stonehand in The Hinterlands (13, 43). Requires Expert Leatherworking.",
+        "horde": "Train with Hahrana Ironhide in Feralas (74, 43). Requires Expert Leatherworking.",
+        "green": 235,
+        "yellow": 225,
+        "gray": 245,
+        "mat": {
+          "Thick Leather": 14,
+          "Silken Thread": 4
+        },
+        "yield": 1,
+        "sellPrice": 8708,
+        "outputID": 8193,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Drakk Stonehand · The Hinterlands",
+        "hordeShort": "Train with Hahrana Ironhide · Feralas",
+        "castTimeMS": 60000,
+        "allianceNPCs": [
+          11097
+        ],
+        "hordeNPCs": [
+          11098
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 4000
+      },
+      "Runic Leather Headband": {
+        "spellID": 19082,
+        "skill": 265,
+        "characterLevel": 35,
+        "source": "Buy Pattern: Runic Leather Headband from Jase Farlane in Eastern Plaguelands (71, 48). Limited stock. Requires Artisan Leatherworking. Recipe binds on pickup.",
+        "green": 295,
+        "yellow": 285,
+        "gray": 305,
+        "mat": {
+          "Rugged Leather": 14,
+          "Runecloth": 10,
+          "Rune Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 14155,
+        "pattern": "Pattern: Runic Leather Headband",
+        "outputID": 15094,
+        "patternID": 15756,
+        "iconFileID": 136235,
+        "shortSource": "Buy from Jase Farlane · Eastern Plaguelands",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          12941
+        ],
+        "sourceKind": "vendor"
+      },
+      "Thick Armor Kit": {
+        "spellID": 10487,
+        "skill": 175,
+        "characterLevel": 20,
+        "alliance": "Train with Telonis in Darnassus (65, 22). Requires Expert Leatherworking.",
+        "horde": "Train with Una in Thunder Bluff (42, 43). Requires Expert Leatherworking.",
+        "green": 205,
+        "yellow": 195,
+        "gray": 215,
+        "mat": {
+          "Thick Leather": 5,
+          "Silken Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 1000,
+        "outputID": 8173,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Telonis · Darnassus",
+        "hordeShort": "Train with Una · Thunder Bluff",
+        "castTimeMS": 5125,
+        "allianceNPCs": [
+          4212
+        ],
+        "hordeNPCs": [
+          3007
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 2000
+      },
+      "Tooled Leather Boots": {
+        "spellID": 1255042,
+        "skill": 240,
+        "characterLevel": 35,
+        "source": "Pattern: Tooled Leather Boots drops from Deadwood Shaman in Felwood (62, 9). Requires Artisan Leatherworking. Tradable recipe. Check the Auction House.",
+        "green": 270,
+        "yellow": 260,
+        "gray": 280,
+        "mat": {
+          "Rugged Leather": 8,
+          "Rune Thread": 1,
+          "Orange Dye": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "pattern": "Pattern: Tooled Leather Boots",
+        "outputID": 252545,
+        "patternID": 252865,
+        "iconFileID": 136235,
+        "shortSource": "Drop · Deadwood Shaman · Felwood",
+        "castTimeMS": 12500,
+        "npcIDs": [
+          7158
+        ],
+        "sourceKind": "drop",
+        "tradable": true
+      },
+      "Tooled Leather Bracers": {
+        "spellID": 1255022,
+        "skill": 270,
+        "characterLevel": 35,
+        "source": "Pattern: Tooled Leather Bracers drops from Putrid Gargoyle in Eastern Plaguelands (43, 51). Requires Artisan Leatherworking. Tradable recipe. Check the Auction House.",
+        "green": 300,
+        "yellow": 290,
+        "gray": 310,
+        "mat": {
+          "Rugged Leather": 10,
+          "Rune Thread": 1,
+          "Orange Dye": 1
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "pattern": "Pattern: Tooled Leather Bracers",
+        "outputID": 252557,
+        "patternID": 252885,
+        "iconFileID": 136235,
+        "shortSource": "Drop · Putrid Gargoyle · Eastern Plaguelands",
+        "castTimeMS": 12500,
+        "npcIDs": [
+          8534
+        ],
+        "sourceKind": "drop",
+        "tradable": true
+      },
+      "Wicked Leather Belt": {
+        "spellID": 19092,
+        "skill": 275,
+        "characterLevel": 35,
+        "source": "Pattern: Wicked Leather Belt drops from Ghoul Ravener in Stratholme. Requires Artisan Leatherworking. Tradable recipe. Check the Auction House.",
+        "green": 305,
+        "yellow": 295,
+        "gray": 315,
+        "mat": {
+          "Rugged Leather": 14,
+          "Black Dye": 2,
+          "Rune Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 9901,
+        "pattern": "Pattern: Wicked Leather Belt",
+        "outputID": 15088,
+        "patternID": 15768,
+        "iconFileID": 136235,
+        "shortSource": "Drop · Ghoul Ravener · Stratholme",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          10406
+        ],
+        "sourceKind": "drop",
+        "tradable": true
+      },
+      "Wicked Leather Gauntlets": {
+        "spellID": 19049,
+        "skill": 235,
+        "characterLevel": 35,
+        "alliance": "Buy Pattern: Wicked Leather Gauntlets from Leonard Porter in Western Plaguelands (43, 84). Limited stock. Requires Artisan Leatherworking. Recipe binds on pickup.",
+        "horde": "Buy Pattern: Wicked Leather Gauntlets from Werg Thickblade in Tirisfal Glades (83, 70). Limited stock. Requires Artisan Leatherworking. Recipe binds on pickup.",
+        "green": 265,
+        "yellow": 255,
+        "gray": 275,
+        "mat": {
+          "Rugged Leather": 8,
+          "Black Dye": 1,
+          "Rune Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 6872,
+        "pattern": "Pattern: Wicked Leather Gauntlets",
+        "outputID": 15083,
+        "patternID": 15725,
+        "iconFileID": 136235,
+        "allianceShort": "Buy from Leonard Porter · Western Plaguelands",
+        "hordeShort": "Buy from Werg Thickblade · Tirisfal Glades",
+        "castTimeMS": 60000,
+        "allianceNPCs": [
+          12942
+        ],
+        "hordeNPCs": [
+          12943
+        ],
+        "sourceKind": "vendor"
+      },
+      "Wicked Leather Headband": {
+        "spellID": 19071,
+        "skill": 255,
+        "characterLevel": 35,
+        "source": "Pattern: Wicked Leather Headband drops from Jadefire Trickster in Felwood (43, 19). Requires Artisan Leatherworking. Tradable recipe. Check the Auction House.",
+        "green": 285,
+        "yellow": 275,
+        "gray": 295,
+        "mat": {
+          "Rugged Leather": 12,
+          "Black Dye": 1,
+          "Rune Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 13154,
+        "pattern": "Pattern: Wicked Leather Headband",
+        "outputID": 15086,
+        "patternID": 15744,
+        "iconFileID": 136235,
+        "shortSource": "Drop · Jadefire Trickster · Felwood",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          7107
+        ],
+        "sourceKind": "drop",
+        "tradable": true
+      },
+      "Heavy Armor Kit": {
+        "spellID": 3780,
+        "skill": 125,
+        "characterLevel": 10,
+        "alliance": "Train with Telonis in Darnassus (65, 22). Requires Journeyman Leatherworking.",
+        "horde": "Train with Una in Thunder Bluff (42, 43). Requires Journeyman Leatherworking.",
+        "green": 155,
+        "yellow": 145,
+        "gray": 165,
+        "mat": {
+          "Heavy Leather": 5,
+          "Fine Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 650,
+        "outputID": 4265,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Telonis · Darnassus",
+        "hordeShort": "Train with Una · Thunder Bluff",
+        "castTimeMS": 5125,
+        "allianceNPCs": [
+          4212
+        ],
+        "hordeNPCs": [
+          3007
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 750
+      },
+      "Forceful Heavy Armor Kit": {
+        "spellID": 1255095,
+        "skill": 135,
+        "characterLevel": 10,
+        "green": 165,
+        "yellow": 155,
+        "gray": 175,
+        "mat": {
+          "Heavy Armor Kit": 1,
+          "Soul Dust": 2,
+          "Elixir of Giant Growth": 2
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "pattern": "Pattern: Forceful Heavy Armor Kit",
+        "outputID": 252453,
+        "patternID": 252812,
+        "iconFileID": 136235,
+        "alliance": "Buy Pattern: Forceful Heavy Armor Kit from Saenorion in Darnassus (64, 22). Requires Journeyman Leatherworking. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Pattern: Forceful Heavy Armor Kit from Mahu in Thunder Bluff (44, 45). Requires Journeyman Leatherworking. Tradable recipe. Check the Auction House.",
+        "allianceShort": "Buy from Saenorion · Darnassus",
+        "hordeShort": "Buy from Mahu · Thunder Bluff",
+        "castTimeMS": 12500,
+        "allianceNPCs": [
+          4225
+        ],
+        "hordeNPCs": [
+          3005
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Mystic Heavy Armor Kit": {
+        "spellID": 1255096,
+        "skill": 135,
+        "characterLevel": 10,
+        "green": 165,
+        "yellow": 155,
+        "gray": 175,
+        "mat": {
+          "Heavy Armor Kit": 1,
+          "Soul Dust": 2,
+          "Lesser Mana Potion": 2
+        },
+        "yield": 1,
+        "sellPrice": 0,
+        "pattern": "Pattern: Mystic Heavy Armor Kit",
+        "outputID": 252452,
+        "patternID": 252811,
+        "iconFileID": 136235,
+        "alliance": "Buy Pattern: Mystic Heavy Armor Kit from Saenorion in Darnassus (64, 22). Requires Journeyman Leatherworking. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Pattern: Mystic Heavy Armor Kit from Mahu in Thunder Bluff (44, 45). Requires Journeyman Leatherworking. Tradable recipe. Check the Auction House.",
+        "allianceShort": "Buy from Saenorion · Darnassus",
+        "hordeShort": "Buy from Mahu · Thunder Bluff",
+        "castTimeMS": 12500,
+        "allianceNPCs": [
+          4225
+        ],
+        "hordeNPCs": [
+          3005
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      }
+    },
+    "Tailoring": {
+      "Azure Silk Hood": {
+        "spellID": 8760,
+        "skill": 120,
+        "characterLevel": 10,
+        "green": 135,
+        "yellow": 130,
+        "gray": 140,
+        "mat": {
+          "Bolt of Silk Cloth": 2,
+          "Blue Dye": 2,
+          "Fine Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 745,
+        "outputID": 7048,
+        "iconFileID": 132149,
+        "castTimeMS": 12500,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Tailoring.",
+        "shortSource": "From Trainer",
+        "trainerFee": 600
+      },
+      "Black Mageweave Leggings": {
+        "spellID": 12049,
+        "skill": 170,
+        "characterLevel": 20,
+        "alliance": "Train with Georgio Bolero in Stormwind City (53, 82). Requires Expert Tailoring.",
+        "horde": "Train with Josef Gregorian in Undercity (71, 30). Requires Expert Tailoring.",
+        "green": 200,
+        "yellow": 185,
+        "gray": 215,
+        "mat": {
+          "Bolt of Mageweave": 2,
+          "Silken Thread": 3
+        },
+        "yield": 1,
+        "sellPrice": 4832,
+        "outputID": 9999,
+        "iconFileID": 132149,
+        "allianceShort": "Train with Georgio Bolero · Stormwind City",
+        "hordeShort": "Train with Josef Gregorian · Undercity",
+        "castTimeMS": 60000,
+        "allianceNPCs": [
+          1346
+        ],
+        "hordeNPCs": [
+          4576
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 4000
+      },
+      "Black Mageweave Shoulders": {
+        "spellID": 12074,
+        "skill": 190,
+        "characterLevel": 20,
+        "alliance": "Train with Timothy Worthington in Dustwallow Marsh (66, 52). Requires Expert Tailoring.",
+        "horde": "Train with Daryl Stack in Hillsbrad Foothills (64, 21). Requires Expert Tailoring.",
+        "green": 220,
+        "yellow": 205,
+        "gray": 235,
+        "mat": {
+          "Bolt of Mageweave": 3,
+          "Heavy Silken Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 5479,
+        "outputID": 10027,
+        "iconFileID": 132149,
+        "allianceShort": "Train with Timothy Worthington · Dustwallow Marsh",
+        "hordeShort": "Train with Daryl Stack · Hillsbrad Foothills",
+        "castTimeMS": 60000,
+        "allianceNPCs": [
+          11052
+        ],
+        "hordeNPCs": [
+          2399
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 6000
+      },
+      "Bolt of Linen Cloth": {
+        "spellID": 2963,
+        "skill": 1,
+        "green": 37,
+        "yellow": 25,
+        "gray": 50,
+        "mat": {
+          "Linen Cloth": 2
+        },
+        "yield": 1,
+        "sellPrice": 40,
+        "outputID": 2996,
+        "iconFileID": 136235,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn Tailoring.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Bolt of Mageweave": {
+        "spellID": 3865,
+        "skill": 140,
+        "characterLevel": 10,
+        "alliance": "Train with Georgio Bolero in Stormwind City (53, 82). Requires Journeyman Tailoring.",
+        "horde": "Train with Josef Gregorian in Undercity (71, 30). Requires Journeyman Tailoring.",
+        "green": 147,
+        "yellow": 145,
+        "gray": 150,
+        "mat": {
+          "Mageweave Cloth": 5
+        },
+        "yield": 1,
+        "sellPrice": 1250,
+        "outputID": 4339,
+        "iconFileID": 136235,
+        "allianceShort": "Train with Georgio Bolero · Stormwind City",
+        "hordeShort": "Train with Josef Gregorian · Undercity",
+        "castTimeMS": 8000,
+        "allianceNPCs": [
+          1346
+        ],
+        "hordeNPCs": [
+          4576
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "trainerFee": 900
+      },
+      "Bolt of Runecloth": {
+        "spellID": 18401,
+        "skill": 205,
+        "characterLevel": 20,
+        "alliance": "Train with Timothy Worthington in Dustwallow Marsh (66, 52). Requires Expert Tailoring.",
+        "horde": "Train with Daryl Stack in Hillsbrad Foothills (64, 21). Requires Expert Tailoring.",
+        "green": 212,
+        "yellow": 210,
+        "gray": 215,
+        "mat": {
+          "Runecloth": 5
+        },
+        "yield": 1,
+        "sellPrice": 2000,
+        "outputID": 14048,
+        "iconFileID": 132149,
+        "allianceShort": "Train with Timothy Worthington · Dustwallow Marsh",
+        "hordeShort": "Train with Daryl Stack · Hillsbrad Foothills",
+        "castTimeMS": 12500,
+        "allianceNPCs": [
+          11052
+        ],
+        "hordeNPCs": [
+          2399
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 10000
+      },
+      "Bolt of Silk Cloth": {
+        "spellID": 3839,
+        "skill": 100,
+        "characterLevel": 10,
+        "green": 115,
+        "yellow": 110,
+        "gray": 120,
+        "mat": {
+          "Silk Cloth": 4
+        },
+        "yield": 1,
+        "sellPrice": 600,
+        "outputID": 4305,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Tailoring.",
+        "shortSource": "From Trainer",
+        "trainerFee": 500
+      },
+      "Bolt of Woolen Cloth": {
+        "spellID": 2964,
+        "skill": 55,
+        "green": 77,
+        "yellow": 70,
+        "gray": 85,
+        "mat": {
+          "Wool Cloth": 3
+        },
+        "yield": 1,
+        "sellPrice": 100,
+        "outputID": 2997,
+        "iconFileID": 136235,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 190
+      },
+      "Brightcloth Cloak": {
+        "spellID": 18420,
+        "skill": 230,
+        "characterLevel": 35,
+        "source": "Pattern: Brightcloth Cloak is a world drop. Requires Artisan Tailoring. Tradable recipe. Check the Auction House.",
+        "green": 260,
+        "yellow": 245,
+        "gray": 275,
+        "mat": {
+          "Bolt of Runecloth": 4,
+          "Gold Bar": 2,
+          "Rune Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 9716,
+        "pattern": "Pattern: Brightcloth Cloak",
+        "sourceURL": "https://www.classic-wow.com/database/item/14484/pattern-brightcloth-cloak",
+        "outputID": 14103,
+        "patternID": 14484,
+        "iconFileID": 132149,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 60000,
+        "sourceKind": "world",
+        "tradable": true
+      },
+      "Crimson Silk Pantaloons": {
+        "spellID": 8799,
+        "skill": 160,
+        "characterLevel": 20,
+        "alliance": "Train with Georgio Bolero in Stormwind City (53, 82). Requires Expert Tailoring.",
+        "horde": "Train with Josef Gregorian in Undercity (71, 30). Requires Expert Tailoring.",
+        "green": 190,
+        "yellow": 180,
+        "gray": 200,
+        "mat": {
+          "Bolt of Silk Cloth": 4,
+          "Red Dye": 2,
+          "Silken Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 2430,
+        "outputID": 7062,
+        "iconFileID": 132149,
+        "allianceShort": "Train with Georgio Bolero · Stormwind City",
+        "hordeShort": "Train with Josef Gregorian · Undercity",
+        "castTimeMS": 25000,
+        "allianceNPCs": [
+          1346
+        ],
+        "hordeNPCs": [
+          4576
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "trainerFee": 2700
+      },
+      "Crimson Silk Vest": {
+        "spellID": 8791,
+        "skill": 150,
+        "characterLevel": 10,
+        "alliance": "Train with Georgio Bolero in Stormwind City (53, 82). Requires Journeyman Tailoring.",
+        "horde": "Train with Josef Gregorian in Undercity (71, 30). Requires Journeyman Tailoring.",
+        "green": 180,
+        "yellow": 170,
+        "gray": 190,
+        "mat": {
+          "Bolt of Silk Cloth": 4,
+          "Red Dye": 2,
+          "Fine Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 2052,
+        "outputID": 7058,
+        "iconFileID": 132149,
+        "allianceShort": "Train with Georgio Bolero · Stormwind City",
+        "hordeShort": "Train with Josef Gregorian · Undercity",
+        "castTimeMS": 25000,
+        "allianceNPCs": [
+          1346
+        ],
+        "hordeNPCs": [
+          4576
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "trainerFee": 2250
+      },
+      "Double-stitched Woolen Shoulders": {
+        "spellID": 3848,
+        "skill": 85,
+        "characterLevel": 10,
+        "green": 127,
+        "yellow": 110,
+        "gray": 145,
+        "mat": {
+          "Bolt of Woolen Cloth": 3,
+          "Fine Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 331,
+        "outputID": 4314,
+        "iconFileID": 132149,
+        "castTimeMS": 12500,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Tailoring.",
+        "shortSource": "From Trainer",
+        "trainerFee": 500
+      },
+      "Linen Belt": {
+        "spellID": 8776,
+        "skill": 15,
+        "green": 67,
+        "yellow": 50,
+        "gray": 85,
+        "mat": {
+          "Bolt of Linen Cloth": 1,
+          "Coarse Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 22,
+        "outputID": 7026,
+        "iconFileID": 132149,
+        "castTimeMS": 5125,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 95
+      },
+      "Red Mageweave Bag": {
+        "spellID": 12079,
+        "skill": 195,
+        "characterLevel": 20,
+        "alliance": "Train with Timothy Worthington in Dustwallow Marsh (66, 52). Requires Expert Tailoring.",
+        "horde": "Train with Daryl Stack in Hillsbrad Foothills (64, 21). Requires Expert Tailoring.",
+        "green": 225,
+        "yellow": 210,
+        "gray": 240,
+        "mat": {
+          "Bolt of Mageweave": 5,
+          "Red Dye": 2,
+          "Heavy Silken Thread": 2
+        },
+        "yield": 1,
+        "sellPrice": 2500,
+        "outputID": 10051,
+        "iconFileID": 132149,
+        "allianceShort": "Train with Timothy Worthington · Dustwallow Marsh",
+        "hordeShort": "Train with Daryl Stack · Hillsbrad Foothills",
+        "castTimeMS": 60000,
+        "allianceNPCs": [
+          11052
+        ],
+        "hordeNPCs": [
+          2399
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 6500
+      },
+      "Runecloth Belt": {
+        "spellID": 18402,
+        "skill": 210,
+        "characterLevel": 20,
+        "alliance": "Train with Timothy Worthington in Dustwallow Marsh (66, 52). Requires Expert Tailoring.",
+        "horde": "Train with Daryl Stack in Hillsbrad Foothills (64, 21). Requires Expert Tailoring.",
+        "green": 240,
+        "yellow": 225,
+        "gray": 255,
+        "mat": {
+          "Bolt of Runecloth": 3,
+          "Rune Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 5112,
+        "outputID": 13856,
+        "iconFileID": 132149,
+        "allianceShort": "Train with Timothy Worthington · Dustwallow Marsh",
+        "hordeShort": "Train with Daryl Stack · Hillsbrad Foothills",
+        "castTimeMS": 60000,
+        "allianceNPCs": [
+          11052
+        ],
+        "hordeNPCs": [
+          2399
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "estimatedTrainerFee": 10000
+      },
+      "Runecloth Cuffs": {
+        "spellID": 1257487,
+        "skill": 250,
+        "characterLevel": 35,
+        "alliance": "Buy Pattern: Runecloth Cuffs from Pexmit in Mount Hyjal (48, 34). Requires Artisan Tailoring. Recipe binds on pickup.",
+        "horde": "Buy Pattern: Runecloth Cuffs from Pexmit in Mount Hyjal (48, 34). At character level 54, tailors can also complete Threading a Solution with Kal'tinzan in Elderwild (14, 53). Bring 6 Bolts of Runecloth after completing Final Death and Blight No More. Requires Artisan Tailoring. Recipe binds on pickup.",
+        "green": 280,
+        "yellow": 265,
+        "gray": 295,
+        "mat": {
+          "Bolt of Runecloth": 5,
+          "Ironweb Spider Silk": 1,
+          "Rune Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 7688,
+        "pattern": "Pattern: Runecloth Cuffs",
+        "outputID": 254123,
+        "patternID": 254124,
+        "iconFileID": 132149,
+        "allianceShort": "Buy from Pexmit · Mount Hyjal",
+        "hordeShort": "Buy from Pexmit · Mount Hyjal",
+        "castTimeMS": 60000,
+        "allianceNPCs": [
+          266901
+        ],
+        "hordeNPCs": [
+          266901,
+          265788
+        ],
+        "sourceKind": "vendor"
+      },
+      "Runecloth Gloves": {
+        "spellID": 18417,
+        "skill": 230,
+        "characterLevel": 35,
+        "source": "Buy Pattern: Runecloth Gloves from Qia in Winterspring (61, 37). Limited stock. Requires Artisan Tailoring. Recipe binds on pickup.",
+        "green": 260,
+        "yellow": 245,
+        "gray": 275,
+        "mat": {
+          "Bolt of Runecloth": 4,
+          "Rugged Leather": 4,
+          "Rune Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 6617,
+        "pattern": "Pattern: Runecloth Gloves",
+        "outputID": 13863,
+        "patternID": 14481,
+        "iconFileID": 132149,
+        "shortSource": "Buy from Qia · Everlook",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          11189
+        ],
+        "sourceKind": "vendor"
+      },
+      "Runecloth Shoulders": {
+        "spellID": 18449,
+        "skill": 260,
+        "characterLevel": 35,
+        "source": "Pattern: Runecloth Shoulders is a world drop. Requires Artisan Tailoring. Tradable recipe. Check the Auction House.",
+        "green": 290,
+        "yellow": 275,
+        "gray": 305,
+        "mat": {
+          "Bolt of Runecloth": 7,
+          "Ironweb Spider Silk": 2,
+          "Rugged Leather": 4,
+          "Rune Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 12570,
+        "pattern": "Pattern: Runecloth Shoulders",
+        "sourceURL": "https://www.classic-wow.com/database/item/14504/pattern-runecloth-shoulders",
+        "outputID": 13867,
+        "patternID": 14504,
+        "iconFileID": 132149,
+        "shortSource": "World drop · Auction House",
+        "castTimeMS": 60000,
+        "sourceKind": "world",
+        "tradable": true
+      },
+      "Small Silk Pack": {
+        "spellID": 3813,
+        "skill": 125,
+        "characterLevel": 10,
+        "green": 160,
+        "yellow": 145,
+        "gray": 175,
+        "mat": {
+          "Bolt of Silk Cloth": 3,
+          "Heavy Leather": 2,
+          "Fine Thread": 3
+        },
+        "yield": 1,
+        "sellPrice": 2000,
+        "outputID": 4245,
+        "iconFileID": 136235,
+        "castTimeMS": 25000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Tailoring.",
+        "shortSource": "From Trainer",
+        "trainerFee": 800
+      },
+      "Swarmtender's Cord": {
+        "spellID": 1297124,
+        "skill": 290,
+        "characterLevel": 35,
+        "source": "Buy Pattern: Swarmtender's Cord from Mishta in Silithus (50, 36). Requires Artisan Tailoring. Requires a camp Loom placed by a tailor with skill 300 and Honored with Cenarion Circle. Recipe binds on pickup.",
+        "green": 297,
+        "yellow": 295,
+        "gray": 300,
+        "mat": {
+          "Bolt of Runecloth": 6,
+          "Small Brilliant Shard": 1,
+          "Essence of Water": 3,
+          "Rune Thread": 6
+        },
+        "yield": 1,
+        "sellPrice": 9149,
+        "pattern": "Pattern: Swarmtender's Cord",
+        "outputID": 275608,
+        "patternID": 275584,
+        "iconFileID": 136235,
+        "shortSource": "Buy from Mishta · Silithus",
+        "castTimeMS": 3000,
+        "npcIDs": [
+          15179
+        ],
+        "sourceKind": "vendor"
+      },
+      "Swarmtender's Footpads": {
+        "spellID": 1297125,
+        "skill": 295,
+        "characterLevel": 35,
+        "source": "Buy Pattern: Swarmtender's Footpads from Mishta in Silithus (50, 36). Requires Artisan Tailoring. Requires a camp Loom placed by a tailor with skill 300 and Honored with Cenarion Circle. Recipe binds on pickup.",
+        "green": 297,
+        "yellow": 295,
+        "gray": 300,
+        "mat": {
+          "Bolt of Runecloth": 5,
+          "Small Brilliant Shard": 1,
+          "Essence of Water": 3,
+          "Rune Thread": 6
+        },
+        "yield": 1,
+        "sellPrice": 13774,
+        "pattern": "Pattern: Swarmtender's Footpads",
+        "outputID": 275609,
+        "patternID": 275585,
+        "iconFileID": 136235,
+        "shortSource": "Buy from Mishta · Silithus",
+        "castTimeMS": 3000,
+        "npcIDs": [
+          15179
+        ],
+        "sourceKind": "vendor"
+      },
+      "Swarmtender's Gloves": {
+        "spellID": 1297123,
+        "skill": 285,
+        "characterLevel": 35,
+        "source": "Buy Pattern: Swarmtender's Gloves from Mishta in Silithus (50, 36). Requires Artisan Tailoring. Requires a camp Loom placed by a tailor with skill 300 and Friendly with Cenarion Circle. Recipe binds on pickup.",
+        "green": 292,
+        "yellow": 290,
+        "gray": 295,
+        "mat": {
+          "Bolt of Runecloth": 4,
+          "Small Brilliant Shard": 1,
+          "Essence of Water": 3,
+          "Rune Thread": 6
+        },
+        "yield": 1,
+        "sellPrice": 9117,
+        "pattern": "Pattern: Swarmtender's Gloves",
+        "outputID": 275607,
+        "patternID": 275583,
+        "iconFileID": 136235,
+        "shortSource": "Buy from Mishta · Silithus",
+        "castTimeMS": 3000,
+        "npcIDs": [
+          15179
+        ],
+        "sourceKind": "vendor"
+      },
+      "Venomspew Cord": {
+        "spellID": 1297121,
+        "skill": 290,
+        "characterLevel": 35,
+        "source": "Buy Pattern: Venomspew Cord from Mishta in Silithus (50, 36). Requires Artisan Tailoring. Requires a camp Loom placed by a tailor with skill 300 and Honored with Cenarion Circle. Recipe binds on pickup.",
+        "green": 297,
+        "yellow": 295,
+        "gray": 300,
+        "mat": {
+          "Bolt of Runecloth": 6,
+          "Small Brilliant Shard": 1,
+          "Essence of Air": 3,
+          "Rune Thread": 6
+        },
+        "yield": 1,
+        "sellPrice": 9050,
+        "pattern": "Pattern: Venomspew Cord",
+        "outputID": 275605,
+        "patternID": 275581,
+        "iconFileID": 136235,
+        "shortSource": "Buy from Mishta · Silithus",
+        "castTimeMS": 3000,
+        "npcIDs": [
+          15179
+        ],
+        "sourceKind": "vendor"
+      },
+      "Venomspew Footpads": {
+        "spellID": 1297122,
+        "skill": 295,
+        "characterLevel": 35,
+        "source": "Buy Pattern: Venomspew Footpads from Mishta in Silithus (50, 36). Requires Artisan Tailoring. Requires a camp Loom placed by a tailor with skill 300 and Honored with Cenarion Circle. Recipe binds on pickup.",
+        "green": 297,
+        "yellow": 295,
+        "gray": 300,
+        "mat": {
+          "Bolt of Runecloth": 5,
+          "Small Brilliant Shard": 1,
+          "Essence of Air": 3,
+          "Rune Thread": 6
+        },
+        "yield": 1,
+        "sellPrice": 13626,
+        "pattern": "Pattern: Venomspew Footpads",
+        "outputID": 275606,
+        "patternID": 275582,
+        "iconFileID": 136235,
+        "shortSource": "Buy from Mishta · Silithus",
+        "castTimeMS": 3000,
+        "npcIDs": [
+          15179
+        ],
+        "sourceKind": "vendor"
+      },
+      "Venomspew Gloves": {
+        "spellID": 1297120,
+        "skill": 285,
+        "characterLevel": 35,
+        "source": "Buy Pattern: Venomspew Gloves from Mishta in Silithus (50, 36). Requires Artisan Tailoring. Requires a camp Loom placed by a tailor with skill 300 and Friendly with Cenarion Circle. Recipe binds on pickup.",
+        "green": 292,
+        "yellow": 290,
+        "gray": 295,
+        "mat": {
+          "Bolt of Runecloth": 4,
+          "Small Brilliant Shard": 1,
+          "Essence of Air": 3,
+          "Rune Thread": 6
+        },
+        "yield": 1,
+        "sellPrice": 9017,
+        "pattern": "Pattern: Venomspew Gloves",
+        "outputID": 275604,
+        "patternID": 275580,
+        "iconFileID": 136235,
+        "shortSource": "Buy from Mishta · Silithus",
+        "castTimeMS": 3000,
+        "npcIDs": [
+          15179
+        ],
+        "sourceKind": "vendor"
+      },
+      "Wizardweave Turban": {
+        "spellID": 18450,
+        "skill": 260,
+        "characterLevel": 35,
+        "source": "Pattern: Wizardweave Turban drops from Dark Caster in Eastern Plaguelands (52, 58). Requires Artisan Tailoring. Tradable recipe. Check the Auction House.",
+        "green": 290,
+        "yellow": 275,
+        "gray": 305,
+        "mat": {
+          "Bolt of Runecloth": 6,
+          "Dream Dust": 4,
+          "Star Ruby": 1,
+          "Rune Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 12768,
+        "pattern": "Pattern: Wizardweave Turban",
+        "outputID": 14130,
+        "patternID": 14505,
+        "iconFileID": 132149,
+        "shortSource": "Drop · Dark Caster · Eastern Plaguelands",
+        "castTimeMS": 60000,
+        "npcIDs": [
+          8526
+        ],
+        "sourceKind": "drop",
+        "tradable": true
+      },
+      "Woolen Cape": {
+        "spellID": 2402,
+        "skill": 55,
+        "green": 97,
+        "yellow": 80,
+        "gray": 115,
+        "mat": {
+          "Bolt of Woolen Cloth": 1,
+          "Fine Thread": 1
+        },
+        "yield": 1,
+        "sellPrice": 142,
+        "outputID": 2584,
+        "iconFileID": 136235,
+        "castTimeMS": 8000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 475
+      }
+    },
+    "Cooking": {
+      "Brilliant Smallfish": {
+        "spellID": 7751,
+        "skill": 1,
+        "alliance": "Buy Recipe: Brilliant Smallfish from Tharynn Bouden in Elwynn Forest (42, 67). Tradable recipe. Check the Auction House.",
+        "horde": "Buy Recipe: Brilliant Smallfish from Sewa Mistrunner in Thunder Bluff (56, 47). Tradable recipe. Check the Auction House.",
+        "green": 65,
+        "yellow": 45,
+        "gray": 85,
+        "mat": {
+          "Raw Brilliant Smallfish": 1
+        },
+        "yield": 1,
+        "sellPrice": 1,
+        "pattern": "Recipe: Brilliant Smallfish",
+        "outputID": 6290,
+        "patternID": 6325,
+        "iconFileID": 136192,
+        "allianceShort": "Buy from Tharynn Bouden · Elwynn Forest",
+        "hordeShort": "Buy from Sewa Mistrunner · Thunder Bluff",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          66
+        ],
+        "hordeNPCs": [
+          3029
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Bristle Whisker Catfish": {
+        "spellID": 7755,
+        "skill": 100,
+        "alliance": "Buy Recipe: Bristle Whisker Catfish from Lindea Rabonne in Hillsbrad Foothills (51, 61). Requires Journeyman Cooking. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Recipe: Bristle Whisker Catfish from Derak Nightfall in Hillsbrad Foothills (63, 19). Requires Journeyman Cooking. Tradable recipe. Check the Auction House.",
+        "green": 160,
+        "yellow": 140,
+        "gray": 180,
+        "mat": {
+          "Raw Bristle Whisker Catfish": 1
+        },
+        "yield": 1,
+        "sellPrice": 4,
+        "pattern": "Recipe: Bristle Whisker Catfish",
+        "outputID": 4593,
+        "patternID": 6330,
+        "iconFileID": 136192,
+        "allianceShort": "Buy from Lindea Rabonne · Hillsbrad Foothills",
+        "hordeShort": "Buy from Derak Nightfall · Hillsbrad Foothills",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          2383
+        ],
+        "hordeNPCs": [
+          2397
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Filet of Redgill": {
+        "spellID": 18241,
+        "skill": 225,
+        "source": "Buy Recipe: Filet of Redgill from Kelsey Yance in Stranglethorn Vale (28, 74). Requires Expert Cooking. Tradable recipe. Check the Auction House.",
+        "green": 285,
+        "yellow": 265,
+        "gray": 305,
+        "mat": {
+          "Raw Redgill": 1
+        },
+        "yield": 1,
+        "sellPrice": 5,
+        "pattern": "Recipe: Filet of Redgill",
+        "outputID": 13930,
+        "patternID": 13941,
+        "iconFileID": 136192,
+        "shortSource": "Buy from Kelsey Yance · Booty Bay",
+        "castTimeMS": 3000,
+        "npcIDs": [
+          2664
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Goblin Deviled Clams": {
+        "spellID": 6500,
+        "skill": 125,
+        "green": 185,
+        "yellow": 165,
+        "gray": 205,
+        "mat": {
+          "Tangy Clam Meat": 1,
+          "Hot Spices": 1
+        },
+        "yield": 1,
+        "sellPrice": 95,
+        "outputID": 5527,
+        "iconFileID": 134433,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman Cooking.",
+        "shortSource": "From Trainer",
+        "trainerFee": 300
+      },
+      "Longjaw Mud Snapper": {
+        "spellID": 7753,
+        "skill": 50,
+        "alliance": "Buy Recipe: Longjaw Mud Snapper from Tharynn Bouden in Elwynn Forest (42, 67). Tradable recipe. Check the Auction House.",
+        "horde": "Buy Recipe: Longjaw Mud Snapper from Naal Mistrunner in Thunder Bluff (51, 52). Tradable recipe. Check the Auction House.",
+        "green": 110,
+        "yellow": 90,
+        "gray": 130,
+        "mat": {
+          "Raw Longjaw Mud Snapper": 1
+        },
+        "yield": 1,
+        "sellPrice": 1,
+        "pattern": "Recipe: Longjaw Mud Snapper",
+        "outputID": 4592,
+        "patternID": 6328,
+        "iconFileID": 136192,
+        "allianceShort": "Buy from Tharynn Bouden · Elwynn Forest",
+        "hordeShort": "Buy from Naal Mistrunner · Thunder Bluff",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          66
+        ],
+        "hordeNPCs": [
+          3027
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Mithril Headed Trout": {
+        "spellID": 20916,
+        "skill": 175,
+        "alliance": "Buy Recipe: Mithril Head Trout from Lindea Rabonne in Hillsbrad Foothills (51, 61). Requires Expert Cooking. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Recipe: Mithril Head Trout from Shankys in Orgrimmar (70, 30). Requires Expert Cooking. Tradable recipe. Check the Auction House.",
+        "green": 235,
+        "yellow": 215,
+        "gray": 255,
+        "mat": {
+          "Raw Mithril Head Trout": 1
+        },
+        "yield": 1,
+        "sellPrice": 6,
+        "pattern": "Recipe: Mithril Head Trout",
+        "outputID": 8364,
+        "patternID": 17062,
+        "iconFileID": 136192,
+        "allianceShort": "Buy from Lindea Rabonne · Hillsbrad Foothills",
+        "hordeShort": "Buy from Shankys · Orgrimmar",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          2383
+        ],
+        "hordeNPCs": [
+          3333
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Nightfin Soup": {
+        "spellID": 18243,
+        "skill": 250,
+        "characterLevel": 35,
+        "source": "Buy Recipe: Nightfin Soup from Gikkix in Tanaris (67, 22). Requires Artisan Cooking. Tradable recipe. Check the Auction House.",
+        "green": 310,
+        "yellow": 290,
+        "gray": 330,
+        "mat": {
+          "Raw Nightfin Snapper": 1,
+          "Refreshing Spring Water": 1
+        },
+        "yield": 1,
+        "sellPrice": 12,
+        "pattern": "Recipe: Nightfin Soup",
+        "outputID": 13931,
+        "patternID": 13945,
+        "iconFileID": 136192,
+        "shortSource": "Buy from Gikkix · Steamwheedle Port",
+        "castTimeMS": 3000,
+        "npcIDs": [
+          8137
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Rainbow Fin Albacore": {
+        "spellID": 7827,
+        "skill": 50,
+        "alliance": "Buy Recipe: Rainbow Fin Albacore from Stuart Fleming in Wetlands (8, 58). Tradable recipe. Check the Auction House.",
+        "horde": "Buy Recipe: Rainbow Fin Albacore from Shankys in Orgrimmar (70, 30). Tradable recipe. Check the Auction House.",
+        "green": 110,
+        "yellow": 90,
+        "gray": 130,
+        "mat": {
+          "Raw Rainbow Fin Albacore": 1
+        },
+        "yield": 1,
+        "sellPrice": 3,
+        "pattern": "Recipe: Rainbow Fin Albacore",
+        "outputID": 5095,
+        "patternID": 6368,
+        "iconFileID": 136192,
+        "allianceShort": "Buy from Stuart Fleming · Wetlands",
+        "hordeShort": "Buy from Shankys · Orgrimmar",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          3178
+        ],
+        "hordeNPCs": [
+          3333
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Roast Raptor": {
+        "spellID": 15855,
+        "skill": 175,
+        "alliance": "Buy Recipe: Roast Raptor from Corporal Bluth in Stranglethorn Vale (38, 3). Requires Expert Cooking. Recipe binds on pickup.",
+        "horde": "Buy Recipe: Roast Raptor from Nerrist in Stranglethorn Vale (33, 29). Requires Expert Cooking. Recipe binds on pickup.",
+        "green": 235,
+        "yellow": 215,
+        "gray": 255,
+        "mat": {
+          "Raptor Flesh": 1,
+          "Hot Spices": 1
+        },
+        "yield": 1,
+        "sellPrice": 300,
+        "pattern": "Recipe: Roast Raptor",
+        "outputID": 12210,
+        "patternID": 12228,
+        "iconFileID": 136192,
+        "allianceShort": "Buy from Corporal Bluth · Stranglethorn Vale",
+        "hordeShort": "Buy from Nerrist · Stranglethorn Vale",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          734
+        ],
+        "hordeNPCs": [
+          1148
+        ],
+        "sourceKind": "vendor"
+      },
+      "Slitherskin Mackerel": {
+        "spellID": 7752,
+        "skill": 1,
+        "alliance": "Buy Recipe: Slitherskin Mackerel from Kriggon Talsone in Westfall (36, 90). Tradable recipe. Check the Auction House.",
+        "horde": "Buy Recipe: Slitherskin Mackerel from Martine Tramblay in Tirisfal Glades (66, 60). Tradable recipe. Check the Auction House.",
+        "green": 65,
+        "yellow": 45,
+        "gray": 85,
+        "mat": {
+          "Raw Slitherskin Mackerel": 1
+        },
+        "yield": 1,
+        "sellPrice": 1,
+        "pattern": "Recipe: Slitherskin Mackerel",
+        "outputID": 787,
+        "patternID": 6326,
+        "iconFileID": 136192,
+        "allianceShort": "Buy from Kriggon Talsone · Westfall",
+        "hordeShort": "Buy from Martine Tramblay · Tirisfal Glades",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          4305
+        ],
+        "hordeNPCs": [
+          3550
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Spotted Yellowtail": {
+        "spellID": 18238,
+        "skill": 225,
+        "source": "Buy Recipe: Spotted Yellowtail from Gikkix in Tanaris (67, 22). Requires Expert Cooking. Tradable recipe. Check the Auction House.",
+        "green": 285,
+        "yellow": 265,
+        "gray": 305,
+        "mat": {
+          "Raw Spotted Yellowtail": 1
+        },
+        "yield": 1,
+        "sellPrice": 5,
+        "pattern": "Recipe: Spotted Yellowtail",
+        "outputID": 6887,
+        "patternID": 13939,
+        "iconFileID": 136192,
+        "shortSource": "Buy from Gikkix · Steamwheedle Port",
+        "castTimeMS": 3000,
+        "npcIDs": [
+          8137
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      }
+    },
+    "First Aid": {
+      "Healing Potion": {
+        "spellID": 1244433,
+        "skill": 110,
+        "green": 155,
+        "yellow": 135,
+        "gray": 175,
+        "mat": {
+          "Leaded Vial": 1,
+          "Hot Spices": 1,
+          "Bruiseweed": 1
+        },
+        "yield": 1,
+        "sellPrice": 75,
+        "outputID": 929,
+        "iconFileID": 136235,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman First Aid.",
+        "shortSource": "From Trainer",
+        "trainerFee": 800
+      },
+      "Heavy Linen Bandage": {
+        "spellID": 3276,
+        "skill": 40,
+        "green": 75,
+        "yellow": 50,
+        "gray": 100,
+        "mat": {
+          "Linen Cloth": 2
+        },
+        "yield": 1,
+        "sellPrice": 20,
+        "outputID": 2581,
+        "iconFileID": 136192,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 100
+      },
+      "Heavy Mageweave Bandage": {
+        "spellID": 10841,
+        "skill": 240,
+        "characterLevel": 35,
+        "alliance": "After Triage, learn from Doctor Gustaf VanHowzen in Theramore, Dustwallow Marsh. Requires Artisan First Aid.",
+        "horde": "After Triage, learn from Doctor Gregory Victor in Hammerfall, Arathi Highlands. Requires Artisan First Aid.",
+        "green": 270,
+        "yellow": 240,
+        "gray": 300,
+        "mat": {
+          "Mageweave Cloth": 2
+        },
+        "yield": 1,
+        "sellPrice": 600,
+        "outputID": 8545,
+        "iconFileID": 136192,
+        "allianceShort": "Triage · Doctor Gustaf VanHowzen · Theramore",
+        "hordeShort": "Triage · Doctor Gregory Victor · Hammerfall",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          12939
+        ],
+        "hordeNPCs": [
+          12920
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "trainerFee": 0
+      },
+      "Heavy Runecloth Bandage": {
+        "spellID": 18630,
+        "skill": 290,
+        "characterLevel": 35,
+        "alliance": "After Triage, learn from Doctor Gustaf VanHowzen in Theramore, Dustwallow Marsh. Requires Artisan First Aid.",
+        "horde": "After Triage, learn from Doctor Gregory Victor in Hammerfall, Arathi Highlands. Requires Artisan First Aid.",
+        "green": 320,
+        "yellow": 290,
+        "gray": 350,
+        "mat": {
+          "Runecloth": 2
+        },
+        "yield": 1,
+        "sellPrice": 1000,
+        "outputID": 14530,
+        "iconFileID": 136192,
+        "allianceShort": "Triage · Doctor Gustaf VanHowzen · Theramore",
+        "hordeShort": "Triage · Doctor Gregory Victor · Hammerfall",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          12939
+        ],
+        "hordeNPCs": [
+          12920
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "trainerFee": 0
+      },
+      "Heavy Silk Bandage": {
+        "spellID": 7929,
+        "skill": 180,
+        "alliance": "Buy Manual: Heavy Silk Bandage from Deneb Walker in Arathi Highlands (27, 59). Requires Expert First Aid. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Manual: Heavy Silk Bandage from Balai Lok'Wein in Dustwallow Marsh (37, 31). Requires Expert First Aid. Tradable recipe. Check the Auction House.",
+        "green": 210,
+        "yellow": 180,
+        "gray": 240,
+        "mat": {
+          "Silk Cloth": 2
+        },
+        "yield": 1,
+        "sellPrice": 400,
+        "pattern": "Manual: Heavy Silk Bandage",
+        "outputID": 6451,
+        "patternID": 16112,
+        "iconFileID": 136192,
+        "allianceShort": "Buy from Deneb Walker · Arathi Highlands",
+        "hordeShort": "Buy from Balai Lok'Wein · Dustwallow Marsh",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          2805
+        ],
+        "hordeNPCs": [
+          13476
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Heavy Wool Bandage": {
+        "spellID": 3278,
+        "skill": 115,
+        "green": 150,
+        "yellow": 115,
+        "gray": 185,
+        "mat": {
+          "Wool Cloth": 2
+        },
+        "yield": 1,
+        "sellPrice": 57,
+        "outputID": 3531,
+        "iconFileID": 136192,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman First Aid.",
+        "shortSource": "From Trainer",
+        "trainerFee": 1000
+      },
+      "Linen Bandage": {
+        "spellID": 3275,
+        "skill": 1,
+        "green": 45,
+        "yellow": 30,
+        "gray": 60,
+        "mat": {
+          "Linen Cloth": 1
+        },
+        "yield": 1,
+        "sellPrice": 10,
+        "outputID": 1251,
+        "iconFileID": 136192,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Granted when you learn First Aid.",
+        "shortSource": "From Trainer",
+        "trainerFee": 0
+      },
+      "Mageweave Bandage": {
+        "spellID": 10840,
+        "skill": 210,
+        "alliance": "Buy Manual: Mageweave Bandage from Deneb Walker in Arathi Highlands (27, 59). Requires Expert First Aid. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Manual: Mageweave Bandage from Balai Lok'Wein in Dustwallow Marsh (37, 31). Requires Expert First Aid. Tradable recipe. Check the Auction House.",
+        "green": 240,
+        "yellow": 210,
+        "gray": 270,
+        "mat": {
+          "Mageweave Cloth": 1
+        },
+        "yield": 1,
+        "sellPrice": 400,
+        "pattern": "Manual: Mageweave Bandage",
+        "outputID": 8544,
+        "patternID": 16113,
+        "iconFileID": 136192,
+        "allianceShort": "Buy from Deneb Walker · Arathi Highlands",
+        "hordeShort": "Buy from Balai Lok'Wein · Dustwallow Marsh",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          2805
+        ],
+        "hordeNPCs": [
+          13476
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Major Healing Potion": {
+        "spellID": 1244436,
+        "skill": 275,
+        "characterLevel": 35,
+        "alliance": "Buy Manual: Major Healing Potion from Pexmit in Mount Hyjal (48, 34). Requires Artisan First Aid. Tradable recipe. Check the Auction House.",
+        "horde": "Buy Manual: Major Healing Potion from Pexmit in Mount Hyjal (48, 34). At character level 54, complete Herbs for the Bruised and Weary followed by A Rest Without Pain with Ortak Lomgok in Elderwild (13, 53) for the manual. Requires Artisan First Aid. Tradable recipe. Check the Auction House.",
+        "green": 310,
+        "yellow": 290,
+        "gray": 330,
+        "mat": {
+          "Crystal Vial": 1,
+          "Soothing Spices": 3,
+          "Golden Sansam": 1
+        },
+        "yield": 1,
+        "sellPrice": 1000,
+        "pattern": "Manual: Major Healing Potion",
+        "outputID": 13446,
+        "patternID": 255729,
+        "iconFileID": 136235,
+        "allianceShort": "Buy from Pexmit · Mount Hyjal",
+        "hordeShort": "Buy from Pexmit · Mount Hyjal",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          266901
+        ],
+        "hordeNPCs": [
+          266901,
+          244512
+        ],
+        "sourceKind": "vendor",
+        "tradable": true
+      },
+      "Minor Healing Potion": {
+        "spellID": 1244431,
+        "skill": 1,
+        "green": 75,
+        "yellow": 55,
+        "gray": 95,
+        "mat": {
+          "Empty Vial": 1,
+          "Mild Spices": 1,
+          "Peacebloom": 1
+        },
+        "yield": 1,
+        "sellPrice": 5,
+        "outputID": 118,
+        "iconFileID": 134829,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer.",
+        "shortSource": "From Trainer",
+        "trainerFee": 100
+      },
+      "Runecloth Bandage": {
+        "spellID": 18629,
+        "skill": 260,
+        "characterLevel": 35,
+        "alliance": "After Triage, learn from Doctor Gustaf VanHowzen in Theramore, Dustwallow Marsh. Requires Artisan First Aid.",
+        "horde": "After Triage, learn from Doctor Gregory Victor in Hammerfall, Arathi Highlands. Requires Artisan First Aid.",
+        "green": 290,
+        "yellow": 260,
+        "gray": 320,
+        "mat": {
+          "Runecloth": 1
+        },
+        "yield": 1,
+        "sellPrice": 500,
+        "outputID": 14529,
+        "iconFileID": 136192,
+        "allianceShort": "Triage · Doctor Gustaf VanHowzen · Theramore",
+        "hordeShort": "Triage · Doctor Gregory Victor · Hammerfall",
+        "castTimeMS": 3000,
+        "allianceNPCs": [
+          12939
+        ],
+        "hordeNPCs": [
+          12920
+        ],
+        "sourceKind": "trainer",
+        "trainerScope": "restricted",
+        "trainerFee": 0
+      },
+      "Silk Bandage": {
+        "spellID": 7928,
+        "skill": 150,
+        "green": 180,
+        "yellow": 150,
+        "gray": 210,
+        "mat": {
+          "Silk Cloth": 1
+        },
+        "yield": 1,
+        "sellPrice": 200,
+        "outputID": 6450,
+        "iconFileID": 136192,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman First Aid.",
+        "shortSource": "From Trainer",
+        "trainerFee": 5000
+      },
+      "Simple Poultice": {
+        "spellID": 1259342,
+        "skill": 90,
+        "green": 125,
+        "yellow": 90,
+        "gray": 160,
+        "mat": {
+          "Spider Ichor": 1,
+          "Mild Spices": 1,
+          "Bottle of Dalaran Noir": 1
+        },
+        "yield": 3,
+        "sellPrice": 28,
+        "outputID": 255716,
+        "iconFileID": 136192,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman First Aid.",
+        "shortSource": "From Trainer",
+        "trainerFee": 250
+      },
+      "Wool Bandage": {
+        "spellID": 3277,
+        "skill": 80,
+        "green": 115,
+        "yellow": 80,
+        "gray": 150,
+        "mat": {
+          "Wool Cloth": 1
+        },
+        "yield": 1,
+        "sellPrice": 28,
+        "outputID": 3530,
+        "iconFileID": 136192,
+        "castTimeMS": 3000,
+        "sourceKind": "trainer",
+        "trainerScope": "broad",
+        "source": "Learn from a profession trainer. Requires Journeyman First Aid.",
+        "shortSource": "From Trainer",
+        "trainerFee": 250
+      }
+    }
+  },
+  "items": {
+    "Empty Vial": {
+      "id": 3371,
+      "vendor": 4,
+      "iconFileID": 134864
+    },
+    "Crystal Vial": {
+      "id": 8925,
+      "vendor": 500,
+      "iconFileID": 134866
+    },
+    "Fire Oil": {
+      "id": 6371,
+      "iconFileID": 134818
+    },
+    "Kingsblood": {
+      "id": 3356,
+      "iconFileID": 134183
+    },
+    "Leaded Vial": {
+      "id": 3372,
+      "vendor": 40,
+      "iconFileID": 134865
+    },
+    "Elixir of Fire Power": {
+      "id": 6373,
+      "iconFileID": 134835
+    },
+    "Stonescale Oil": {
+      "id": 13423,
+      "iconFileID": 134848
+    },
+    "Sungrass": {
+      "id": 8838,
+      "iconFileID": 134199
+    },
+    "Elixir of Greater Defense": {
+      "id": 13445,
+      "iconFileID": 134846
+    },
+    "Recipe: Elixir of Superior Defense": {
+      "id": 13478,
+      "vendor": 13000,
+      "iconFileID": 134939
+    },
+    "Blindweed": {
+      "id": 8839,
+      "iconFileID": 134195
+    },
+    "Khadgar's Whisker": {
+      "id": 3358,
+      "iconFileID": 134188
+    },
+    "Elixir of Greater Intellect": {
+      "id": 9179,
+      "iconFileID": 134721
+    },
+    "Silverleaf": {
+      "id": 765,
+      "iconFileID": 134190
+    },
+    "Peacebloom": {
+      "id": 2447,
+      "iconFileID": 133939
+    },
+    "Elixir of Minor Defense": {
+      "id": 5997,
+      "iconFileID": 134843
+    },
+    "Elixir of Minor Force": {
+      "id": 247755,
+      "iconFileID": 134857
+    },
+    "Earthroot": {
+      "id": 2449,
+      "iconFileID": 134187
+    },
+    "Elixir of Minor Fortitude": {
+      "id": 2458,
+      "iconFileID": 134822
+    },
+    "Mageroyal": {
+      "id": 785,
+      "iconFileID": 133436
+    },
+    "Briarthorn": {
+      "id": 2450,
+      "iconFileID": 134412
+    },
+    "Elixir of Wisdom": {
+      "id": 3383,
+      "iconFileID": 134717
+    },
+    "Firefin Snapper": {
+      "id": 6359,
+      "iconFileID": 134299
+    },
+    "Stranglekelp": {
+      "id": 3820,
+      "iconFileID": 134191
+    },
+    "Lesser Mana Potion": {
+      "id": 3385,
+      "vendor": 120,
+      "iconFileID": 134851
+    },
+    "Mana Potion": {
+      "id": 3827,
+      "iconFileID": 134852
+    },
+    "Minor Mana Potion": {
+      "id": 2455,
+      "iconFileID": 134850
+    },
+    "Liferoot": {
+      "id": 3357,
+      "iconFileID": 134413
+    },
+    "Nature Protection Potion": {
+      "id": 6052,
+      "iconFileID": 134717
+    },
+    "Recipe: Nature Protection Potion": {
+      "id": 6057,
+      "vendor": 2000,
+      "iconFileID": 134939
+    },
+    "Iron Bar": {
+      "id": 3575,
+      "iconFileID": 133232
+    },
+    "Black Vitriol": {
+      "id": 9262,
+      "iconFileID": 134133
+    },
+    "Purple Lotus": {
+      "id": 8831,
+      "iconFileID": 134198
+    },
+    "Firebloom": {
+      "id": 4625,
+      "iconFileID": 134200
+    },
+    "Philosopher's Stone": {
+      "id": 9149,
+      "iconFileID": 134333
+    },
+    "Recipe: Philosopher's Stone": {
+      "id": 9303,
+      "vendor": 8000,
+      "iconFileID": 134939
+    },
+    "Sharp Claw": {
+      "id": 5635,
+      "iconFileID": 134296
+    },
+    "Rage Potion": {
+      "id": 5631,
+      "iconFileID": 134804
+    },
+    "Recipe: Rage Potion": {
+      "id": 5640,
+      "vendor": 100,
+      "iconFileID": 134939
+    },
+    "Stonescale Eel": {
+      "id": 13422,
+      "iconFileID": 133897
+    },
+    "Superior Mana Potion": {
+      "id": 13443,
+      "iconFileID": 134854
+    },
+    "Recipe: Superior Mana Potion": {
+      "id": 13477,
+      "vendor": 12000,
+      "iconFileID": 134939
+    },
+    "Gold Bar": {
+      "id": 3577,
+      "iconFileID": 133217
+    },
+    "Recipe: Transmute: Iron to Gold": {
+      "id": 9304,
+      "vendor": 8000,
+      "iconFileID": 134939
+    },
+    "Mithril Bar": {
+      "id": 3860,
+      "iconFileID": 133220
+    },
+    "Truesilver Bar": {
+      "id": 6037,
+      "iconFileID": 133222
+    },
+    "Recipe: Transmute: Mithril to Truesilver": {
+      "id": 9305,
+      "vendor": 8000,
+      "iconFileID": 134939
+    },
+    "Black Pearl": {
+      "id": 7971,
+      "iconFileID": 134120
+    },
+    "Shadowgem": {
+      "id": 1210,
+      "iconFileID": 134074
+    },
+    "Solid Grinding Stone": {
+      "id": 7966,
+      "iconFileID": 135246
+    },
+    "Thick Leather": {
+      "id": 4304,
+      "iconFileID": 134257
+    },
+    "Big Black Mace": {
+      "id": 7945,
+      "iconFileID": 133490
+    },
+    "Thorium Bar": {
+      "id": 12359,
+      "iconFileID": 133221
+    },
+    "Blue Sapphire": {
+      "id": 12361,
+      "iconFileID": 134132
+    },
+    "Iron Buckle": {
+      "id": 7071,
+      "iconFileID": 133607
+    },
+    "Rugged Leather": {
+      "id": 8170,
+      "iconFileID": 134251
+    },
+    "Blessed Plate Belt": {
+      "id": 250592,
+      "iconFileID": 132500
+    },
+    "Blessed Plate Boots": {
+      "id": 250587,
+      "iconFileID": 132584
+    },
+    "Blessed Plate Bracers": {
+      "id": 250590,
+      "iconFileID": 132618
+    },
+    "Blessed Plate Chest": {
+      "id": 250594,
+      "iconFileID": 132738
+    },
+    "Blessed Plate Gauntlet": {
+      "id": 250588,
+      "iconFileID": 132963
+    },
+    "Blessed Plate Helm": {
+      "id": 250593,
+      "iconFileID": 133126
+    },
+    "Blessed Plate Leggings": {
+      "id": 250591,
+      "iconFileID": 134680
+    },
+    "Blessed Plate Pauldrons": {
+      "id": 250586,
+      "iconFileID": 135041
+    },
+    "Bronze Bar": {
+      "id": 2841,
+      "iconFileID": 133227
+    },
+    "Weak Flux": {
+      "id": 2880,
+      "vendor": 100,
+      "iconFileID": 133588
+    },
+    "Medium Leather": {
+      "id": 2319,
+      "iconFileID": 134254
+    },
+    "Strong Flux": {
+      "id": 3466,
+      "vendor": 2000,
+      "iconFileID": 133587
+    },
+    "Bronze Warhammer": {
+      "id": 7956,
+      "iconFileID": 133055
+    },
+    "Coarse Stone": {
+      "id": 2836,
+      "iconFileID": 135235
+    },
+    "Coarse Grinding Stone": {
+      "id": 3478,
+      "iconFileID": 135244
+    },
+    "Aquamarine": {
+      "id": 7909,
+      "iconFileID": 134088
+    },
+    "Lesser Moonstone": {
+      "id": 1705,
+      "iconFileID": 134087
+    },
+    "Moss Agate": {
+      "id": 1206,
+      "iconFileID": 134105
+    },
+    "Mageweave Cloth": {
+      "id": 4338,
+      "iconFileID": 132892
+    },
+    "Dazzling Mithril Rapier": {
+      "id": 7944,
+      "iconFileID": 135340
+    },
+    "Plans: Dazzling Mithril Rapier": {
+      "id": 7993,
+      "iconFileID": 134942
+    },
+    "Dense Stone": {
+      "id": 12365,
+      "iconFileID": 134461
+    },
+    "Dense Sharpening Stone": {
+      "id": 12404,
+      "iconFileID": 135252
+    },
+    "Steel Bar": {
+      "id": 3859,
+      "iconFileID": 133234
+    },
+    "Heavy Grinding Stone": {
+      "id": 3486,
+      "iconFileID": 135245
+    },
+    "Golden Scale Bracers": {
+      "id": 6040,
+      "iconFileID": 132609
+    },
+    "Green Dye": {
+      "id": 2605,
+      "vendor": 100,
+      "iconFileID": 134743
+    },
+    "Green Iron Bracers": {
+      "id": 3835,
+      "iconFileID": 132605
+    },
+    "Heavy Stone": {
+      "id": 2838,
+      "iconFileID": 135238
+    },
+    "Citrine": {
+      "id": 3864,
+      "iconFileID": 134117
+    },
+    "Heavy Leather": {
+      "id": 4234,
+      "iconFileID": 134256
+    },
+    "Heavy Mithril Axe": {
+      "id": 7941,
+      "iconFileID": 132405
+    },
+    "Heavy Mithril Boots": {
+      "id": 7933,
+      "iconFileID": 132582
+    },
+    "Imperial Plate Belt": {
+      "id": 12424,
+      "iconFileID": 132490
+    },
+    "Star Ruby": {
+      "id": 7910,
+      "iconFileID": 134129
+    },
+    "Imperial Plate Boots": {
+      "id": 12426,
+      "iconFileID": 132582
+    },
+    "Imperial Plate Bracers": {
+      "id": 12425,
+      "iconFileID": 132618
+    },
+    "Imperial Plate Leggings": {
+      "id": 12429,
+      "iconFileID": 134584
+    },
+    "Mithril Coif": {
+      "id": 7931,
+      "iconFileID": 133137
+    },
+    "Mithril Plate Pants": {
+      "id": 7920,
+      "iconFileID": 134584
+    },
+    "Mithril Spurs": {
+      "id": 7969,
+      "iconFileID": 132307
+    },
+    "Plans: Mithril Spurs": {
+      "id": 7989,
+      "iconFileID": 134942
+    },
+    "Jade": {
+      "id": 1529,
+      "iconFileID": 134134
+    },
+    "Officer's Gloves": {
+      "id": 250551,
+      "iconFileID": 132974
+    },
+    "Patterned Bronze Bracers": {
+      "id": 2868,
+      "iconFileID": 132606
+    },
+    "Heart of Fire": {
+      "id": 7077,
+      "iconFileID": 135819
+    },
+    "Radiant Boots": {
+      "id": 12419,
+      "iconFileID": 132584
+    },
+    "Plans: Radiant Boots": {
+      "id": 12697,
+      "iconFileID": 134942
+    },
+    "Radiant Leggings": {
+      "id": 12420,
+      "iconFileID": 134583
+    },
+    "Plans: Radiant Leggings": {
+      "id": 12713,
+      "iconFileID": 134942
+    },
+    "Rough Bronze Leggings": {
+      "id": 2865,
+      "iconFileID": 134583
+    },
+    "Rough Stone": {
+      "id": 2835,
+      "iconFileID": 135232
+    },
+    "Rough Grinding Stone": {
+      "id": 3470,
+      "iconFileID": 135243
+    },
+    "Rough Sharpening Stone": {
+      "id": 2862,
+      "iconFileID": 135248
+    },
+    "Core of Earth": {
+      "id": 7075,
+      "iconFileID": 135231
+    },
+    "Runed Mithril Hammer": {
+      "id": 7946,
+      "iconFileID": 133054
+    },
+    "Plans: Runed Mithril Hammer": {
+      "id": 8028,
+      "iconFileID": 134939
+    },
+    "Silver Bar": {
+      "id": 2842,
+      "iconFileID": 133215
+    },
+    "Silvered Bronze Boots": {
+      "id": 3482,
+      "iconFileID": 132535
+    },
+    "Silvered Bronze Gauntlets": {
+      "id": 3483,
+      "iconFileID": 132939
+    },
+    "Solid Stone": {
+      "id": 7912,
+      "iconFileID": 135236
+    },
+    "Solid Sharpening Stone": {
+      "id": 7964,
+      "iconFileID": 135251
+    },
+    "Red Power Crystal": {
+      "id": 11186,
+      "iconFileID": 134130
+    },
+    "Thorium Belt": {
+      "id": 12406,
+      "iconFileID": 132519
+    },
+    "Plans: Thorium Belt": {
+      "id": 12683,
+      "iconFileID": 134942
+    },
+    "Blue Power Crystal": {
+      "id": 11184,
+      "iconFileID": 134133
+    },
+    "Thorium Bracers": {
+      "id": 12408,
+      "iconFileID": 132612
+    },
+    "Plans: Thorium Bracers": {
+      "id": 12684,
+      "iconFileID": 134942
+    },
+    "Thorium Leggings": {
+      "id": 12414,
+      "iconFileID": 134584
+    },
+    "Plans: Thorium Leggings": {
+      "id": 12704,
+      "iconFileID": 134942
+    },
+    "Lesser Magic Essence": {
+      "id": 10938,
+      "vendor": 800,
+      "iconFileID": 132867
+    },
+    "Formula: Enchant 2H Weapon - Lesser Intellect": {
+      "id": 6349,
+      "vendor": 500,
+      "iconFileID": 134327
+    },
+    "Soul Dust": {
+      "id": 11083,
+      "iconFileID": 132857
+    },
+    "Strange Dust": {
+      "id": 10940,
+      "vendor": 800,
+      "iconFileID": 132858
+    },
+    "Dream Dust": {
+      "id": 11176,
+      "iconFileID": 132855
+    },
+    "Lesser Nether Essence": {
+      "id": 11174,
+      "iconFileID": 132871
+    },
+    "Mote of Magic": {
+      "id": 247786,
+      "vendor": 10,
+      "iconFileID": 132841
+    },
+    "Vision Dust": {
+      "id": 11137,
+      "iconFileID": 132859
+    },
+    "Illusion Dust": {
+      "id": 16204,
+      "iconFileID": 132856
+    },
+    "Formula: Enchant Shield - Greater Stamina": {
+      "id": 16217,
+      "vendor": 12000,
+      "iconFileID": 134327
+    },
+    "Simple Wood": {
+      "id": 4470,
+      "vendor": 38,
+      "iconFileID": 135435
+    },
+    "Greater Magic Wand": {
+      "id": 11288,
+      "iconFileID": 135144
+    },
+    "Lesser Mana Oil": {
+      "id": 20747,
+      "iconFileID": 134879
+    },
+    "Formula: Lesser Mana Oil": {
+      "id": 20754,
+      "vendor": 10000,
+      "iconFileID": 134327
+    },
+    "Stranglethorn Seed": {
+      "id": 17035,
+      "vendor": 400,
+      "iconFileID": 133944
+    },
+    "Lesser Wizard Oil": {
+      "id": 20746,
+      "iconFileID": 134725
+    },
+    "Formula: Lesser Wizard Oil": {
+      "id": 20753,
+      "vendor": 4000,
+      "iconFileID": 134327
+    },
+    "Maple Seed": {
+      "id": 17034,
+      "vendor": 200,
+      "iconFileID": 133944
+    },
+    "Minor Mana Oil": {
+      "id": 20745,
+      "iconFileID": 134878
+    },
+    "Formula: Minor Mana Oil": {
+      "id": 20752,
+      "vendor": 3000,
+      "iconFileID": 134327
+    },
+    "Arcanite Rod": {
+      "id": 16206,
+      "iconFileID": 135156
+    },
+    "Golden Pearl": {
+      "id": 13926,
+      "iconFileID": 134123
+    },
+    "Greater Eternal Essence": {
+      "id": 16203,
+      "iconFileID": 132864
+    },
+    "Small Brilliant Shard": {
+      "id": 14343,
+      "iconFileID": 132874
+    },
+    "Large Brilliant Shard": {
+      "id": 14344,
+      "iconFileID": 132873
+    },
+    "Runed Arcanite Rod": {
+      "id": 16207,
+      "iconFileID": 135471
+    },
+    "Formula: Runed Arcanite Rod": {
+      "id": 16243,
+      "vendor": 22000,
+      "iconFileID": 134327
+    },
+    "Copper Rod": {
+      "id": 6217,
+      "vendor": 124,
+      "iconFileID": 133942
+    },
+    "Runed Copper Rod": {
+      "id": 6218,
+      "iconFileID": 135225
+    },
+    "Golden Rod": {
+      "id": 11128,
+      "iconFileID": 135147
+    },
+    "Iridescent Pearl": {
+      "id": 5500,
+      "iconFileID": 134121
+    },
+    "Greater Astral Essence": {
+      "id": 11082,
+      "iconFileID": 132862
+    },
+    "Runed Golden Rod": {
+      "id": 11130,
+      "iconFileID": 135147
+    },
+    "Silver Rod": {
+      "id": 6338,
+      "iconFileID": 135138
+    },
+    "Runed Silver Rod": {
+      "id": 6339,
+      "iconFileID": 135138
+    },
+    "Truesilver Rod": {
+      "id": 11144,
+      "iconFileID": 135148
+    },
+    "Greater Mystic Essence": {
+      "id": 11135,
+      "iconFileID": 132868
+    },
+    "Runed Truesilver Rod": {
+      "id": 11145,
+      "iconFileID": 135148
+    },
+    "Wizard Oil": {
+      "id": 20750,
+      "iconFileID": 134726
+    },
+    "Formula: Wizard Oil": {
+      "id": 20755,
+      "vendor": 20000,
+      "iconFileID": 134327
+    },
+    "Copper Bar": {
+      "id": 2840,
+      "iconFileID": 133216
+    },
+    "Arclight Spanner": {
+      "id": 6219,
+      "vendor": 721,
+      "iconFileID": 134520
+    },
+    "Wool Cloth": {
+      "id": 2592,
+      "iconFileID": 132911
+    },
+    "Bronze Framework": {
+      "id": 4382,
+      "iconFileID": 133006
+    },
+    "Bronze Tube": {
+      "id": 4371,
+      "vendor": 800,
+      "iconFileID": 133024
+    },
+    "Coarse Blasting Powder": {
+      "id": 4364,
+      "iconFileID": 133849
+    },
+    "Linen Cloth": {
+      "id": 2589,
+      "iconFileID": 132889
+    },
+    "Coarse Dynamite": {
+      "id": 4365,
+      "iconFileID": 133714
+    },
+    "Dense Blasting Powder": {
+      "id": 15992,
+      "iconFileID": 133587
+    },
+    "Whirring Bronze Gizmo": {
+      "id": 4375,
+      "iconFileID": 132996
+    },
+    "Heavy Blasting Powder": {
+      "id": 4377,
+      "iconFileID": 133853
+    },
+    "Explosive Sheep": {
+      "id": 4384,
+      "iconFileID": 136071
+    },
+    "Light Leather": {
+      "id": 2318,
+      "iconFileID": 134252
+    },
+    "Tigerseye": {
+      "id": 818,
+      "iconFileID": 134118
+    },
+    "Flying Tiger Goggles": {
+      "id": 4368,
+      "iconFileID": 133149
+    },
+    "Gyromatic Micro-Adjustor": {
+      "id": 10498,
+      "iconFileID": 134429
+    },
+    "Handful of Copper Bolts": {
+      "id": 4359,
+      "iconFileID": 134068
+    },
+    "Mithril Casing": {
+      "id": 10561,
+      "iconFileID": 133021
+    },
+    "Unstable Trigger": {
+      "id": 10560,
+      "iconFileID": 132488
+    },
+    "Solid Blasting Powder": {
+      "id": 10505,
+      "iconFileID": 134380
+    },
+    "Hi-Explosive Bomb": {
+      "id": 10562,
+      "iconFileID": 133715
+    },
+    "Silk Cloth": {
+      "id": 4306,
+      "iconFileID": 132905
+    },
+    "Iron Grenade": {
+      "id": 4390,
+      "iconFileID": 133716
+    },
+    "Refreshing Spring Water": {
+      "id": 159,
+      "vendor": 5,
+      "iconFileID": 132794
+    },
+    "Mithril Tube": {
+      "id": 10559,
+      "iconFileID": 134535
+    },
+    "Rough Blasting Powder": {
+      "id": 4357,
+      "iconFileID": 133848
+    },
+    "Rough Copper Bomb": {
+      "id": 4360,
+      "iconFileID": 133717
+    },
+    "Silver Contact": {
+      "id": 4404,
+      "iconFileID": 133218
+    },
+    "Standard Scope": {
+      "id": 4406,
+      "iconFileID": 134441
+    },
+    "Thorium Widget": {
+      "id": 15994,
+      "iconFileID": 132998
+    },
+    "Runecloth": {
+      "id": 14047,
+      "iconFileID": 132903
+    },
+    "Thorium Grenade": {
+      "id": 15993,
+      "iconFileID": 133716
+    },
+    "Schematic: Thorium Grenade": {
+      "id": 16041,
+      "vendor": 12000,
+      "iconFileID": 134939
+    },
+    "Thorium Shells": {
+      "id": 15997,
+      "iconFileID": 132385
+    },
+    "Schematic: Thorium Shells": {
+      "id": 16051,
+      "iconFileID": 134942
+    },
+    "Thorium Tube": {
+      "id": 16000,
+      "iconFileID": 133027
+    },
+    "Schematic: Thorium Tube": {
+      "id": 16047,
+      "vendor": 16000,
+      "iconFileID": 134939
+    },
+    "Schematic: Thorium Widget": {
+      "id": 16042,
+      "vendor": 12000,
+      "iconFileID": 134939
+    },
+    "Fine Thread": {
+      "id": 2321,
+      "vendor": 100,
+      "iconFileID": 132912
+    },
+    "Barbaric Harness": {
+      "id": 5739,
+      "iconFileID": 132719
+    },
+    "Barbaric Leggings": {
+      "id": 5963,
+      "iconFileID": 134592
+    },
+    "Pattern: Barbaric Leggings": {
+      "id": 5973,
+      "vendor": 650,
+      "iconFileID": 134939
+    },
+    "Cured Heavy Hide": {
+      "id": 4236,
+      "iconFileID": 134367
+    },
+    "Barbaric Shoulders": {
+      "id": 5964,
+      "iconFileID": 135039
+    },
+    "Heavy Silken Thread": {
+      "id": 8343,
+      "vendor": 2000,
+      "iconFileID": 132906
+    },
+    "Rune Thread": {
+      "id": 14341,
+      "vendor": 5000,
+      "iconFileID": 136120
+    },
+    "Blue Dye": {
+      "id": 6260,
+      "vendor": 50,
+      "iconFileID": 134776
+    },
+    "Blue Suede Bracers": {
+      "id": 252559,
+      "iconFileID": 236958
+    },
+    "Pattern: Blue Suede Bracers": {
+      "id": 252888,
+      "iconFileID": 134942
+    },
+    "Blue Suede Hat": {
+      "id": 252482,
+      "iconFileID": 5221395
+    },
+    "Pattern: Blue Suede Hat": {
+      "id": 252890,
+      "iconFileID": 134942
+    },
+    "Blue Suede Shoes": {
+      "id": 252467,
+      "iconFileID": 360286
+    },
+    "Pattern: Blue Suede Shoes": {
+      "id": 252859,
+      "iconFileID": 134942
+    },
+    "Blue Suede Shoulders": {
+      "id": 252554,
+      "iconFileID": 135056
+    },
+    "Pattern: Blue Suede Shoulders": {
+      "id": 252881,
+      "iconFileID": 134942
+    },
+    "Heavy Hide": {
+      "id": 4235,
+      "iconFileID": 134370
+    },
+    "Salt": {
+      "id": 4289,
+      "vendor": 50,
+      "iconFileID": 133849
+    },
+    "Light Hide": {
+      "id": 783,
+      "iconFileID": 134369
+    },
+    "Cured Light Hide": {
+      "id": 4231,
+      "iconFileID": 134366
+    },
+    "Medium Hide": {
+      "id": 4232,
+      "iconFileID": 134364
+    },
+    "Cured Medium Hide": {
+      "id": 4233,
+      "iconFileID": 134354
+    },
+    "Fine Leather Belt": {
+      "id": 4246,
+      "iconFileID": 132493
+    },
+    "Gray Dye": {
+      "id": 4340,
+      "vendor": 350,
+      "iconFileID": 132797
+    },
+    "Dark Leather Belt": {
+      "id": 4249,
+      "iconFileID": 132492
+    },
+    "Dark Leather Pants": {
+      "id": 5961,
+      "iconFileID": 134589
+    },
+    "Coarse Thread": {
+      "id": 2320,
+      "vendor": 10,
+      "iconFileID": 132891
+    },
+    "Embossed Leather Gloves": {
+      "id": 4239,
+      "iconFileID": 132939
+    },
+    "Embossed Leather Pants": {
+      "id": 4242,
+      "iconFileID": 134582
+    },
+    "Silken Thread": {
+      "id": 4291,
+      "vendor": 500,
+      "iconFileID": 132906
+    },
+    "Guardian Gloves": {
+      "id": 5966,
+      "iconFileID": 132939
+    },
+    "Hillman's Leather Gloves": {
+      "id": 4247,
+      "iconFileID": 132939
+    },
+    "Light Armor Kit": {
+      "id": 2304,
+      "iconFileID": 133611
+    },
+    "Ruined Leather Scraps": {
+      "id": 2934,
+      "iconFileID": 134360
+    },
+    "Nightscape Headband": {
+      "id": 8176,
+      "iconFileID": 132513
+    },
+    "Nightscape Pants": {
+      "id": 8193,
+      "iconFileID": 134591
+    },
+    "Runic Leather Headband": {
+      "id": 15094,
+      "iconFileID": 133681
+    },
+    "Pattern: Runic Leather Headband": {
+      "id": 15756,
+      "vendor": 22000,
+      "iconFileID": 134939
+    },
+    "Thick Armor Kit": {
+      "id": 8173,
+      "iconFileID": 133602
+    },
+    "Orange Dye": {
+      "id": 6261,
+      "vendor": 1000,
+      "iconFileID": 134815
+    },
+    "Tooled Leather Boots": {
+      "id": 252545,
+      "iconFileID": 132549
+    },
+    "Pattern: Tooled Leather Boots": {
+      "id": 252865,
+      "iconFileID": 134942
+    },
+    "Tooled Leather Bracers": {
+      "id": 252557,
+      "iconFileID": 236963
+    },
+    "Pattern: Tooled Leather Bracers": {
+      "id": 252885,
+      "iconFileID": 134942
+    },
+    "Black Dye": {
+      "id": 2325,
+      "vendor": 1000,
+      "iconFileID": 134843
+    },
+    "Wicked Leather Belt": {
+      "id": 15088,
+      "iconFileID": 132492
+    },
+    "Pattern: Wicked Leather Belt": {
+      "id": 15768,
+      "iconFileID": 134942
+    },
+    "Wicked Leather Gauntlets": {
+      "id": 15083,
+      "iconFileID": 132965
+    },
+    "Pattern: Wicked Leather Gauntlets": {
+      "id": 15725,
+      "vendor": 12000,
+      "iconFileID": 134939
+    },
+    "Wicked Leather Headband": {
+      "id": 15086,
+      "iconFileID": 133683
+    },
+    "Pattern: Wicked Leather Headband": {
+      "id": 15744,
+      "iconFileID": 134942
+    },
+    "Bolt of Silk Cloth": {
+      "id": 4305,
+      "iconFileID": 132907
+    },
+    "Azure Silk Hood": {
+      "id": 7048,
+      "iconFileID": 133131
+    },
+    "Bolt of Mageweave": {
+      "id": 4339,
+      "iconFileID": 132894
+    },
+    "Black Mageweave Leggings": {
+      "id": 9999,
+      "iconFileID": 134589
+    },
+    "Black Mageweave Shoulders": {
+      "id": 10027,
+      "iconFileID": 135056
+    },
+    "Bolt of Linen Cloth": {
+      "id": 2996,
+      "iconFileID": 132890
+    },
+    "Bolt of Runecloth": {
+      "id": 14048,
+      "iconFileID": 132904
+    },
+    "Bolt of Woolen Cloth": {
+      "id": 2997,
+      "iconFileID": 132913
+    },
+    "Brightcloth Cloak": {
+      "id": 14103,
+      "iconFileID": 133763
+    },
+    "Pattern: Brightcloth Cloak": {
+      "id": 14484,
+      "iconFileID": 134942
+    },
+    "Red Dye": {
+      "id": 2604,
+      "vendor": 50,
+      "iconFileID": 134732
+    },
+    "Crimson Silk Pantaloons": {
+      "id": 7062,
+      "iconFileID": 134586
+    },
+    "Crimson Silk Vest": {
+      "id": 7058,
+      "iconFileID": 135008
+    },
+    "Double-Stitched Woolen Shoulders": {
+      "id": 4314,
+      "iconFileID": 135037
+    },
+    "Linen Belt": {
+      "id": 7026,
+      "iconFileID": 132494
+    },
+    "Red Mageweave Bag": {
+      "id": 10051,
+      "iconFileID": 133643
+    },
+    "Runecloth Belt": {
+      "id": 13856,
+      "iconFileID": 132504
+    },
+    "Ironweb Spider Silk": {
+      "id": 14227,
+      "iconFileID": 136113
+    },
+    "Runecloth Cuffs": {
+      "id": 254123,
+      "iconFileID": 132612
+    },
+    "Pattern: Runecloth Cuffs": {
+      "id": 254124,
+      "vendor": 100000,
+      "iconFileID": 134939
+    },
+    "Runecloth Gloves": {
+      "id": 13863,
+      "iconFileID": 132959
+    },
+    "Pattern: Runecloth Gloves": {
+      "id": 14481,
+      "vendor": 16000,
+      "iconFileID": 134939
+    },
+    "Runecloth Shoulders": {
+      "id": 13867,
+      "iconFileID": 135052
+    },
+    "Pattern: Runecloth Shoulders": {
+      "id": 14504,
+      "iconFileID": 134942
+    },
+    "Small Silk Pack": {
+      "id": 4245,
+      "iconFileID": 133628
+    },
+    "Essence of Water": {
+      "id": 7080,
+      "iconFileID": 136007
+    },
+    "Swarmtender's Cord": {
+      "id": 275608,
+      "iconFileID": 132492
+    },
+    "Pattern: Swarmtender's Cord": {
+      "id": 275584,
+      "vendor": 75000,
+      "iconFileID": 134940
+    },
+    "Swarmtender's Footpads": {
+      "id": 275609,
+      "iconFileID": 132558
+    },
+    "Pattern: Swarmtender's Footpads": {
+      "id": 275585,
+      "vendor": 75000,
+      "iconFileID": 134940
+    },
+    "Swarmtender's Gloves": {
+      "id": 275607,
+      "iconFileID": 132951
+    },
+    "Pattern: Swarmtender's Gloves": {
+      "id": 275583,
+      "vendor": 75000,
+      "iconFileID": 134940
+    },
+    "Essence of Air": {
+      "id": 7082,
+      "iconFileID": 136022
+    },
+    "Venomspew Cord": {
+      "id": 275605,
+      "iconFileID": 132514
+    },
+    "Pattern: Venomspew Cord": {
+      "id": 275581,
+      "vendor": 75000,
+      "iconFileID": 134940
+    },
+    "Venomspew Footpads": {
+      "id": 275606,
+      "iconFileID": 132561
+    },
+    "Pattern: Venomspew Footpads": {
+      "id": 275582,
+      "vendor": 75000,
+      "iconFileID": 134940
+    },
+    "Venomspew Gloves": {
+      "id": 275604,
+      "iconFileID": 132952
+    },
+    "Pattern: Venomspew Gloves": {
+      "id": 275580,
+      "vendor": 75000,
+      "iconFileID": 134940
+    },
+    "Wizardweave Turban": {
+      "id": 14130,
+      "iconFileID": 133165
+    },
+    "Pattern: Wizardweave Turban": {
+      "id": 14505,
+      "iconFileID": 134942
+    },
+    "Woolen Cape": {
+      "id": 2584,
+      "iconFileID": 133762
+    },
+    "Raw Brilliant Smallfish": {
+      "id": 6291,
+      "iconFileID": 133894
+    },
+    "Brilliant Smallfish": {
+      "id": 6290,
+      "iconFileID": 133893
+    },
+    "Recipe: Brilliant Smallfish": {
+      "id": 6325,
+      "vendor": 40,
+      "iconFileID": 134939
+    },
+    "Raw Bristle Whisker Catfish": {
+      "id": 6308,
+      "iconFileID": 133916
+    },
+    "Bristle Whisker Catfish": {
+      "id": 4593,
+      "iconFileID": 133916
+    },
+    "Recipe: Bristle Whisker Catfish": {
+      "id": 6330,
+      "vendor": 1200,
+      "iconFileID": 134939
+    },
+    "Raw Redgill": {
+      "id": 13758,
+      "iconFileID": 133892
+    },
+    "Filet of Redgill": {
+      "id": 13930,
+      "iconFileID": 133892
+    },
+    "Recipe: Filet of Redgill": {
+      "id": 13941,
+      "vendor": 16000,
+      "iconFileID": 134939
+    },
+    "Tangy Clam Meat": {
+      "id": 5504,
+      "iconFileID": 134007
+    },
+    "Hot Spices": {
+      "id": 2692,
+      "vendor": 40,
+      "iconFileID": 1387643
+    },
+    "Goblin Deviled Clams": {
+      "id": 5527,
+      "iconFileID": 134431
+    },
+    "Raw Longjaw Mud Snapper": {
+      "id": 6289,
+      "iconFileID": 133918
+    },
+    "Longjaw Mud Snapper": {
+      "id": 4592,
+      "iconFileID": 133918
+    },
+    "Recipe: Longjaw Mud Snapper": {
+      "id": 6328,
+      "vendor": 400,
+      "iconFileID": 134939
+    },
+    "Raw Mithril Head Trout": {
+      "id": 8365,
+      "iconFileID": 133888
+    },
+    "Mithril Head Trout": {
+      "id": 8364,
+      "iconFileID": 133888
+    },
+    "Recipe: Mithril Head Trout": {
+      "id": 17062,
+      "vendor": 2200,
+      "iconFileID": 134939
+    },
+    "Raw Nightfin Snapper": {
+      "id": 13759,
+      "iconFileID": 133909
+    },
+    "Nightfin Soup": {
+      "id": 13931,
+      "iconFileID": 132804
+    },
+    "Recipe: Nightfin Soup": {
+      "id": 13945,
+      "vendor": 20000,
+      "iconFileID": 134939
+    },
+    "Raw Rainbow Fin Albacore": {
+      "id": 6361,
+      "iconFileID": 133911
+    },
+    "Rainbow Fin Albacore": {
+      "id": 5095,
+      "iconFileID": 133913
+    },
+    "Recipe: Rainbow Fin Albacore": {
+      "id": 6368,
+      "vendor": 400,
+      "iconFileID": 134939
+    },
+    "Raptor Flesh": {
+      "id": 12184,
+      "iconFileID": 134025
+    },
+    "Roast Raptor": {
+      "id": 12210,
+      "iconFileID": 134006
+    },
+    "Recipe: Roast Raptor": {
+      "id": 12228,
+      "vendor": 5000,
+      "iconFileID": 134939
+    },
+    "Raw Slitherskin Mackerel": {
+      "id": 6303,
+      "iconFileID": 133910
+    },
+    "Slitherskin Mackerel": {
+      "id": 787,
+      "iconFileID": 133910
+    },
+    "Recipe: Slitherskin Mackerel": {
+      "id": 6326,
+      "vendor": 40,
+      "iconFileID": 134939
+    },
+    "Raw Spotted Yellowtail": {
+      "id": 4603,
+      "iconFileID": 133887
+    },
+    "Spotted Yellowtail": {
+      "id": 6887,
+      "iconFileID": 133887
+    },
+    "Recipe: Spotted Yellowtail": {
+      "id": 13939,
+      "vendor": 16000,
+      "iconFileID": 134939
+    },
+    "Bruiseweed": {
+      "id": 2453,
+      "iconFileID": 134181
+    },
+    "Healing Potion": {
+      "id": 929,
+      "vendor": 300,
+      "iconFileID": 134831
+    },
+    "Heavy Linen Bandage": {
+      "id": 2581,
+      "iconFileID": 133688
+    },
+    "Heavy Mageweave Bandage": {
+      "id": 8545,
+      "iconFileID": 133690
+    },
+    "Heavy Runecloth Bandage": {
+      "id": 14530,
+      "iconFileID": 133682
+    },
+    "Heavy Silk Bandage": {
+      "id": 6451,
+      "iconFileID": 133672
+    },
+    "Manual: Heavy Silk Bandage": {
+      "id": 16112,
+      "vendor": 2200,
+      "iconFileID": 133735
+    },
+    "Heavy Wool Bandage": {
+      "id": 3531,
+      "iconFileID": 133687
+    },
+    "Linen Bandage": {
+      "id": 1251,
+      "iconFileID": 133685
+    },
+    "Mageweave Bandage": {
+      "id": 8544,
+      "iconFileID": 133689
+    },
+    "Manual: Mageweave Bandage": {
+      "id": 16113,
+      "vendor": 5000,
+      "iconFileID": 133735
+    },
+    "Soothing Spices": {
+      "id": 3713,
+      "vendor": 160,
+      "iconFileID": 646176
+    },
+    "Golden Sansam": {
+      "id": 13464,
+      "iconFileID": 134221
+    },
+    "Major Healing Potion": {
+      "id": 13446,
+      "iconFileID": 134834
+    },
+    "Manual: Major Healing Potion": {
+      "id": 255729,
+      "vendor": 80000,
+      "iconFileID": 133735
+    },
+    "Mild Spices": {
+      "id": 2678,
+      "vendor": 2,
+      "iconFileID": 134059
+    },
+    "Minor Healing Potion": {
+      "id": 118,
+      "iconFileID": 134829
+    },
+    "Runecloth Bandage": {
+      "id": 14529,
+      "iconFileID": 133681
+    },
+    "Silk Bandage": {
+      "id": 6450,
+      "iconFileID": 133671
+    },
+    "Spider Ichor": {
+      "id": 3174,
+      "iconFileID": 134437
+    },
+    "Bottle of Dalaran Noir": {
+      "id": 2723,
+      "vendor": 50,
+      "iconFileID": 132797
+    },
+    "Simple Poultice": {
+      "id": 255716,
+      "iconFileID": 4554333
+    },
+    "Wool Bandage": {
+      "id": 3530,
+      "iconFileID": 133684
+    },
+    "Blacksmith Hammer": {
+      "id": 5956,
+      "vendor": 18,
+      "iconFileID": 133057
+    },
+    "Expert Cookbook": {
+      "id": 16072,
+      "vendor": 10000,
+      "iconFileID": 133740
+    },
+    "Alterac Swiss": {
+      "id": 8932,
+      "vendor": 800,
+      "iconFileID": 133993
+    },
+    "Giant Egg": {
+      "id": 12207,
+      "iconFileID": 132834
+    },
+    "Zesty Clam Meat": {
+      "id": 7974,
+      "iconFileID": 134007
+    },
+    "Expert First Aid - Under Wraps": {
+      "id": 16084,
+      "vendor": 10000,
+      "iconFileID": 133740
+    },
+    "Plans: Blessed Plate Belt": {
+      "id": 251444,
+      "iconFileID": 134939
+    },
+    "Plans: Blessed Plate Boots": {
+      "id": 251439,
+      "iconFileID": 134939
+    },
+    "Plans: Blessed Plate Bracers": {
+      "id": 251442,
+      "iconFileID": 134939
+    },
+    "Plans: Blessed Plate Chest": {
+      "id": 251446,
+      "iconFileID": 134939
+    },
+    "Plans: Blessed Plate Gauntlet": {
+      "id": 251440,
+      "iconFileID": 134939
+    },
+    "Plans: Blessed Plate Helm": {
+      "id": 251445,
+      "iconFileID": 134939
+    },
+    "Plans: Blessed Plate Leggings": {
+      "id": 251443,
+      "iconFileID": 134939
+    },
+    "Plans: Blessed Plate Pauldrons": {
+      "id": 251438,
+      "iconFileID": 134939
+    },
+    "Plans: Imperial Plate Belt": {
+      "id": 12688,
+      "iconFileID": 134939
+    },
+    "Plans: Imperial Plate Boots": {
+      "id": 12700,
+      "iconFileID": 134939
+    },
+    "Plans: Imperial Plate Bracers": {
+      "id": 12690,
+      "iconFileID": 134939
+    },
+    "Plans: Imperial Plate Leggings": {
+      "id": 12715,
+      "iconFileID": 134939
+    },
+    "Plans: Officer's Gloves": {
+      "id": 251403,
+      "iconFileID": 134939
+    },
+    "Pattern: Forceful Heavy Armor Kit": {
+      "id": 252812,
+      "vendor": 2000,
+      "iconFileID": 134942
+    },
+    "Forceful Heavy Armor Kit": {
+      "id": 252453,
+      "iconFileID": 133610
+    },
+    "Heavy Armor Kit": {
+      "id": 4265,
+      "iconFileID": 133610
+    },
+    "Elixir of Giant Growth": {
+      "id": 6662,
+      "iconFileID": 134721
+    },
+    "Pattern: Mystic Heavy Armor Kit": {
+      "id": 252811,
+      "vendor": 2000,
+      "iconFileID": 134942
+    },
+    "Mystic Heavy Armor Kit": {
+      "id": 252452,
+      "iconFileID": 133610
+    }
+  }
+}

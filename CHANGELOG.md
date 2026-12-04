@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.9
+
+- **Pick cheapest for me** is on by default. The planner compares the remaining purchase cost of eligible guide paths using your bags and available prices. Uncheck it beside **Recipe** to see alternatives and restore your saved choices.
+- Continuous crafts now share one estimate across guide decisions. On the Blacksmithing path to Thorium Leggings, Imperial Plate Bracers appear once in automatic mode, and the craft count, material cost, and shopping list use the same remaining batch.
+- Recipe rows show remaining crafts and material costs alongside instructions for learning each recipe. Named trainers and vendors have map pins. Craft estimates now account for Working Overtime, changing skill-up odds, and each recipe's cast time.
+- Auction pricing can use supported auction addons or the planner's own **Scan AH**. With Auctionator installed, **Shop in Auctionator** searches for the exact quantities you still need.
+
 ## 0.4.8
 
 - Added **Potion route** to the First Aid footer. It uses potions and poultices at skill 1–75, 90–150, and 275–300, with bandages between those ranges.

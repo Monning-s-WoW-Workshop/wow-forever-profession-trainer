@@ -150,3 +150,172 @@ addon.recipeIcons = {
   ["Wizardweave Turban"] = "inv_helmet_63",
   ["Woolen Cape"] = "inv_misc_cape_10",
 }
+
+local function texture(value)
+  local id = tonumber(value)
+  if id then return id > 0 and id ~= 134400 and id or nil end
+  if type(value) ~= "string" or value == "" or value:lower():find("inv_misc_questionmark", 1, true) then return end
+  if value:find("[/\\]") then return value end
+  return "Interface\\Icons\\" .. value
+end
+
+local itemIcons, spellIcons = {}, {}
+local itemRequests, spellRequests = {}, {}
+
+local function itemTexture(id)
+  local icon = C_Item and C_Item.GetItemIconByID and texture(C_Item.GetItemIconByID(id))
+  if not icon and C_Item and C_Item.GetItemInfoInstant then
+    icon = texture(select(5, C_Item.GetItemInfoInstant(id)))
+  end
+  return icon
+end
+
+local function spellTexture(id)
+  local info = C_TradeSkillUI and C_TradeSkillUI.GetRecipeInfo and C_TradeSkillUI.GetRecipeInfo(id)
+  return texture(info and info.icon) or (C_Spell and C_Spell.GetSpellTexture and texture(C_Spell.GetSpellTexture(id)))
+end
+
+local function resolveID(id, cache, requests, fetch, request, fallback)
+  if type(id) ~= "number" or id <= 0 then return end
+  if cache[id] then return cache[id] end
+  local icon = fetch(id)
+  if icon then
+    cache[id] = icon
+  elseif not requests[id] then
+    requests[id] = true
+    if request then request(id) end
+  end
+  return icon or (fallback and texture(fallback[id]))
+end
+
+function addon.ResolveIcon(itemID, spellID, name, profession)
+  -- Many crafting spells share a profession icon. The output item identifies the
+  -- art seen on the crafted item itself, even before the spell data is available.
+  return resolveID(itemID, itemIcons, itemRequests, itemTexture, C_Item and C_Item.RequestLoadItemDataByID, addon.itemIconTextures)
+    or resolveID(spellID, spellIcons, spellRequests, spellTexture, C_Spell and C_Spell.RequestLoadSpellData, addon.recipeIconTextures)
+    or texture(addon.recipeIcons[name]) or texture(addon.professionIcons and addon.professionIcons[profession])
+    or "Interface\\Icons\\INV_Misc_Book_09"
+end
+
+-- Path captions and spell-only recipe art use the same client data request.
+function addon.RequestRecipeSpellData(id)
+  if not spellRequests[id] and C_Spell and C_Spell.RequestLoadSpellData then
+    spellRequests[id] = true
+    C_Spell.RequestLoadSpellData(id)
+  end
+end
+
+function addon.IconDataReady(isSpell, id, success)
+  local requests = isSpell and spellRequests or itemRequests
+  if not requests[id] then return false end
+  if success == false then
+    -- A later player action may retry. Do not redraw from a failed request.
+    requests[id] = nil
+    return false
+  end
+  local cache = isSpell and spellIcons or itemIcons
+  local fetch = isSpell and spellTexture or itemTexture
+  local icon = fetch(id)
+  requests[id] = nil
+  if not icon then return false end
+  cache[id] = icon
+  return true
+end
+
+-- Hit regions are motion-only. The row or path button under the region still
+-- owns its click and the profession scroll frame still owns the mouse wheel.
+local hoveredTarget, waitingForData
+local function dismissTarget(target)
+  if hoveredTarget == target then hoveredTarget, waitingForData = nil, nil end
+  if GameTooltip:IsOwned(target) then GameTooltip:Hide() end
+end
+
+local function showTarget(target, request)
+  local item, spell = target.itemID, target.spellID
+  if not item and not spell then return end
+  hoveredTarget, waitingForData = target, nil
+  GameTooltip:SetOwner(target, "ANCHOR_RIGHT")
+  if item and GameTooltip.SetItemByID then
+    GameTooltip:SetItemByID(item)
+  elseif spell and GameTooltip.SetSpellByID then
+    GameTooltip:SetSpellByID(spell)
+  else
+    GameTooltip:SetHyperlink(item and ("item:" .. item) or ("spell:" .. spell))
+  end
+  GameTooltip:Show()
+  if not request or hoveredTarget ~= target then return end
+  if item and C_Item and C_Item.RequestLoadItemDataByID and C_Item.IsItemDataCachedByID
+      and not C_Item.IsItemDataCachedByID(item) then
+    waitingForData = true
+    C_Item.RequestLoadItemDataByID(item)
+  elseif spell and C_Spell and C_Spell.GetSpellInfo and not C_Spell.GetSpellInfo(spell) then
+    waitingForData = true
+    addon.RequestRecipeSpellData(spell)
+  end
+end
+
+function addon.RefreshHoveredRecipe(isSpell, id, success)
+  local target = hoveredTarget
+  if not waitingForData or not target or not GameTooltip:IsOwned(target) then return end
+  if (isSpell and target.spellID == id) or (not isSpell and target.itemID == id) then
+    -- Pricing hooks can deliver another load event while drawing the tooltip.
+    waitingForData = nil
+    if success ~= false then showTarget(target, false) end
+  end
+end
+
+function addon.BindTooltipTarget(row, key, region, itemID, spellID, text)
+  local target = row[key]
+  if not itemID and not spellID then
+    if target then
+      dismissTarget(target)
+      target.itemID, target.spellID = nil, nil
+      target:Hide()
+    end
+    return
+  end
+  if not target then
+    target = CreateFrame("Frame", nil, row)
+    target:SetMouseMotionEnabled(true)
+    target:SetMouseClickEnabled(false)
+    if text then
+      target.label = region
+      target:SetPoint("TOPLEFT", region, "TOPLEFT")
+    else
+      target:SetAllPoints(region)
+    end
+    target:SetScript("OnEnter", function(self) showTarget(self, true) end)
+    target:SetScript("OnLeave", dismissTarget)
+    target:SetScript("OnHide", dismissTarget)
+    row[key] = target
+  end
+  if itemID then spellID = nil end
+  local changed = target.itemID ~= itemID or target.spellID ~= spellID
+  target.itemID, target.spellID = itemID, spellID
+  target:Show()
+  if changed and hoveredTarget == target and GameTooltip:IsOwned(target) then showTarget(target, true) end
+end
+
+function addon.SizeTooltipName(target)
+  if not target or not target:IsShown() then return end
+  local label = target.label
+  local width = math.min(label:GetWidth(), target.inkWidth or math.ceil(label:GetUnboundedStringWidth()))
+  target:SetSize(math.max(1, width), math.max(1, math.ceil(label:GetStringHeight())))
+end
+
+-- Prose uses native hyperlink hit testing so only the named item's glyphs
+-- respond, including when the line wraps. NPC map links keep their own behavior.
+function addon.EnableItemLinks(region)
+  region:SetHyperlinksEnabled(true)
+  region:SetMouseMotionEnabled(true)
+  region:HookScript("OnHyperlinkEnter", function(self, link)
+    local kind, id = link:match("^(%a+):(%d+)$")
+    if kind == "item" or kind == "spell" then
+      self.itemID = kind == "item" and tonumber(id) or nil
+      self.spellID = kind == "spell" and tonumber(id) or nil
+      showTarget(self, true)
+    end
+  end)
+  region:HookScript("OnHyperlinkLeave", dismissTarget)
+  region:HookScript("OnHide", dismissTarget)
+end

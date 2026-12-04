@@ -2,59 +2,47 @@
 
 <p><img src="branding/icon.png" width="96" height="96" alt="Forever Profession Trainer icon"></p>
 
-Plan profession leveling in WoW Forever through skill 300. Forever Profession Trainer reads your character’s current skill, shows what to craft, estimates the cost, and builds an Auctionator shopping list.
-
-Supports Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, and Tailoring. Install and enable Auctionator for WoW Forever alongside the addon.
+Plan Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, and Tailoring from skill 1 to 300 in WoW Forever.
 
 ## Getting started
 
-1. Type `/fpt` or `/foreverprofessiontrainer`, or click the book tab in Blizzard’s **Professions** window. The book opens the planner at the Professions window’s scale and places it alongside when there’s room.
-2. Choose any profession tab on the right. Gold borders mark learned professions, and the highlighted tab shows the guide you’re viewing. You can also jump straight to a guide with a command such as `/fpt cooking`.
-3. Each profession tab click resets the **Skill target** to the next milestone above your current skill, up to **300**. Click a marker at **75**, **150**, **225**, or **300**, or use the slider to choose a different target. Unlearned professions are previewed from skill 1 and default to a target of 75.
+1. Open the planner with `/fpt`, the book tab in Blizzard’s Professions window, or a command such as `/fpt cooking`.
+2. Choose a profession. Gold borders mark professions your character knows. The planner opens its WoW-Professions Forever leveling guide. You can preview an unlearned profession from skill 1.
+3. Click **300** to plan through the cap. Selecting a profession initially sets the target to its next milestone. The slider also accepts intermediate targets.
 
-Drag the bottom-right corner to resize the planner. It remembers your chosen size for the next session.
+The default window expands to fit the screen up to 1280 × 790. Drag the bottom-right corner to save your own size. Each recipe’s **Estimates** column shows its remaining craft count, total material cost in coins, and next-craft skill-up chance when applicable. **Shopping** stays visible on the right.
+
+## Choosing a path
+
+FPT compares every applicable guide path and normally shows the two cheapest distinct choices. When a path starts with another choice, its recipe options appear together with the other paths in one selector. For example, Blacksmithing compares the two recommended world-drop plans alongside Imperial Plate. Each price covers what you still need to buy to reach the same skill target, after counting your bags, earlier crafts, and recipe acquisitions. When a path rejoins the guide early, the comparison includes the next guide steps. Fully priced paths come first. Ties and paths with missing prices follow guide order.
+
+By default, **Pick cheapest for me** hides the recipe pickers and selects the cheapest fully priced path, or the first guide path if all prices are incomplete. Uncheck it beside **Recipe** to see the pickers and restore your saved choices. The underlined tab identifies the path used for the recipe rows, estimates and shopping list. Click a different path to switch. Your choice carries across sessions while it qualifies for the pair. Automatic selections follow the cheapest remaining purchase cost as prices or bag contents change, even after a craft. A path already in progress wins a price tie. A range with only one distinct remaining path goes straight to its recipes.
+
+At Blacksmithing 210, the Mithril Spurs path rejoins the guide at 245. The Heavy Mithril path rejoins at 240. At 270, FPT compares three finishes for the two recommended tabs, choosing among the Radiant, Thorium and Imperial Plate finishes. The Thorium Leggings path starts with Imperial Plate Bracers until 275. For Enchanting, choose Greater Stamina, Wizard Oil, or the guide’s switch from oil back to shields at 295 for the stretch to 299. At 299 choose whether to craft the Runed Arcanite Rod for endgame enchants or finish with a shield and defer the tool. Conditional recipes appear at the skills where they can be used. [WoW-Professions Forever guides](https://www.wow-professions.com/forever)
 
 ## Crafting and training
 
-Follow the highlighted recipe and switch at the skill shown. Completed steps stay in the guide with checkmarks. Save crafts marked **Keep ×N** for later recipes. As you gain skill, the active recipe’s estimated remaining crafts and materials update. A completed row shows **Made** for successful crafts recorded on the current plan, including crafts that gave no skill point.
+Learning rows say **From Trainer** for recipes taught by interchangeable profession trainers. For a recipe with a specific trainer, vendor, quest giver, or targeted drop, click the pin beside the NPC location to mark it on the map. World-drop recipes show their acquisition type and Auction House availability. Hover a shopping-list item's icon or name for its WoW tooltip. Click a craft row to open its profession, search for the recipe, and show its crafting details. FPT gives learning guidance for an unlearned recipe. Opening a profession requires being out of combat.
 
-Click a recipe row to open its profession and fill the recipe search. You must know the profession and be out of combat. The search keeps Blizzard's existing filters; a recipe you have not learned may not appear. Clear the search in the profession window to return to the full list.
+The Estimates column shows a green recipe’s chance of a skill point on the next craft at your character’s current skill. The planner reads your character’s learned Legacy rank automatically. The remaining craft count accounts for how the odds change at successive skill points. FPT models the base chance between yellow and gray as `(gray − skill) / (gray − yellow)` and adds four percentage points per perk rank, capped at 100%. Gray recipes give no skill gain. The exact server-side perk calculation is unconfirmed. [Community skill-up calculator](https://undying.app/professions/calculator)
 
-Some skill ranges show two recipe panels. Left-click a panel to choose that recipe and rebuild the plan, costs, and shopping list. Right-click either panel to search for its recipe. The selected recipe is highlighted and saved. Blacksmithing offers Mithril Spurs and Imperial Plate alternatives. Tailoring offers Runecloth Gloves and Shoulders if you cannot acquire the Runecloth Cuffs pattern. Cooking lets you choose between Spotted Yellowtail and Filet of Redgill. Craft counts are estimates. Budget separately for recipe acquisition.
+Save crafts marked **Keep ×N** for later steps. **Made** tracks successful crafts on the current plan, including those that gave no skill point. **Est. crafting** totals the remaining casts, counting each batch once. FPT reads the exact crafting spell from the client, with verified base cast times for all 193 guide recipes from Forever build 1.60.1.71139. Travel, cooldown waits, and delays between casts are outside the estimate. A missing duration is shown as unknown.
 
-**Est. crafting** shows the estimated time for the remaining plan. It uses recipe cast times when available, with a fallback of three seconds per craft. The floating number shows how long the completed cast took. Budget separate time for shopping, travel, and training.
-
-At a trainable skill cap, selecting the profession tab opens the trainer screen. It names the rank you need to unlock further skill gains, shows the required character level, and gives directions for your faction. Click **View plan** to plan or shop ahead. Click **Training** to return, or select the profession tab again to return and reset your target. Click a named trainer to open the map and place a waypoint where supported. Annora’s pin marks the rear entrance to Uldaman.
-
-With **Tailoring** selected below skill 150, **Less wool** is on by default. It uses linen through 75, wool from 75 to 100, and silk through 150. Uncheck it in the footer to use the standard route. Selecting the Tailoring tab again turns it back on.
-
-**Cooking** follows the main WoW-Professions shopping list. Cook at a campfire and use the guide link for recipe vendors. The shopping list includes the Expert Cookbook when planning past 150 and the Clamlette Surprise turn-in when planning past 225 when the plan starts before you unlock those ranks. [WoW-Professions Cooking guide](https://www.wow-professions.com/forever/cooking-leveling-guide)
-
-Open **First Aid** with `/fpt first aid` or its tab below Cooking. The default route uses bandages. Enable **Potion route** in the footer to use potions and poultices at skill 1–75, 90–150, and 275–300. The shopping list updates for the selected route and includes any books or manuals still needed. At 225, the training view points to your faction's Triage quest, which requires character level 35. The same doctor teaches later bandages at 240, 260, and 290. [WoW-Professions First Aid guide](https://www.wow-professions.com/forever/first-aid-leveling-guide)
+At a trainable skill cap, the profession tab shows the rank, character level and directions for your faction. Click the pin beside the trainer’s location to place a waypoint where supported. **View plan** opens the guide and shopping list so you can plan past the cap.
 
 ## Shopping and costs
 
-The shopping list updates **Have** as your bags change. **Need** stays fixed between skill gains; a skill gain reduces the active recipe’s estimated crafts and material requirements. Costs and the export reflect the materials still needed. Click **Update plan** to rebuild the plan from your current skill, bags, and Auctionator prices. Auction House materials and vendor supplies have separate sections. The bag-space estimate covers both groups, counts room in partial stacks and free regular bag slots, and warns when you may need more space.
+An unfinished craft’s cost covers all its remaining crafts. A free craft shows zero in coins. Completed steps leave the cost blank. **Keep** identifies outputs you will use later. Beneath each unlearned recipe, an indented line shows where to learn it and what it costs. Trainer estimates are marked **Est.** until a fee is observed. Quest recipes show the required turn-in, and auction recipes show the price of one schematic or pattern when your market has a quote. Path tabs show the remaining purchase cost after counting your bags. The plan reserves intermediate outputs for later crafts. **All materials**, **To buy**, **Already owned**, **Vendor sales**, and **Net cost** show the combined budget. Budget separately for trainer fees.
 
-- **All materials** includes both the estimated **To buy** amount and the value of materials **Already owned** that the plan will use. The two indented amounts show how the total is calculated, using Auctionator prices for auction materials and vendor prices for vendor supplies.
-- **Vendor sales** estimates what NPC vendors will pay for the remaining crafts available to sell.
-- **Net cost** combines those figures. A minus sign means gold spent, and a plus sign means gold gained. Budget separately for training and recipe fees.
+FPT automatically resolves auction prices item by item from available auction addons and completed FPT scans. It uses the newest observation when times can be compared. It marks missing prices. The guide refreshes when you open it and follows changes to your skill, learned recipes, bags, and available prices while you use it.
 
-The Shopping List uses finished tradeable reagents for prep. It includes raw materials for skill-up crafts and reserves those crafts' outputs for later recipes that use them.
+If FPT finds no usable auction prices, you can dismiss the notice and keep using the guide and shopping quantities. To collect prices, visit an auctioneer and click **Scan AH**. This also works after dismissing the notice. Stay at the auction house until the scan completes. Completed prices are saved for that market and remain available after leaving or reloading. If a scan stops early, FPT keeps the last completed scan. WoW limits how often a full scan can run.
 
-If prices are missing, scan the Auction House with Auctionator and click **Update plan** to apply the new prices. Recipes, bag counts, and shopping export are usable while prices are missing.
-
-1. Click **Export to Auctionator** and press **Ctrl+C** to copy the selected text. The export contains the Auction House quantities listed for purchase in the current plan.
-2. At the Auction House, open Auctionator’s **Shopping** tab, click **Import**, paste the text, and confirm with **Import**.
+With the auction house open, click **Shop in Auctionator**. Auctionator opens Shopping, refreshes FPT’s temporary list, and searches for the exact quantities still needed for your path after counting your bags. Choose the listings you want to buy.
 
 ## Character scripts
 
 Edit `CharacterScripts.lua` in the `ForeverProfessionPlanner` addon folder to add optional Lua callbacks that run on login or UI reload. Use an exact character name, `Name-Realm` with the normalized realm name, or a full BattleTag including its `#` and digits. A realm-specific character entry takes priority over a name-only entry. A BattleTag entry applies to the logged-in character on that account and can run once Battle.net supplies the tag. The addon includes a theme scoped to one BattleTag. Back up any edits to the script before updating.
-
-## Guide credits
-
-The routes use the WoW Professions guides reviewed on November 25, 2026, with recipe data checked against WoW Forever build 1.60.1.71091. Hover over **WoW Professions** in the planner footer for recipe acquisition notes, or click it to copy the guide link. [WoW Professions guides](https://www.wow-professions.com/forever)
-
 
 ## Development checks
 
@@ -68,4 +56,6 @@ pnpm test
 
 The source check prints the branch, revision, and both TOC versions, then compares the preview files with the WoW Forever installation using the `wow-addon-dev` skill's comparator. It is read-only. Exit codes are `0` for a match, `1` for file differences, and `2` for a setup error. Use `-InstalledDirectory` for a different installed `ForeverProfessionPlanner` folder, or `-CompareScript` for a comparator in a different location.
 
-The test runner checks Lua 5.1 syntax and loads the addon in TOC order with mocked WoW and Auctionator APIs. It runs without WoW and covers route quotes and exports, profession tab defaults, training navigation, late prices, and crafting events. Use the game client to check layout and API behavior against the installed build.
+The suite parses Lua 5.1 and loads the runtime files in TOC order with mocked WoW and auction APIs. It exercises path choices, cast durations, acquisition, prices, auction scans, recipe selection, and window layout.
+
+To regenerate the guide data from the recipe book and guide definitions, run `node scripts/build-addon.cjs`. To refresh the verified craft times, run `node scripts/update-craft-times.cjs` first. It accepts a directory of matching DB2 CSV exports for offline use.

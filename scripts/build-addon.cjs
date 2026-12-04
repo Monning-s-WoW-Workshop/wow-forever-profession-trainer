@@ -1,16 +1,13 @@
-const { writeFileSync } = require('node:fs');
+const { readFileSync, writeFileSync } = require('node:fs');
 const { resolve } = require('node:path');
-const { readPrices } = require('../prices.cjs');
 const guides = require('../data/guide-routes.cjs');
-const guideMaterials = require('../data/guide-materials.cjs');
-const recipes = require('../data/recipes.json');
-
+const guidePaths = require('../data/guide-paths.cjs');
 function lua(value, depth = 0) {
   if (typeof value === 'string') {
     return '"' + value.replaceAll('\\', '\\\\').replaceAll('"', '\\"')
       .replaceAll('\n', '\\n').replaceAll('\r', '\\r') + '"';
   }
-  if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+  if (typeof value === 'boolean' || typeof value === 'number' && Number.isFinite(value)) return String(value);
   if (typeof value !== 'object' || value === null) throw new Error('Unsupported Lua value');
   const indent = '  '.repeat(depth);
   const lines = Array.isArray(value)
@@ -20,198 +17,214 @@ function lua(value, depth = 0) {
   return '{\n' + lines.map(line => indent + '  ' + line + ',\n').join('') + indent + '}';
 }
 
-const exportPath = process.argv[2];
-if (!exportPath) {
-  console.error('Usage: node scripts/build-addon.cjs path/to/auctionator-export.csv');
-  process.exit(1);
+const book = require('../data/guide-recipe-book.json');
+const locations = require('../data/guide-npcs.json');
+const trainerRosters = require('../data/guide-trainer-evidence.json').rosters;
+const documentedTrainers = new Set(trainerRosters.flatMap(roster => roster.spellIDs));
+const itemNames = new Map(Object.entries(book.items).map(([name, item]) => [item.id, name]));
+const questThorium = { 'Imperial Plate Belt': 20, 'Imperial Plate Bracers': 20,
+  'Imperial Plate Boots': 40, 'Imperial Plate Leggings': 60 };
+const choicePrefix = { Alchemy: 'alchemy', Blacksmithing: 'smith', Enchanting: 'enchant',
+  Engineering: 'eng', Leatherworking: 'leather', Tailoring: 'tailor', Cooking: 'cook', 'First Aid': 'aid' };
+
+function expected(row, from, to) {
+  let count = 0;
+  for (let skill = from; skill < to; skill++) {
+    if (skill >= row.gray) throw Error(row.spellID + ' is gray at ' + skill);
+    count += skill <= row.yellow ? 1 : (row.gray - row.yellow) / (row.gray - skill);
+  }
+  return count;
 }
 
-const prices = readPrices(exportPath);
-const { output: rushRoutes, vend, sales, yields } = require('../finalroutes.cjs');
-
-function auctionItem([name, id, quantity = 0]) {
-  if (!id) throw new Error('Missing WoW item ID for ' + name);
-  return { name, id, quantity, price: prices[name] ?? 0 };
+function stepFor(name, [start, end, recipe, count], from = start, to = end) {
+  const data = book.recipes[name][recipe];
+  if (!data || from < data.skill) throw Error('Cannot learn ' + recipe + ' at ' + from);
+  if (to > data.gray) throw Error(recipe + ' is gray before ' + to);
+  const { spellID, outputID, patternID, yellow, green, gray, mat, yield: output, sellPrice, pattern } = data;
+  // Distribute the published allowance by skill-up odds when another path divides this span.
+  const published = count ?? Math.ceil(expected(data, start, end) - 1e-8);
+  function budget(at) {
+    if (at === start) return 0;
+    if (at === end) return published;
+    const fraction = expected(data, start, at) / expected(data, start, end);
+    return Math.min(published - (end - at), Math.max(at - start, Math.round(published * fraction)));
+  }
+  const step = { from, to, recipe, spellID, crafts: Math.max(to - from, budget(to) - budget(from)),
+    yellow, green, gray, mat, yield: output, sellPrice };
+  if (outputID) {
+    step.outputID = outputID;
+    const itemName = itemNames.get(outputID);
+    if (itemName !== recipe) step.outputName = itemName;
+  }
+  if (patternID) step.patternID = patternID;
+  if (pattern) step.pattern = pattern;
+  if (recipe.startsWith('Transmute:')) step.tool = "Philosopher's Stone";
+  if (questThorium[recipe]) step.turnIn = { 'Thorium Bar': questThorium[recipe] };
+  const fallback = guides[name].fallbacks?.find(([target, action]) => target === to && action === recipe);
+  if (fallback) {
+    step.fallbackAt = to;
+    step.fallbackHint = 'Start next step';
+  }
+  return step;
 }
 
-const vendorItemIds = {
-  'Blacksmith Hammer': 5956,
-  'Weak Flux': 2880,
-  'Strong Flux': 3466,
-  'Empty Vial': 3371,
-  'Leaded Vial': 3372,
-  'Crystal Vial': 8925,
-  'Green Dye': 2605,
-  'Mote of Magic': 247786,
-  'Copper Rod': 6217,
-  'Maple Seed': 17034,
-  'Stranglethorn Seed': 17035,
-  'Salt': 4289,
-  'Coarse Thread': 2320,
-  'Fine Thread': 2321,
-  'Silken Thread': 4291,
-  'Heavy Silken Thread': 8343,
-  'Rune Thread': 14341,
-  'Gray Dye': 4340,
-  'Black Dye': 2325,
-  'Blue Dye': 6260,
-  'Red Dye': 2604,
-  'Simple Wood': 4470,
-};
-
-function vendorItem([name, quantity, price, explicitId]) {
-  const id = explicitId ?? vendorItemIds[name];
-  if (!id) throw new Error('Missing WoW item ID for ' + name);
-  return { name, id, quantity, price };
-}
-
-const outputs = {
-  'Fire Oil': 2, 'Blackmouth Oil': 2, 'Stonescale Oil': 2, 'Silver Contact': 5, 'Iron Buckle': 2,
-  'Rough Copper Bomb': 2, 'Coarse Dynamite': 2, 'Iron Grenade': 3, 'Hi-Explosive Bomb': 4,
-  'Simple Poultice': 3,
-};
-const intermediateIds = {
-  'Fire Oil': 6371,
-  'Stonescale Oil': 13423,
-  'Lesser Magic Essence': 10938,
-  'Rough Grinding Stone': 3470,
-  'Coarse Grinding Stone': 3478,
-  'Heavy Grinding Stone': 3486,
-  'Solid Grinding Stone': 7966,
-  'Rough Blasting Powder': 4357,
-  'Coarse Blasting Powder': 4364,
-  'Heavy Blasting Powder': 4377,
-  'Solid Blasting Powder': 10505,
-  'Handful of Copper Bolts': 4359,
-  'Bronze Tube': 4371,
-  'Whirring Bronze Gizmo': 4375,
-  'Bronze Framework': 4382,
-  'Unstable Trigger': 10560,
-  'Mithril Casing': 10561,
-  'Cured Light Hide': 4231,
-  'Cured Medium Hide': 4233,
-  'Cured Heavy Hide': 4236,
-  'Fine Leather Belt': 4246,
-  'Bolt of Linen Cloth': 2996,
-  'Bolt of Woolen Cloth': 2997,
-  'Bolt of Silk Cloth': 4305,
-  'Bolt of Mageweave': 4339,
-  'Bolt of Runecloth': 14048,
-};
-const questThorium = {
-  'Imperial Plate Belt': 20,
-  'Imperial Plate Bracers': 20,
-  'Imperial Plate Boots': 40,
-  'Imperial Plate Leggings': 60,
-};
-
-function stepsFor(name, rows, yieldsByRecipe = outputs, modeledSteps = []) {
-  const professionRecipes = recipes[name.toLowerCase()] ?? [];
-  return rows.map(([from, to, recipe, estimate, sellPrice, yellow, gray]) => {
-    const data = professionRecipes.find(row => row.name === recipe);
-    const mat = data ? Object.fromEntries(data.mat) : guideMaterials[recipe];
-    if (!mat) throw new Error('Missing materials for ' + recipe);
-    const step = {
-      from, to, recipe, crafts: Math.ceil(estimate - 1e-9),
-      mat, yield: yieldsByRecipe[recipe] ?? 1, sellPrice: sellPrice ?? sales[recipe] ?? 0,
-    };
-    if (yellow !== undefined) {
-      step.yellow = yellow;
-      step.gray = gray;
-    } else if (data && data.skill[3] >= to && !modeledSteps.includes(recipe)) {
-      step.yellow = data.skill[1];
-      step.gray = data.skill[3];
+function ingredients(name, steps, extras = []) {
+  const auction = [], vendor = [], manualRecipes = {};
+  const materials = new Set(extras);
+  for (const step of steps) {
+    for (const material of Object.keys(step.mat)) materials.add(material);
+    if (step.pattern) {
+      materials.add(step.pattern);
+      manualRecipes[step.pattern] = step.spellID;
     }
-    if (questThorium[recipe]) step.turnIn = { 'Thorium Bar': questThorium[recipe] };
-    const pattern = guides[name].patterns?.[recipe] ?? guides[name].manuals?.[recipe];
-    if (pattern) step.pattern = pattern[0];
-    return step;
+  }
+  for (const material of materials) {
+    const data = book.items[material];
+    if (!data?.id) throw Error(name + ' has no item ID for ' + material);
+    const row = { name: material, id: data.id, quantity: 0, price: data.vendor ?? 0 };
+    (data.vendor ? vendor : auction).push(row);
+  }
+  return { auction, vendor, intermediates: [], manualRecipes };
+}
+
+function compileGroup(profession, definition, baseline, catalog, all) {
+  const { options, ...group } = definition;
+  group.options = options.map(({ rows, groups, ...option }) => {
+    const from = option.from ?? group.from, to = option.to ?? group.to;
+    const cuts = new Set([from, to]);
+    for (const [a,b] of [...baseline, ...rows, ...catalog]) {
+      if (a > from && a < to) cuts.add(a);
+      if (b > from && b < to) cuts.add(b);
+    }
+    const edges = [...cuts].sort((a,b) => a-b), steps = [];
+    for (let i=1; i<edges.length; i++) {
+      const a = edges[i-1], b = edges[i], covers = row => row[0] <= a && row[1] >= b;
+      const override = rows.find(covers);
+      let row = override ?? baseline.find(covers);
+      if (!row) throw Error('Gap in ' + group.id + '/' + option.id + ' at ' + a);
+      if (override && row[3] === undefined) {
+        row = catalog.find(original => original[2] === row[2] && covers(original)) ?? row;
+      }
+      const step = stepFor(profession, row, a, b), last = steps.at(-1);
+      if (last?.recipe === step.recipe) {
+        last.to = b;
+        last.crafts += step.crafts;
+        if (step.fallbackHint) {
+          last.fallbackAt = step.fallbackAt;
+          last.fallbackHint = step.fallbackHint;
+        }
+      } else steps.push(step);
+    }
+    const iconRecipe = option.iconRecipe ?? rows[0]?.[2] ?? steps[0].recipe;
+    if (!steps.some(step => step.recipe === iconRecipe)) throw Error('Missing icon recipe in ' + group.id + '/' + option.id);
+    const result = { ...option, from, to, steps, iconRecipe,
+      description: steps.map(s => s.from + '–' + s.to + ' ' + s.recipe).join(' → ') };
+    all.push(...steps);
+    if (groups) {
+      const parent = steps.map(s => [s.from,s.to,s.recipe,s.crafts]);
+      result.groups = groups.map(child => compileGroup(profession,child,parent,catalog,all));
+    }
+    return result;
   });
+  return group;
 }
 
-function intermediates(route) {
-  const used = new Set([...route.steps, ...Object.values(route.choices ?? {}), ...(route.finishes ?? [])]
-    .flatMap(step => Object.keys(step.mat)));
-  return Object.entries(intermediateIds)
-    .filter(([name]) => used.has(name))
-    .map(([name, id]) => auctionItem([name, id, 0]));
-}
-
-const rushItemIds = {
-  'Oily Blackmouth': 6358,
-  'Greater Magic Essence': 10939,
-  Tigerseye: 818,
-  'Light Leather': 2318,
-  'Medium Leather': 2319,
-  'Heavy Leather': 4234,
-};
-const rushPrep = {
-  Enchanting: { 'Lesser Magic Essence': { mat: { 'Greater Magic Essence': 1 }, yield: 3, action: 'Split Greater Magic Essence' } },
-  Engineering: { 'Handful of Copper Bolts': { mat: { 'Copper Bar': 1 }, yield: 1 } },
-  Leatherworking: { 'Cured Medium Hide': { mat: { 'Medium Hide': 1, Salt: 1 }, yield: 1 } },
-};
-
-const professions = Object.entries(guides).map(([name, guide]) => {
-  const manuals = Object.values(guide.manuals ?? {});
-  const full = {
-    steps: stepsFor(name, guide.steps),
-    auction: [...guide.auction, ...Object.values(guide.patterns ?? {})].map(auctionItem),
-    vendor: [...guide.vendor, ...manuals].map(([item, price, id]) => vendorItem([item, 0, price, id])),
-    notes: guide.notes,
-  };
-  if (guide.choices) {
-    full.choices = Object.fromEntries(Object.entries(guide.choices).map(([id, row]) =>
-      [id, stepsFor(name, [row])[0]]));
+function buildProfession([name, guide]) {
+  const boundaries = [...new Set([...guide.steps, ...guide.alternatives].flatMap(r => r.slice(0, 2)))].sort((a,b) => a-b);
+  const steps = [], choices = {}, all = [];
+  for (let i = 1; i < boundaries.length; i++) {
+    const from = boundaries[i - 1], to = boundaries[i];
+    const covers = row => row[0] <= from && row[1] >= to;
+    const primary = stepFor(name, guide.steps.find(covers), from, to);
+    steps.push(primary);
+    all.push(primary);
+    const alternatives = guide.alternatives.filter(row => covers(row) && row[2] !== primary.recipe)
+      .map(row => stepFor(name, row, from, to));
+    if (alternatives.length) {
+      const id = choicePrefix[name] + '-' + (name === 'Blacksmithing' && from === 235 ? 230 : from);
+      choices[id] = alternatives.length === 1 ? alternatives[0] : alternatives;
+      all.push(...alternatives);
+    }
   }
-  if (guide.finishes) {
-    full.finishes = stepsFor(name, guide.finishes);
-  }
-  full.intermediates = intermediates(full);
-  const profession = {
-    name,
-    url: 'https://www.wow-professions.com/forever/' + name.toLowerCase() + '-leveling-guide',
-    full,
-  };
-  if (guide.rankMaterials) full.rankMaterials = guide.rankMaterials;
-  if (manuals.length) {
-    full.manualRecipes = Object.fromEntries(manuals.map(([item, , , spell]) => [item, spell]));
-  }
+  const extras = Object.values(guide.rankMaterials ?? {}).flatMap(Object.keys);
+  if (name === 'Engineering' || name === 'Blacksmithing') extras.push('Blacksmith Hammer');
+  const profession = { name, url: 'https://www.wow-professions.com/forever/' +
+    name.toLowerCase().replaceAll(' ','-') + '-leveling-guide' };
   if (guide.potionSections) {
-    profession.potionSteps = full.steps;
+    let potionSteps = steps;
     for (const rows of guide.potionSections) {
-      const from = rows[0][0];
-      const to = rows.at(-1)[1];
-      profession.potionSteps = [
-        ...profession.potionSteps.filter(step => step.to <= from),
-        ...stepsFor(name, rows),
-        ...profession.potionSteps.filter(step => step.from >= to),
-      ];
+      const from = rows[0][0], to = rows.at(-1)[1];
+      const replacement = rows.map(row => stepFor(name, row));
+      potionSteps = [...potionSteps.filter(s => s.to <= from), ...replacement, ...potionSteps.filter(s => s.from >= to)];
+      all.push(...replacement);
+    }
+    profession.potionSteps = potionSteps;
+  }
+  const catalog = [...guide.steps, ...guide.alternatives];
+  const pathGroups = guidePaths[name].map(group => compileGroup(name,group,guide.steps,catalog,all));
+  const optionalPathGroups = (guidePaths.optional[name] ?? []).map(group =>
+    compileGroup(name,group,guide.steps,catalog,all));
+  const prep = {};
+  for (const recipe of guide.prepRecipes ?? []) {
+    const { mat, spellID, outputID, yield: produced } = book.recipes[name][recipe];
+    const component = { recipe, mat, spellID, outputID, yield: produced };
+    prep[recipe] = component;
+    all.push(component);
+  }
+  profession.full = { steps, choices, pathGroups, optionalPathGroups, ...ingredients(name, all, extras), notes: guide.notes };
+  if (guide.prepRecipes) profession.full.prep = prep;
+  if (all.some(step => step.tool)) {
+    profession.full.tools = {};
+    for (const tool of new Set(all.map(step => step.tool).filter(Boolean))) {
+      const { mat, pattern, spellID, outputID, patternID, yield: output } = book.recipes[name][tool];
+      profession.full.tools[tool] = { recipe: tool, id: outputID, outputID, spellID, mat, pattern, patternID, yield: output };
     }
   }
-  const rushRoute = rushRoutes[name];
-  if (!rushRoute) return profession;
-  const ids = { ...intermediateIds, ...Object.fromEntries(guide.auction.map(([item, id]) => [item, id])), ...rushItemIds };
-  profession.rush = {
-    steps: stepsFor(name, rushRoute.plans.map(({ a, b, name: recipe, m }) => [a, b, recipe, m]),
-      { ...outputs, ...yields }, ['Rough Dynamite', 'Rough Copper Bomb']),
-    auction: Object.entries(rushRoute.ah).map(([item, quantity]) => auctionItem([item, ids[item], quantity])),
-    vendor: Object.entries(rushRoute.vendor).map(([item, quantity]) => vendorItem([item, quantity, vend[item]])),
-    prep: rushPrep[name] ?? {},
-    notes: 'Use the estimated craft counts to shop, then switch recipes when you reach the next skill range.',
-  };
-  profession.rush.intermediates = intermediates(profession.rush);
-  if (name === 'Tailoring') {
-    const handoff = profession.rush.steps.at(-1).to;
-    if (!full.steps.some(step => step.from === handoff)) {
-      throw new Error('Less wool must end at a normal Tailoring step boundary');
-    }
-    // Later recipes still use Mageweave bolts when leveling with silk to 150.
-    const bolt = full.steps.find(step => step.recipe === 'Bolt of Mageweave');
-    profession.rush.prep[bolt.recipe] = { mat: bolt.mat, yield: bolt.yield };
-  }
+  if (guide.rankMaterials) profession.full.rankMaterials = guide.rankMaterials;
   return profession;
-});
+}
 
+const professions = Object.entries(guides).map(buildProfession);
+const acquisition = Object.fromEntries(Object.entries(book.recipes).map(([profession, entries]) => [
+  profession, Object.fromEntries(Object.entries(entries).map(([name, entry]) => {
+    const { spellID, outputID, patternID, skill, characterLevel, source, alliance, horde, shortSource,
+      allianceShort, hordeShort, sourceKind, trainerScope, npcIDs, allianceNPCs, hordeNPCs } = entry;
+    const learnPrice = sourceKind === 'vendor' ? book.items[entry.pattern]?.vendor : entry.trainerFee;
+    const tradable = entry.tradable;
+    if (!sourceKind) throw Error('Missing acquisition type for ' + name);
+    if (sourceKind === 'trainer' && (!documentedTrainers.has(spellID) || !['broad', 'restricted', 'unknown'].includes(trainerScope))) {
+      throw Error('Missing trainer classification or evidence for ' + name);
+    }
+    for (const refs of source ? [npcIDs] : [allianceNPCs, hordeNPCs]) {
+      const generic = trainerScope === 'broad' || trainerScope === 'unknown' || sourceKind === 'world';
+      if (generic ? refs?.length : (!refs?.length || refs.some(id => !locations.npcs[id]))) {
+        throw Error('Missing acquisition source for ' + name);
+      }
+    }
+    return [name, Object.fromEntries(Object.entries({ spellID, outputID, patternID, skill, characterLevel, source, alliance, horde,
+      shortSource, allianceShort, hordeShort, sourceKind, trainerScope, npcIDs, allianceNPCs, hordeNPCs, learnPrice, tradable,
+      estimatedTrainerFee: entry.estimatedTrainerFee, questThorium: questThorium[name] })
+      .filter(([, value]) => value !== undefined))];
+  })),
+]));
+const itemIcons = Object.fromEntries(Object.values(book.items).map(item => [item.id, item.iconFileID]));
+const vendorFactions = Object.fromEntries(Object.values(book.items).filter(item => item.vendorFaction)
+  .map(item => [item.id, item.vendorFaction]));
+const spellIcons = Object.fromEntries(Object.values(book.recipes).flatMap(recipes =>
+  Object.values(recipes).map(recipe => [recipe.spellID, recipe.iconFileID])));
+const craftTimes = Object.fromEntries(Object.values(book.recipes).flatMap(recipes =>
+  Object.values(recipes).map(recipe => {
+    if (!Number.isInteger(recipe.castTimeMS) || recipe.castTimeMS < 0) {
+      throw Error('Update craft time for spell ' + recipe.spellID + ' with scripts/update-craft-times.cjs');
+    }
+    return [recipe.spellID, recipe.castTimeMS];
+  })));
 writeFileSync(resolve(__dirname, '../addon/ForeverProfessionPlanner/Routes.lua'),
   '-- Generated by scripts/build-addon.cjs. Do not edit by hand.\n' +
-  'local _, addon = ...\naddon.routes = ' + lua(professions) + '\n');
+  'local _, addon = ...\naddon.routes = ' + lua(professions) +
+  '\naddon.acquisition = ' + lua(acquisition) +
+  '\naddon.itemIconTextures = ' + lua(itemIcons) + '\naddon.recipeIconTextures = ' + lua(spellIcons) +
+  '\naddon.craftTimesMS = ' + lua(craftTimes) +
+  '\naddon.vendorFactions = ' + lua(vendorFactions) + '\n' +
+  'local sourceNPCs = ' + lua(locations.npcs) + '\nlocal guideNoteNPCs = ' + lua(locations.guideNotes) + '\n' +
+  readFileSync(resolve(__dirname, '../data/guide-source-lookup.lua'), 'utf8'));

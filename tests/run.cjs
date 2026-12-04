@@ -4,7 +4,7 @@ const { lauxlib, lua, lualib, to_jsstring, to_luastring } = require('fengari');
 const luaparse = require('luaparse');
 
 const addonName = 'ForeverProfessionPlanner';
-const addonDirectory = path.resolve(__dirname, '..', 'addon', addonName);
+const addonDirectory = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname, '..', 'addon', addonName);
 
 function checkLua(file) {
   try {
@@ -39,7 +39,10 @@ function runSuite(name, addonFiles) {
 }
 
 try {
-  const manifest = fs.readFileSync(path.join(addonDirectory, addonName + '.toc'), 'utf8');
+  const manifestPath = [addonName + '_Forever.toc', addonName + '.toc']
+    .map(name => path.join(addonDirectory, name)).find(file => fs.existsSync(file));
+  if (!manifestPath) throw new Error('No Forever addon TOC in ' + addonDirectory);
+  const manifest = fs.readFileSync(manifestPath, 'utf8');
   const addonFiles = manifest.split(/\r?\n/)
     .map(line => line.trim())
     .filter(line => line && !line.startsWith('#'))
@@ -47,7 +50,7 @@ try {
   if (!addonFiles.length) throw new Error('The addon TOC has no load entries.');
   for (const file of addonFiles) checkLua(file);
   console.log('PASS Lua 5.1 syntax for ' + addonFiles.length + ' TOC entries');
-  for (const name of ['quotes.lua', 'planner.lua', 'cost-display.lua']) runSuite(name, addonFiles);
+  for (const name of ['prices.lua', 'quotes.lua', 'planner.lua', 'reopen.lua', 'cost-display.lua', 'icons.lua', 'item-hovers.lua', 'guide-paths.lua', 'enchanting-finish.lua', 'path-titles.lua', 'guide-layout.lua', 'acquisition-data.lua', 'learning-sources.lua', 'location-guidance.lua', 'rank-pins.lua', 'legacy-rank.lua', 'craft-times.lua']) runSuite(name, addonFiles);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
