@@ -46,6 +46,8 @@ Edit `CharacterScripts.lua` in the `ForeverProfessionPlanner` addon folder to ad
 
 ## Development checks
 
+For the planner’s installed identity, earlier plan behavior, and the regressions behind the current fixtures, see the [development history](docs/development-history.md).
+
 Run from the source worktree with PowerShell 7, Node.js, and pnpm.
 
 ```powershell
