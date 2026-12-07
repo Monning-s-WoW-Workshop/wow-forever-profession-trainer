@@ -74,7 +74,7 @@ module.exports = {
       [245, 255, "Thorium Bracers", 12],
       [245, 255, "Thorium Belt", 16],
       [250, 255, "Officer's Gloves"],
-      [270, 275, "Imperial Plate Bracers", 11],
+      [270, 275, "Imperial Plate Bracers", 11, "8–11"],
       [275, 300, "Thorium Leggings", 27],
       [270, 290, "Imperial Plate Boots", 20],
       [290, 300, "Imperial Plate Leggings", 10],

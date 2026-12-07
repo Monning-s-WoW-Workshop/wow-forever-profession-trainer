@@ -1346,7 +1346,7 @@ function addon.GetCraftingMilliseconds(plan)
       else untimed = untimed + count end
     end
   end
-  plan.pendingCastTimes = pending
+  plan.pendingCastTimes, plan.castTimes = pending, durations
   if untimed > 0 then return nil, untimed, total end
   return total
 end

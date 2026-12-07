@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.10
+
+- A cast bar below **Skill target** shows the recipe being crafted, its chance to skill up when known, and the time left on the cast. The odds update with each cast in a batch.
+- Tracked guide steps now show successful casts beside the guide’s published count. Each craft counts once, even when it makes several items or gives no skill point. Counts save per character across sessions, including crafts made with the planner closed. Completed steps show **Lucky**, **On target**, or **Unlucky** when the whole range can be compared. The old **Made** total has been removed from finished steps.
+- Opening a known recipe from a planner step fills in the remaining number of casts, up to what your materials allow. You can edit the quantity before clicking **Create**.
+- Recipe rows show remaining crafting time beside the material cost. The planner opens 20% narrower and adjusts existing saved widths once. At the compact width, **Estimates** lines up with **Skill** and **Recipe**, with cost and time on the recipe line when they fit and trainer details directly underneath.
+- The Professions window now has a gold **FPT** launcher tab, and the green book icon has more even spacing around its cover.
+
 ## 0.4.9
 
 - **Pick cheapest for me** is on by default. The planner compares the remaining purchase cost of eligible guide paths using your bags and available prices. Uncheck it beside **Recipe** to see alternatives and restore your saved choices.

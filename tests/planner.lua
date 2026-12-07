@@ -19,7 +19,7 @@ ProfessionsFrame.ProfessionsOverviewTab = true
 ProfessionsFrame:SetSize(750, 620)
 slash("")
 local frame = assert(ForeverProfessionPlannerFrame)
-equal(frame:GetWidth(), 1280, "Default width with stock profession frame available")
+equal(frame:GetWidth(), 1024, "Default width with stock profession frame available")
 equal(frame:GetHeight(), 790, "Default height with stock profession frame available")
 ProfessionsFrame = nil
 local slider = assert(wow.slider)
@@ -258,10 +258,17 @@ for rank = 119, 120 do
 end
 local completed
 for _, row in ipairs(frame.steps) do
-  if row:IsShown() and row.recipe:GetText() == currentRecipe and row.check:IsShown() then completed = row end
+  if row:IsShown() and row.searchName == currentRecipe and row.check:IsShown() then completed = row end
 end
-assert(completed and completed.made:IsShown(), "Completed recipe retains successful craft count across skill refreshes")
-equal(completed.made:GetText(), "Made ×3", "Count failed and successful skill-ups")
+local function checkCompletedRow()
+  assert(completed and completed.check:IsShown() and not completed.made, "Finished recipe has only a completion check")
+  equal(completed.recipe:GetWidth(), frame.stepScroll:GetWidth() - 115 - 16 - completed.check:GetWidth(),
+    "Finished recipe reclaims the old count column")
+end
+checkCompletedRow()
+slash("")
+slash("")
+checkCompletedRow()
 slider:SetValue(125)
 tailoring.rank = 126
 event("SKILL_LINES_CHANGED")
@@ -637,7 +644,19 @@ local list = { SearchBox = searchBox, ScrollBox = { GetDataProvider = function()
 local craftsPage = CreateFrame("Frame")
 craftsPage.RecipeList = list
 craftsPage.professionInfo = { professionID = 171 }
-craftsPage.SelectRecipe = function(_, info) selected = info.recipeID end
+local spinner = CreateFrame("EditBox", nil, craftsPage)
+craftsPage.CreateMultipleInputBox = spinner
+craftsPage.SchematicForm = { GetRecipeInfo = function() return infos[selected] end }
+infos[703].canCreateMultiple = true
+function spinner:IsEnabled() return self.enabled end
+local craftable = 3
+function craftsPage:GetCraftableCount() return craftable end
+function craftsPage:SelectRecipe(info)
+  selected = info.recipeID
+  spinner:SetEnabled(craftable > 0 and info.canCreateMultiple)
+  spinner:SetShown(info.canCreateMultiple == true)
+  spinner:SetValue(craftable > 0 and 1 or 0)
+end
 ProfessionsFrame = nil
 OpenProfessionUIToSkillLine = function(line)
   equal(line, 171, "Correct profession opened")
@@ -671,7 +690,7 @@ local function expectPair(first, second, selected)
   if activeCraft.details.materialCost then
     assert(estimate.cost:GetText():find("Icon", 1, true), "Estimate has native coins for priced winner")
   else
-    equal(estimate.cost:GetText(), "Price missing", "Estimate distinguishes missing quotes")
+    assert(estimate.cost:GetText():find("Price missing", 1, true), "Estimate distinguishes missing quotes")
   end
   for index, item in ipairs(options) do
     local quantity = wow.shoppingQuantity(lastPlan, item.material) or 0
@@ -801,6 +820,12 @@ equal(selected, nil, "Search must rebuild the old list before selecting")
 tree = recipeTree({702, 703})
 wow.flushTimers()
 equal(selected, 703, "Matching node opens the targeted crafting schematic")
+assert(selectedCraft().remainingCasts > 3)
+equal(spinner.value, 3, "Stock selection resets first, then available materials cap the batch")
+spinner:SetValue(2)
+wow.flushTimers()
+equal(spinner.value, 2, "A manual edit survives after the planner fills the box")
+craftable = 1000
 -- The client can hydrate the localized display name after the first search.
 local getRecipeInfo = C_TradeSkillUI.GetRecipeInfo
 local cached = false
@@ -819,6 +844,26 @@ equal(selected, nil, "Wait for the localized result tree")
 tree = recipeTree({702, 703})
 wow.flushTimers()
 equal(selected, 703, "Localized result still uses the exact ID")
+equal(spinner.value, selectedCraft().remainingCasts, "Ample materials fill only the remaining casts")
+do
+  local function reopen()
+    click(selectedCraft())
+    wow.flushTimers()
+    wow.flushTimers()
+  end
+  craftable = 0
+  reopen()
+  equal(spinner.value, 0, "Uncraftable quantity stays disabled")
+  infos[703].canCreateMultiple, craftable = false, 100
+  reopen()
+  equal(spinner.value, 1, "Single-craft schematic stays at one")
+  infos[703].canCreateMultiple = true
+  local getInfo = craftsPage.SchematicForm.GetRecipeInfo
+  craftsPage.SchematicForm.GetRecipeInfo = function() return infos[702] end
+  reopen()
+  equal(spinner.value, 1, "Do not fill a different schematic")
+  craftsPage.SchematicForm.GetRecipeInfo = getInfo
+end
 C_TradeSkillUI.GetRecipeInfo = getRecipeInfo
 local chatPrint, feedback = print
 print = function(message) feedback = message end

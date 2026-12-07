@@ -10,6 +10,7 @@ met.__index=function(self,k)
   if k=="SetPoint" then
     local original=index(self,k)
     return function(obj,anchor,...)
+      if obj.captionWidth then obj.testCheckAnchor={anchor,...} end
       if anchor=="TOPLEFT" then obj.testLeftAnchor={...} end
       if anchor=="TOPRIGHT" then obj.testRightAnchor={...} end
       return original(obj,anchor,...)
@@ -121,7 +122,7 @@ end
 local defaultCostX, defaultChanceX
 local minimum = frame.resizeBounds[1]
 assert(minimum > 640 and minimum <= 1280, "Measured column widths set a usable minimum")
-for _, width in ipairs({640,minimum,1120,1280,1600}) do
+for _, width in ipairs({640,minimum,918,1024,1120,1280,1600}) do
   frame:SetSize(width,790)
   frame:RunScript("OnSizeChanged",width,790)
   wow.flushTimers()
@@ -142,7 +143,10 @@ for _, width in ipairs({640,minimum,1120,1280,1600}) do
     render(adjacent,test[1] == 9999999 and 56 or 9999999,not test[2])
     frame.layoutShopping()
     local current = geometry(busy)
-    wow.equal(current, geometry(adjacent), "Adjacent rows share the same estimate slots")
+    local other = geometry(adjacent)
+    if width >= 1120 then
+      wow.equal(current, other, "Adjacent rows share estimate slots at wide sizes")
+    end
     local text = busy.cost:GetText()
     if test[1] == nil then assert(text:find("Price missing",1,true))
     else
@@ -169,8 +173,8 @@ for _, width in ipairs({640,minimum,1120,1280,1600}) do
     wow.equal(heading[3], -8, "Estimate gutter stays fixed through resizing")
     if c[2] < p[2] then wow.equal(busy.cost.testRightAnchor[1], heading[3], "Wrapped lines share the same right edge") end
     wow.equal(busy.cost.testJustifyH, "LEFT", "The first coin starts at the cost column's left edge")
-    assert(p[1] + busy.cost:GetWidth() < c[1] or p[2] > c[2])
-    if width >= minimum then
+    if test[2] then assert(p[1] + busy.cost:GetWidth() < c[1] or p[2] > c[2]) end
+    if width >= 1120 then
       local baseline = busy.recipe.testLeftAnchor[2]
       for _, field in ipairs({busy.skill, busy.cost, busy.chance}) do
         wow.equal(leftAnchor(field)[2], baseline, "Skill, recipe and estimates share the first line")
@@ -201,6 +205,8 @@ addon.routes[1].full = {
   prep = {["Sample Concentrate"]={action="Mix Sample Concentrate",yield=2,mat={["Sample Powder"]=3}}},
   auction = {{name="Sample Powder",id=940002}}, vendor={}, intermediates={},
 }
+addon.acquisition.Alchemy["Mix Sample Concentrate"] = {spellID=940003, source="Test trainer"}
+addon.craftTimesMS[940003] = 3000
 wow.prices[940002]=11
 wow.professions={{name="Alchemy",rank=1,maximum=75,skillLine=171}}
 slash("alchemy")
@@ -228,6 +234,8 @@ local function expectPrep(casts,copper)
     assert(preparation and preparation.skill:GetText():find("Prep") and preparation.cost:GetText():find("|T",1,true))
     wow.equal(preparation.recipe:GetText(),"Mix Sample Concentrate x"..casts,"Remaining batch casts")
     wow.equal(preparation.copper,copper,"Remaining batch's material value")
+    wow.equal(preparation.remainingCasts, casts, "Spinner count uses casts for a two-output preparation")
+    assert(preparation.cost:GetText():find("·  "..(casts*3).."s",1,true), "Time beside cost uses the remaining prep casts")
   end
   wow.equal(leveling.recipe:GetText(),"Sample Tonic x4","Prep success must not reduce skill-up attempts")
 end
@@ -283,7 +291,7 @@ local function engineeringCosts(firstCost)
   end
   wow.equal(found,4,"Four visible Engineering craft costs from 1 to 75")
 end
-for _, width in ipairs({640,1280}) do
+for _, width in ipairs({640,918,1024,1280}) do
   frame:SetSize(width,790)
   frame:RunScript("OnSizeChanged",width,790)
   wow.flushTimers()
@@ -302,7 +310,7 @@ for _, row in ipairs(frame.steps) do
     if row.learning then
       checkedLearning = row.learnPrice:IsShown() and row.learnPrice:GetText() == "Free"
     else
-      checkedMissing = row.copper == nil and row.cost:GetText() == "Price missing"
+      checkedMissing = row.copper == nil and row.cost:GetText():find("Price missing", 1, true)
       assert(row.recipe:GetText():match(" x%d+$"), "Missing prices still show the expected craft count")
     end
   end
@@ -331,7 +339,7 @@ print("PASS four Engineering craft costs, three Keep counts and Rough Stone repr
 wow.professions = {{name = "Blacksmithing", rank = 245, maximum = 300, skillLine = 164}}
 slash("blacksmithing")
 wow.slider:SetValue(270)
-for _, width in ipairs({640, 1120, 1280, 1600}) do
+for _, width in ipairs({640, 918, 1024, 1120, 1280, 1600}) do
   frame:SetSize(width, 790)
   frame:RunScript("OnSizeChanged", width, 790)
   wow.flushTimers()
@@ -416,3 +424,71 @@ assert(essence.isSelected, "Expected cheaper essence on the right: " .. dust.pri
 choiceRow("enchant-21").choicePanels[1]:RunScript("OnClick", "LeftButton")
 assert(choiceRow("enchant-21").choicePanels[1].isSelected, "Picking dust keeps it on the left")
 print("PASS Enchanting heading order, centered gaps, compact reflow and selection")
+-- Reproduce the compact layouts from the Alchemy and Blacksmithing screenshots.
+do
+  local function resizeTo(width)
+    frame:SetSize(width,790)
+    frame:RunScript("OnSizeChanged",width,790)
+    wow.flushTimers()
+  end
+  local function checkGuide(profession, recipe, learning)
+    slash(profession)
+    wow.slider:SetValue(profession == "alchemy" and 75 or 300)
+    wow.flushTimers()
+    for _, width in ipairs({918,frame.resizeBounds[1],640,1280}) do
+      resizeTo(width)
+      local viewport = frame.stepScroll
+      local headingTop = -viewport.testLeftAnchor[2] - frame.estimateHeading.testRightAnchor[4]
+      wow.equal(headingTop,12,"Estimates aligns with Skill and Recipe at "..width)
+      local check = frame.pickCheapest
+      local point = check.testCheckAnchor
+      local checkWidth = check:GetWidth() + 3 + check.captionWidth
+      if point[1] == "LEFT" then
+        local recipeHeading = point[2]
+        local checkRight = recipeHeading.testLeftAnchor[1] + recipeHeading:GetWidth() + point[4] + checkWidth
+        local estimateLeft = viewport.testLeftAnchor[1] + viewport:GetWidth() - 8 - frame.estimateHeading:GetWidth()
+        assert(checkRight + 8 <= estimateLeft, "Checkbox label clears Estimates")
+      else
+        wow.equal(point[1],"TOPLEFT","Checkbox wraps into a dedicated header line")
+        assert(-point[3] >= headingTop + frame.estimateHeading:GetStringHeight())
+        assert(point[2] + checkWidth <= viewport.testLeftAnchor[1] + viewport:GetWidth())
+        assert(-point[3] + check:GetHeight() <= -viewport.testLeftAnchor[2])
+      end
+      if width >= 918 then
+        wow.equal(viewport.testLeftAnchor[2],-37,"One header line at "..width)
+      end
+      local found = false
+      for i,row in ipairs(frame.steps) do
+        if row:IsShown() and row.searchName == recipe and not row.learning and not row.pathSelector then
+          found = true
+          local right = leftAnchor(row.cost)
+          wow.equal(not not row.hasLearningLine,learning,"Correct acquisition state for screenshot case")
+          if width >= 918 then
+            wow.equal(right[2],row.recipe.testLeftAnchor[2],recipe.." cost and duration share the recipe line at "..width)
+            assert(row.recipe:GetUnboundedStringWidth() <= row.recipe:GetWidth(), "Name fits on the first line")
+            assert(row.recipe.testLeftAnchor[1] + row.recipe:GetWidth() <= right[1])
+            assert(row:GetHeight() <= (learning and 32 or 40), "No extra vertical estimate space")
+            if learning then
+              local source = frame.steps[i + 1]
+              assert(source.learning and source:IsShown() and source.learnPrice:IsShown())
+              wow.equal(source.offset,row.offset + row:GetHeight(),"Source immediately follows recipe")
+            end
+          end
+          assert(right[1] >= 0 and right[1]+row.cost:GetWidth() <= viewport:GetWidth())
+          assert(-right[2] + row.cost:GetStringHeight() <= row:GetHeight())
+          assert(row.cost:GetText():find("·",1,true), "Duration is still displayed with cost")
+          break
+        end
+      end
+      assert(found, "Missing "..recipe)
+    end
+  end
+  wow.professions = {}
+  checkGuide("alchemy","Elixir of Minor Force",true)
+  wow.professions = {{name="Blacksmithing",rank=299,maximum=300,skillLine=164}}
+  ForeverProfessionPlannerSettings.pickCheapest = false
+  ForeverProfessionPlannerSettings.recipeChoices.Blacksmithing = {["smith-270"]="radiant"}
+  C_SpellBook = { IsSpellKnown = function(id) return id == addon.acquisition.Blacksmithing["Radiant Leggings"].spellID end }
+  checkGuide("blacksmithing","Radiant Leggings",false)
+end
+print("PASS measured header and compact recipe rows for unlearned Alchemy and Radiant Leggings at saved, minimum and wide sizes")

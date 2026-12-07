@@ -6,11 +6,11 @@ Plan Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leathe
 
 ## Getting started
 
-1. Open the planner with `/fpt`, the book tab in Blizzard’s Professions window, or a command such as `/fpt cooking`.
+1. Open the planner with `/fpt`, the **FPT** tab in Blizzard’s Professions window, or a command such as `/fpt cooking`.
 2. Choose a profession. Gold borders mark professions your character knows. The planner opens its WoW-Professions Forever leveling guide. You can preview an unlearned profession from skill 1.
 3. Click **300** to plan through the cap. Selecting a profession initially sets the target to its next milestone. The slider also accepts intermediate targets.
 
-The default window expands to fit the screen up to 1280 × 790. Drag the bottom-right corner to save your own size. Each recipe’s **Estimates** column shows its remaining craft count, total material cost in coins, and next-craft skill-up chance when applicable. **Shopping** stays visible on the right.
+The default window expands to fit the screen up to 1024 × 790. Drag the bottom-right corner to save your own size. Each recipe’s **Estimates** column shows its remaining craft count, total material cost in coins, the time for the remaining casts, and next-craft skill-up chance when applicable. **Shopping** stays visible on the right.
 
 ## Choosing a path
 
@@ -26,7 +26,7 @@ Learning rows say **From Trainer** for recipes taught by interchangeable profess
 
 The Estimates column shows a green recipe’s chance of a skill point on the next craft at your character’s current skill. The planner reads your character’s learned Legacy rank automatically. The remaining craft count accounts for how the odds change at successive skill points. FPT models the base chance between yellow and gray as `(gray − skill) / (gray − yellow)` and adds four percentage points per perk rank, capped at 100%. Gray recipes give no skill gain. The exact server-side perk calculation is unconfirmed. [Community skill-up calculator](https://undying.app/professions/calculator)
 
-Save crafts marked **Keep ×N** for later steps. **Made** tracks successful crafts on the current plan, including those that gave no skill point. **Est. crafting** totals the remaining casts, counting each batch once. FPT reads the exact crafting spell from the client, with verified base cast times for all 193 guide recipes from Forever build 1.60.1.71139. Travel, cooldown waits, and delays between casts are outside the estimate. A missing duration is shown as unknown.
+Save crafts marked **Keep ×N** for later steps. While crafting, the bar below **Skill target** shows the recipe, its chance to skill up when known, and the time left on the cast. Click a recipe to open it with the remaining cast count filled in, up to what your materials allow. You can edit the quantity before clicking **Create**. The center of a tracked recipe row shows your successful casts against the published WoW Professions count for that skill range. Each successful cast counts once, including casts without a skill gain. At completion, **Lucky** means at least 10% fewer casts and **Unlucky** means at least 10% more, after rounding to the nearest whole percent. Other completed comparisons show **On target**. Tracking starts at login and saves by character, even with the planner closed. Partial ranges, mixed recipes, and earlier untracked completions have no comparison. A check mark identifies a finished step. **Est. crafting** totals the remaining casts, counting each batch once. FPT reads the exact crafting spell from the client, with verified base cast times for all 193 guide recipes from Forever build 1.60.1.71139. Travel, cooldown waits, and delays between casts are outside the estimate. A missing duration is shown as unknown.
 
 At a trainable skill cap, the profession tab shows the rank, character level and directions for your faction. Click the pin beside the trainer’s location to place a waypoint where supported. **View plan** opens the guide and shopping list so you can plan past the cap.
 
@@ -58,6 +58,6 @@ pnpm test
 
 The source check prints the branch, revision, and both TOC versions, then compares the preview files with the WoW Forever installation using the `wow-addon-dev` skill's comparator. It is read-only. Exit codes are `0` for a match, `1` for file differences, and `2` for a setup error. Use `-InstalledDirectory` for a different installed `ForeverProfessionPlanner` folder, or `-CompareScript` for a comparator in a different location.
 
-The suite parses Lua 5.1 and loads the runtime files in TOC order with mocked WoW and auction APIs. It exercises path choices, cast durations, acquisition, prices, auction scans, recipe selection, and window layout.
+The suite checks Lua 5.1 syntax and the 60-upvalue limit for each function, then loads the runtime files in TOC order with mocked WoW and auction APIs. It exercises path choices, cast durations, acquisition, prices, auction scans, recipe selection, and window layout.
 
 To regenerate the guide data from the recipe book and guide definitions, run `node scripts/build-addon.cjs`. To refresh the verified craft times, run `node scripts/update-craft-times.cjs` first. It accepts a directory of matching DB2 CSV exports for offline use.

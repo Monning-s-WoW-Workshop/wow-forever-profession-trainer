@@ -63,20 +63,33 @@ wow.professions = {{name="Tailoring",skillLine=197,rank=140,maximum=225}}
 SlashCmdList.FOREVERPROFESSIONTRAINER("tailoring")
 wow.slider:SetValue(145)
 local frame = ForeverProfessionPlannerFrame
+local function rowTime(text)
+  for _, row in ipairs(frame.steps) do
+    if row:IsShown() and row.details and row.details.spellID == 3865 and not row.learning then
+      assert(row.cost:IsShown() and row.cost:GetText():find("·  "..text.."|r",1,true), "Time beside row cost: "..text)
+      return
+    end
+  end
+  error("Missing Mageweave row")
+end
+rowTime("40s")
 assert(frame.craftingTime:GetText():find("40s",1,true),"Five Bolts of Mageweave take forty seconds")
 responses[3865] = {spellID=3865,castTime=1500}
 wow.event(frame,"SPELL_DATA_LOAD_RESULT",3865,true)
 wow.flushTimers()
 assert(frame.craftingTime:GetText():find("8s",1,true),"Late cast data updates the visible time")
+rowTime("8s")
 responses[3865].castTime = 0
 wow.event(frame,"UNIT_SPELL_HASTE","player")
 wow.flushTimers()
 assert(frame.craftingTime:GetText():find("0s",1,true),"A verified instant craft is zero")
+rowTime("0s")
 local saved = byID[3865]
 responses[3865],byID[3865]=nil,nil
 wow.event(frame,"PLAYER_EQUIPMENT_CHANGED",16)
 wow.flushTimers()
 assert(frame.craftingTime:GetText():find("Unknown",1,true),"An unavailable duration is visible as unknown")
+rowTime("Unknown")
 byID[3865]=saved
 print(("PASS %d Forever crafting spell durations (%d at three seconds), batches, spell identity, zero/unknown and live estimate refresh"):format(coverage,short))
 

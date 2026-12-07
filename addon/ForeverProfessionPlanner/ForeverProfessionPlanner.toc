@@ -2,9 +2,10 @@
 ## Title: Forever Profession Trainer
 ## IconTexture: Interface\AddOns\ForeverProfessionPlanner\Media\AddonIcon
 ## Notes: WoW-Professions Forever guides with selectable paths, recipe acquisition and auction shopping lists.
-## Version: 0.4.9
+## Version: 0.4.10
 ## OptionalDeps: Auctionator, TradeSkillMaster, Auctioneer, Auc-Advanced, BootyBayBroker
 ## SavedVariables: ForeverProfessionPlannerSettings
+## SavedVariablesPerCharacter: ForeverProfessionTrainerCraftHistory
 
 Routes.lua
 Prices.lua
@@ -12,5 +13,6 @@ LegacyRank.lua
 Quotes.lua
 RecipeIcons.lua
 Planner.lua
+CraftHistory.lua
 BaltoTheme.lua
 CharacterScripts.lua

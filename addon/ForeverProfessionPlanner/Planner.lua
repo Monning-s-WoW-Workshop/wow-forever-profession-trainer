@@ -15,7 +15,7 @@ local professionIcons = {
 }
 addon.professionIcons = professionIcons
 local gameIconPath = "Interface\\Icons\\"
-local plannerIcon = gameIconPath .. "INV_Misc_Book_09"
+local plannerIcon = "Interface\\AddOns\\ForeverProfessionPlanner\\Media\\AddonIcon"
 -- Trainer locations and outdoor map coordinates follow the WoW Professions, Method, and Icy Veins Forever guides.
 local nextRanks = {
   [75] = { name = "Journeyman", skill = 50, level = 10 },
@@ -177,7 +177,7 @@ local rowPadding = 8
 local targetStep = 5
 local defaultTarget, maxTarget = 75, 300
 local skillMilestones = { defaultTarget, 150, 225, maxTarget }
-local defaultWindowWidth, defaultWindowHeight = 1280, 790
+local defaultWindowWidth, defaultWindowHeight = 1024, 790
 local stepColumns = { skill = 14, icon = 83, recipe = 115 }
 local anchoredPlans = {}
 local selectedPlan
@@ -291,6 +291,7 @@ local function labeledCheckButton(parent, caption, tooltip, onClick, after)
   title:SetText(caption)
   local labelWidth = math.ceil(title:GetUnboundedStringWidth()) + 2
   title:SetWidth(labelWidth)
+  check.captionWidth = labelWidth
   if after then
     check:SetPoint("LEFT", after, "RIGHT", 10, 0)
   else
@@ -680,10 +681,12 @@ local function coinAmount(copper)
   return table.concat(parts, " ")
 end
 
+local function chancePercent(chance)
+  return (("%.1f"):format(chance * 100):gsub("%.0$", "")) .. "%"
+end
+
 local function chanceText(detail)
-  if not detail or not detail.chance then return "" end
-  local percent = ("%.1f"):format(detail.chance * 100):gsub("%.0$", "")
-  return percent .. "% skill-up chance"
+  return detail and detail.chance and (chancePercent(detail.chance) .. " skill-up chance") or ""
 end
 
 local function learningCaption(data, source)
@@ -850,21 +853,21 @@ local function addStepRow()
   row.chance:ClearAllPoints()
   row.chance:SetJustifyH("RIGHT")
   row.cost:SetWordWrap(false)
+  row.comparison = label(row, fonts.caption, 0, 0, 1)
+  row.comparison:SetJustifyH("CENTER")
+  row.comparison:SetWordWrap(true)
   row.keep = label(row, fonts.caption, stepColumns.recipe, 5, 1)
   row.keep:SetWordWrap(true)
   paint(row.keep, colors.muted)
-  row.made = label(row, fonts.note, 0, 0, 82)
-  row.made:ClearAllPoints()
-  row.made:SetPoint("TOPRIGHT", -28, -(rowPadding + centeredFontInset(row.icon:GetHeight(), fonts.note)))
-  row.made:SetJustifyH("RIGHT")
-  paint(row.made, colors.complete)
   row.check = row:CreateTexture(nil, "ARTWORK")
   row.check:SetSize(16, 16)
   row.check:SetPoint("TOPRIGHT", -rowPadding, -(rowPadding + (row.icon:GetHeight() - row.check:GetHeight()) / 2))
   row.check:SetTexture("Interface\\Buttons\\UI-CheckBox-Check")
   row.choicePanels = {}
   row:SetScript("OnClick", function(self)
-    if not self.pathSelector then searchRecipe(self.profession, self.searchName, self.details and self.details.spellID) end
+    if not self.pathSelector then
+      searchRecipe(self.profession, self.searchName, self.details and self.details.spellID, self.remainingCasts)
+    end
   end)
   frame.steps[#frame.steps + 1] = row
 end
@@ -989,8 +992,11 @@ local function learnedProfessions()
   return learned
 end
 
+addon.ProfessionSkillLines = professionSkillLines
+addon.LearnedProfessions = learnedProfessions
+
 local recipeSearchRequest = 0
-searchRecipe = function(profession, recipe, spellID)
+searchRecipe = function(profession, recipe, spellID, remainingCasts)
   recipeSearchRequest = recipeSearchRequest + 1
   local request = recipeSearchRequest
   local line = professionSkillLines[profession]
@@ -1062,6 +1068,15 @@ searchRecipe = function(profession, recipe, spellID)
           end
           if match and match.learned ~= false and page.SelectRecipe then
             page:SelectRecipe(match, false)
+            -- SelectRecipe synchronously validates the schematic and resets its quantity.
+            -- Apply once, after that reset, only to the enabled spinner for this recipe.
+            local form, spinner = page.SchematicForm, page.CreateMultipleInputBox
+            local selected = form and form:GetRecipeInfo()
+            if remainingCasts and remainingCasts > 0 and selected and selected.recipeID == match.recipeID
+              and selected.learned and selected.canCreateMultiple and spinner and spinner:IsShown() and spinner:IsEnabled() then
+              local craftable = page:GetCraftableCount()
+              if craftable > 0 then spinner:SetValue(math.min(remainingCasts, craftable)) end
+            end
             return
           elseif match and match.learned == false then
             print(plannerTitle .. ": Learn " .. recipe .. ". " .. how())
@@ -1080,14 +1095,60 @@ searchRecipe = function(profession, recipe, spellID)
   C_Timer.After(0, selectWhenReady)
 end
 
+local function craftingSkillUpChance(name, spellID, skills)
+  for profession, recipes in pairs(addon.acquisition) do
+    local skill = skills[professionSkillLines[profession]]
+    if skill then
+      local recipe = recipes[name]
+      if spellID and (not recipe or recipe.spellID ~= spellID) then
+        recipe = nil
+        for _, candidate in pairs(recipes) do
+          if candidate.spellID == spellID then recipe = candidate; break end
+        end
+      end
+      if recipe then
+        local chance = addon.SkillUpChance(skill.rank, recipe.yellow, recipe.gray, addon.GetOvertimeRank())
+        if chance and skill.maximum and skill.rank >= skill.maximum then return 0 end
+        return chance
+      end
+    end
+  end
+end
+
+local function updateCastProgress(bar)
+  local remaining = bar.finish - GetTime()
+  if remaining <= 0 then bar:Hide(); return end
+  bar:SetValue(bar.finish - bar.start - remaining)
+  local tenths = math.ceil(remaining * 10)
+  if tenths ~= bar.tenths then
+    bar.timer:SetFormattedText("%.1fs", tenths / 10)
+    bar.tenths = tenths
+  end
+end
+
 local function trackCraftingCast(self)
-  local guide = active and anchoredPlans[active]
-  if not guide then return end
-  local name, _, _, startTime, _, isTradeSkill, castID, _, spellID = UnitCastingInfo("player")
+  local bar = self.castBar
+  local name, _, _, startTime, endTime, isTradeSkill, castID, _, spellID = UnitCastingInfo("player")
   if (issecretvalue and (issecretvalue(name) or issecretvalue(startTime) or issecretvalue(castID)
-      or issecretvalue(isTradeSkill) or issecretvalue(spellID))) or not isTradeSkill then return end
-  if not castID or not startTime or not name or (self.craftingCast and self.craftingCast.id == castID) then return end
-  local skill = learnedProfessions()[professionSkillLines[guide.plan.name]]
+      or issecretvalue(isTradeSkill) or issecretvalue(spellID))) or not isTradeSkill or not castID or not startTime or not name then
+    bar:Hide()
+    return
+  end
+  local skills = learnedProfessions()
+  if active and not debugSelected and self:IsShown() and not (issecretvalue and issecretvalue(endTime))
+    and endTime and endTime > startTime and endTime > GetTime() * 1000 and castID ~= bar.finishedID then
+    local chance = craftingSkillUpChance(name, spellID, skills)
+    bar.label:SetText(chance and (name .. "  " .. chancePercent(chance) .. " chance to skill up") or name)
+    bar.id, bar.start, bar.finish = castID, startTime / 1000, endTime / 1000
+    bar:SetMinMaxValues(0, bar.finish - bar.start)
+    updateCastProgress(bar)
+    bar:Show()
+  else
+    bar:Hide()
+  end
+  local guide = active and anchoredPlans[active]
+  if not guide or (self.craftingCast and self.craftingCast.id == castID) then return end
+  local skill = skills[professionSkillLines[guide.plan.name]]
   if not skill or skill.rank >= guide.plan.cap then return end
 
   local recipe = name:lower()
@@ -1221,14 +1282,10 @@ local function renderPaths(row, choice)
   end
 end
 
--- Size the window for the full set of estimates, even on a route with no odds.
+-- The resize minimum still accommodates the full estimates. Rows use their rendered content below.
 local costWidth, chanceWidth = 144, 146
 local estimateWidth
 local panelSizing = { outer = 36, gap = 10, guideInsets = 36, shoppingShare = 0.30, shoppingMin = 248, recipeMin = 180 }
-
-local function inlineGuideWidth()
-  return stepColumns.recipe + panelSizing.recipeMin + 2 * rowPadding + estimateWidth
-end
 
 local function measureEstimateColumns(parent)
   local ruler = parent:CreateFontString(nil, "OVERLAY")
@@ -1243,8 +1300,19 @@ local function measureEstimateColumns(parent)
   ruler:SetFontObject(fonts.caption)
   ruler:SetText("99.9% skill-up chance")
   chanceWidth = math.max(chanceWidth, math.ceil(ruler:GetUnboundedStringWidth()) + 8)
+  ruler:SetText("  ·  999m 59s")
+  estimateWidth = costWidth + chanceWidth + math.ceil(ruler:GetUnboundedStringWidth())
   ruler:Hide()
-  estimateWidth = costWidth + chanceWidth
+end
+
+local function updateRowDuration(row, plan)
+  local id = row.details and row.details.spellID
+  local duration = plan.castTimes[id]
+  local text = row.remainingCasts and formatDuration(duration and duration * row.remainingCasts)
+  if row.durationText ~= text then
+    row.durationText = text
+    row.fittedWidth = nil
+  end
 end
 
 local function fitRowCost(row, width)
@@ -1264,6 +1332,14 @@ local function fitRowCost(row, width)
       or gold >= 1000 and ("%.3gK"):format(gold / 1000) or ("%.3g"):format(gold)
     row.cost:SetText(sign .. amount .. "|TInterface\\MoneyFrame\\UI-GoldIcon:12:12:1:0|t")
   end
+  if row.durationText then
+    row.cost:SetText(row.cost:GetText() .. "  |cffc8bca5·  " .. row.durationText .. "|r")
+  end
+end
+
+local function estimateColumns(cost, chance)
+  local chanceSpace = chance > 0 and chance + rowPadding or 0
+  return { cost = cost, chance = chance, chanceSpace = chanceSpace, width = cost + chanceSpace }
 end
 
 local function measureRouteEstimates(rows)
@@ -1272,14 +1348,13 @@ local function measureRouteEstimates(rows)
     if not row:IsShown() then break end
     if row.cost:IsShown() then
       fitRowCost(row, costWidth - 6)
-      cost = math.max(cost, math.ceil(row.cost:GetUnboundedStringWidth()) + 1)
-      if row.chance:GetText() ~= "" then
-        chance = math.max(chance, math.ceil(row.chance:GetUnboundedStringWidth()) + 1)
-      end
+      row.costInk = math.ceil(row.cost:GetUnboundedStringWidth()) + 1
+      row.chanceInk = row.chance:GetText() ~= "" and math.ceil(row.chance:GetUnboundedStringWidth()) + 1 or 0
+      cost = math.max(cost, row.costInk)
+      chance = math.max(chance, row.chanceInk)
     end
   end
-  local chanceSpace = chance > 0 and chance + rowPadding or 0
-  return { cost = cost, chance = chance, chanceSpace = chanceSpace, width = cost + chanceSpace }
+  return estimateColumns(cost, chance)
 end
 
 local function layoutRowEstimate(row, width, top, columns)
@@ -1287,22 +1362,50 @@ local function layoutRowEstimate(row, width, top, columns)
   local costRight = -rowPadding - (wrapChance and 0 or columns.chanceSpace)
   row.cost:SetPoint("TOPRIGHT", costRight, -top)
   row.cost:SetWidth(columns.cost)
-  local chanceTop = wrapChance and top + 17 or top
+  local costBottom = top + math.ceil(row.cost:GetStringHeight())
+  local chanceTop = wrapChance and row.chanceInk > 0 and costBottom + 2 or top
   row.chance:SetPoint("TOPRIGHT", -rowPadding, -chanceTop)
   row.chance:SetWidth(columns.chance)
-  return chanceTop + 17
+  if row.chanceInk == 0 then return costBottom end
+  return math.max(costBottom, chanceTop + math.ceil(row.chance:GetStringHeight()))
 end
 
 local function layoutCraft(row, width, columns)
   local recipeTop = rowPadding + centeredFontInset(row.icon:GetHeight(), fonts.body)
   local captionTop = rowPadding + centeredFontInset(row.icon:GetHeight(), fonts.caption)
   row.skill:SetPoint("TOPLEFT", stepColumns.skill, -captionTop)
-  local inline = width >= inlineGuideWidth()
+  local recipeInk = math.ceil(row.recipe:GetUnboundedStringWidth()) + 1
+  local nameSpace = math.min(recipeInk, panelSizing.recipeMin)
+  local available = width - stepColumns.recipe - 2 * rowPadding
+  local inline = false
+  if row.cost:IsShown() then
+    -- Keep the shared columns where they fit. A short estimate can reclaim
+    -- another row's unused price or chance space to stay beside its recipe.
+    if row.comparison:IsShown() or recipeInk + columns.width > available then
+      local own = estimateColumns(row.costInk, row.chanceInk)
+      if row.comparison:IsShown() or columns.width > width - 2 * rowPadding
+        or recipeInk + own.width <= available or nameSpace + columns.width > available then
+        columns = own
+      end
+    end
+    inline = nameSpace + columns.width <= available
+  end
   local right = width - rowPadding
   if row.check:IsShown() then
-    right = right - (row.made:IsShown() and 110 or 24)
+    right = right - row.check:GetWidth() - rowPadding
   elseif inline then
     right = right - columns.width - rowPadding
+  end
+  local stackComparison = false
+  if row.comparison:IsShown() then
+    local ink = math.ceil(row.comparison:GetUnboundedStringWidth()) + 2
+    local left = math.floor((width - ink) / 2)
+    stackComparison = left - stepColumns.recipe - rowPadding < nameSpace or left + ink + rowPadding > right
+    if not stackComparison then
+      row.comparison:SetPoint("TOPLEFT", left, -captionTop)
+      row.comparison:SetWidth(ink)
+      right = left - rowPadding
+    end
   end
   row.recipe:SetWidth(math.max(1, right - stepColumns.recipe))
   row.recipe:SetPoint("TOPLEFT", stepColumns.recipe, -recipeTop)
@@ -1314,6 +1417,13 @@ local function layoutCraft(row, width, columns)
     row.keep:SetWidth(keepWidth)
     row.keep:SetPoint("TOPLEFT", beside and keepX or stepColumns.recipe, beside and -captionTop or -bottom)
     if not beside then bottom = bottom + math.ceil(row.keep:GetStringHeight()) + 2 end
+  end
+  if stackComparison then
+    -- Give the comparison a centered line when the name or the estimates need the space.
+    -- Inline estimates still occupy the first line at wide window sizes.
+    row.comparison:SetPoint("TOPLEFT", rowPadding, -bottom)
+    row.comparison:SetWidth(math.max(1, width - 2 * rowPadding))
+    bottom = bottom + math.ceil(row.comparison:GetStringHeight()) + 4
   end
   if row.cost:IsShown() then
     local estimateBottom = layoutRowEstimate(row, width, inline and captionTop or bottom, columns)
@@ -1776,7 +1886,6 @@ showRoute = function(index, keepScroll, resetPlan)
         bindRecipeIcon(row, step.details or step, row.acquisition, step.item or step.recipe, profession, step.learn, complete)
       end
       row.check:SetShown(craft and not not complete)
-      row.made:SetShown(craft and not not (complete and made))
       if step.pathSelector then
         row.background:SetColorTexture(0.12, 0.19, 0.26, 1)
       elseif current then
@@ -1798,8 +1907,18 @@ showRoute = function(index, keepScroll, resetPlan)
       if craft and not complete then
         remaining, copper = remainingCraft(step, made)
       end
+      local comparison
+      if craft and not step.prep and (complete or current) and skill then
+        local spell = step.details and step.details.spellID
+        comparison = addon.GetCraftComparison(profession, spell, step.from, step.to)
+      end
+      row.comparison:SetShown(comparison ~= nil)
+      row.comparison:SetText(comparison or "")
+      row.remainingCasts = remaining
+      updateRowDuration(row, route)
       if craft then
-        row.recipe:SetText(remaining and (step.recipe .. " x" .. remaining) or step.recipe)
+        local quantity = remaining or step.crafts
+        row.recipe:SetText(quantity and (step.recipe .. " x" .. quantity) or step.recipe)
       elseif step.pathSelector then
         row.recipe:SetText(step.choice.name or "Choose a path")
       end
@@ -1824,7 +1943,6 @@ showRoute = function(index, keepScroll, resetPlan)
         row.fallback:SetText(hint)
       end
       if row.fallback then row.fallback:SetShown(not not hint) end
-      if made then row.made:SetText("Made ×" .. made) end
       if row.copper ~= copper then row.fittedWidth = nil end
       row.copper = copper
       row.chance:SetText(remaining and chanceText(step.details) or "")
@@ -1944,6 +2062,7 @@ local function showDebugPage()
   frame.clearSkillFeedback()
   frame.targetControls:Show()
   frame.syncTarget(100, 74, 74)
+  frame.castBar:Hide()
   frame.debugPage:Show()
 end
 
@@ -1979,7 +2098,8 @@ local function setPlannerSize(professions, width, height)
   if professions and professions.ProfessionsOverviewTab then
     frame:SetScale(professions:GetEffectiveScale() / UIParent:GetEffectiveScale())
   end
-  local guideSpace = inlineGuideWidth() + panelSizing.guideInsets + panelSizing.gap
+  local guideSpace = math.max(stepColumns.recipe + panelSizing.recipeMin, estimateWidth)
+    + 2 * rowPadding + panelSizing.guideInsets + panelSizing.gap
   local minWidth = panelSizing.outer + math.max(guideSpace + panelSizing.shoppingMin,
     math.ceil(guideSpace / (1 - panelSizing.shoppingShare)))
   local minHeight = 560
@@ -1991,6 +2111,134 @@ local function setPlannerSize(professions, width, height)
   frame:SetResizeBounds(minWidth, minHeight, maxWidth, maxHeight)
   frame:SetSize(math.min(maxWidth, math.max(minWidth, width or defaultWindowWidth)),
     math.min(maxHeight, math.max(minHeight, height or defaultWindowHeight)))
+end
+
+local function registerPlannerEvents(scheduleRefresh)
+  frame:RegisterEvent("BAG_UPDATE_DELAYED")
+  frame:RegisterEvent("SKILL_LINES_CHANGED")
+  frame:RegisterEvent("CHAT_MSG_SKILL")
+  frame:RegisterEvent("TRADE_SKILL_LIST_UPDATE")
+  frame:RegisterEvent("TRADE_SKILL_DETAILS_UPDATE")
+  frame:RegisterEvent("TRADE_SKILL_ITEM_CRAFTED_RESULT")
+  frame:RegisterEvent("NEW_RECIPE_LEARNED")
+  frame:RegisterEvent("SPELLS_CHANGED")
+  frame:RegisterEvent("ITEM_DATA_LOAD_RESULT")
+  frame:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+  frame:RegisterEvent("SPELL_DATA_LOAD_RESULT")
+  frame:RegisterEvent("BN_CONNECTED")
+  frame:RegisterEvent("BN_INFO_CHANGED")
+  frame:RegisterUnitEvent("UNIT_SPELL_HASTE", "player")
+  frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
+  frame:RegisterUnitEvent("UNIT_SPELLCAST_START", "player")
+  frame:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
+  frame:RegisterUnitEvent("UNIT_SPELLCAST_DELAYED", "player")
+  frame:RegisterUnitEvent("UNIT_SPELLCAST_STOP", "player")
+  frame:RegisterUnitEvent("UNIT_SPELLCAST_INTERRUPTED", "player")
+  frame:RegisterUnitEvent("UNIT_SPELLCAST_FAILED", "player")
+  local timeRefreshPending
+  local function scheduleCraftTimeRefresh()
+    if timeRefreshPending or not selectedPlan or not frame:IsShown() or debugSelected then return end
+    timeRefreshPending = true
+    C_Timer.After(0, function()
+      timeRefreshPending = nil
+      local guide = active and anchoredPlans[active]
+      if guide and guide.plan == selectedPlan and frame:IsShown() and not debugSelected then
+        guide.craftingTime = formatDuration(addon.GetCraftingMilliseconds(guide.plan))
+        frame.craftingTime:SetText("Est. crafting  |cfff7ead1" .. guide.craftingTime .. "|r")
+        for _, row in ipairs(frame.steps) do
+          if row:IsShown() and row.remainingCasts then updateRowDuration(row, guide.plan) end
+        end
+        frame.layoutShopping()
+      end
+    end)
+  end
+  frame:SetScript("OnEvent", function(self, event, ...)
+    if event == "UNIT_SPELL_HASTE" or event == "PLAYER_EQUIPMENT_CHANGED" then
+      scheduleCraftTimeRefresh()
+      return
+    end
+    if event == "ITEM_DATA_LOAD_RESULT" or event == "GET_ITEM_INFO_RECEIVED" or event == "SPELL_DATA_LOAD_RESULT" then
+      local id, success = ...
+      local isSpell = event == "SPELL_DATA_LOAD_RESULT"
+      addon.RefreshHoveredRecipe(isSpell, id, success)
+      if isSpell and success and selectedPlan and selectedPlan.pendingCastTimes and selectedPlan.pendingCastTimes[id] then
+        scheduleCraftTimeRefresh()
+      end
+      local refreshName = isSpell and pendingPathNames[id]
+      if refreshName then pendingPathNames[id] = nil end
+      local refreshIcon = addon.IconDataReady(isSpell, id, success)
+      if refreshIcon or (refreshName and success ~= false) then
+        for row in pairs(iconRows) do
+          if (isSpell and row.iconSpellID == id) or (not isSpell and row.iconItemID == id) then
+            if refreshIcon then paintIcon(row) end
+            if refreshName and row.optionID and row:IsShown() and row:GetParent():IsShown() then
+              if paintPathName(row) then frame.requestRowLayout() end
+            end
+          end
+        end
+      end
+      return
+    end
+    if event == "UNIT_SPELLCAST_START" or event == "UNIT_SPELLCAST_DELAYED" then
+      trackCraftingCast(self)
+      return
+    end
+    if event == "UNIT_SPELLCAST_STOP" or event == "UNIT_SPELLCAST_INTERRUPTED" or event == "UNIT_SPELLCAST_FAILED"
+      or event == "UNIT_SPELLCAST_SUCCEEDED" then
+      local _, id = ...
+      if not (issecretvalue and issecretvalue(id)) and id and id == self.castBar.id then
+        self.castBar.finishedID = id
+        self.castBar:Hide()
+      end
+      if event ~= "UNIT_SPELLCAST_SUCCEEDED" then return end
+    end
+    if event == "UNIT_SPELLCAST_SUCCEEDED" then
+      local cast = self.craftingCast
+      local _, castID = ...
+      if not cast or cast.finished or (issecretvalue and issecretvalue(castID)) or castID ~= cast.id then return end
+      cast.finished = true
+      local made = cast.guide.made
+      made[cast.step] = (made[cast.step] or 0) + 1
+      local plan = cast.guide.plan
+      for group, option in pairs(cast.paths) do
+        if plan.source.selectedPaths[group] == option then
+          plan.startedPaths[group] = option
+        end
+      end
+      local elapsed = GetTime() * 1000 - cast.startTime
+      if elapsed > 0 and self:IsShown() and not debugSelected and anchoredPlans[active] == cast.guide then
+        showCraftingFeedback(self, elapsed)
+      end
+      if not cast.step.prep and next(cast.before) then
+        C_Timer.After(0.5, function()
+          if not self:IsShown() or debugSelected or anchoredPlans[active] ~= cast.guide then return end
+          local current = learnedProfessions()[professionSkillLines[cast.guide.plan.name]]
+          if not current or current.rank ~= cast.rank then return end
+          local getCount = C_Item and C_Item.GetItemCount or GetItemCount
+          if not getCount then return end
+          local losses = {}
+          for key, count in pairs(cast.before) do
+            local difference = count - (getCount(key, false) or 0)
+            if difference > 0 then losses[key] = difference end
+          end
+          showRoute(active, true)
+          showMaterialLosses(losses)
+        end)
+      end
+    end
+    if event == "BAG_UPDATE_DELAYED" and active and anchoredPlans[active] then
+      anchoredPlans[active].checkBags = true
+    end
+    if event == "NEW_RECIPE_LEARNED" or event == "TRADE_SKILL_LIST_UPDATE" then
+      for _, guide in pairs(anchoredPlans) do guide.refreshInputs = true end
+    end
+    if not self:IsShown() then return end
+    if event == "BN_CONNECTED" or event == "BN_INFO_CHANGED" then
+      refreshDebugTab(self)
+      return
+    end
+    scheduleRefresh()
+  end)
 end
 
 local function createPlanner()
@@ -2109,7 +2357,8 @@ local function createPlanner()
   end)
 
   local body = CreateFrame("Frame", nil, frame)
-  body:SetAllPoints()
+  body:SetPoint("TOPLEFT")
+  body:SetPoint("BOTTOMRIGHT")
   frame.planPage = body
   local targetControls = insetPanel(frame, "TOPLEFT", 18, contentTop)
   targetControls:SetPoint("TOPRIGHT", -18, -contentTop)
@@ -2141,6 +2390,33 @@ local function createPlanner()
 
   frame.craftingFeedbackAnimation = floatAndFade(frame.craftingFeedback, 24, 1.2, 0.35)
   frame:HookScript("OnHide", clearCraftingFeedback)
+
+  do
+    local bar = CreateFrame("StatusBar", nil, targetControls)
+    frame.castBar = bar
+    bar:SetPoint("TOPLEFT", 13, -targetControlsHeight)
+    bar:SetPoint("TOPRIGHT", -13, -targetControlsHeight)
+    bar:SetHeight(20)
+    bar:SetStatusBarTexture("Interface\\Buttons\\WHITE8X8")
+    bar:SetStatusBarColor(0.42, 0.30, 0.13)
+    local background = bar:CreateTexture(nil, "BACKGROUND")
+    background:SetAllPoints()
+    background:SetColorTexture(0.11, 0.09, 0.06, 1)
+    bar.timer = bar:CreateFontString(nil, "OVERLAY")
+    bar.timer:SetFontObject(fonts.caption)
+    bar.timer:SetPoint("RIGHT", -7, 0)
+    bar.timer:SetJustifyH("RIGHT")
+    bar.label = bar:CreateFontString(nil, "OVERLAY")
+    bar.label:SetFontObject(fonts.body)
+    bar.label:SetPoint("LEFT", 7, 0)
+    bar.label:SetPoint("RIGHT", bar.timer, "LEFT", -10, 0)
+    bar.label:SetJustifyH("LEFT")
+    bar.label:SetWordWrap(false)
+    bar:Hide()
+    bar:SetScript("OnUpdate", updateCastProgress)
+    frame:HookScript("OnHide", function() bar:Hide() end)
+    frame:HookScript("OnShow", trackCraftingCast)
+  end
 
   local targetBar = CreateFrame("Frame", nil, targetControls)
   targetBar:SetPoint("TOPLEFT", 13, -27)
@@ -2360,36 +2636,6 @@ local function createPlanner()
       updatingTarget = false
     end
   end)
-  frame:RegisterEvent("BAG_UPDATE_DELAYED")
-  frame:RegisterEvent("SKILL_LINES_CHANGED")
-  frame:RegisterEvent("CHAT_MSG_SKILL")
-  frame:RegisterEvent("TRADE_SKILL_LIST_UPDATE")
-  frame:RegisterEvent("TRADE_SKILL_DETAILS_UPDATE")
-  frame:RegisterEvent("TRADE_SKILL_ITEM_CRAFTED_RESULT")
-  frame:RegisterEvent("NEW_RECIPE_LEARNED")
-  frame:RegisterEvent("SPELLS_CHANGED")
-  frame:RegisterEvent("ITEM_DATA_LOAD_RESULT")
-  frame:RegisterEvent("GET_ITEM_INFO_RECEIVED")
-  frame:RegisterEvent("SPELL_DATA_LOAD_RESULT")
-  frame:RegisterEvent("BN_CONNECTED")
-  frame:RegisterEvent("BN_INFO_CHANGED")
-  frame:RegisterUnitEvent("UNIT_SPELL_HASTE", "player")
-  frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
-  frame:RegisterUnitEvent("UNIT_SPELLCAST_START", "player")
-  frame:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
-  local timeRefreshPending
-  local function scheduleCraftTimeRefresh()
-    if timeRefreshPending or not selectedPlan or not frame:IsShown() or debugSelected then return end
-    timeRefreshPending = true
-    C_Timer.After(0, function()
-      timeRefreshPending = nil
-      local guide = active and anchoredPlans[active]
-      if guide and guide.plan == selectedPlan and frame:IsShown() and not debugSelected then
-        guide.craftingTime = formatDuration(addon.GetCraftingMilliseconds(guide.plan))
-        frame.craftingTime:SetText("Est. crafting  |cfff7ead1" .. guide.craftingTime .. "|r")
-      end
-    end)
-  end
   local refreshPending
   local function scheduleRefresh()
     if refreshPending or not frame:IsShown() or debugSelected then return end
@@ -2399,6 +2645,7 @@ local function createPlanner()
       if frame:IsShown() and not debugSelected then showRoute(active, true) end
     end)
   end
+  addon.OnCraftHistoryChanged = scheduleRefresh
   addon.OnAcquisitionPricesChanged = scheduleRefresh
   local function refreshPrices()
     if active and anchoredPlans[active] then anchoredPlans[active].checkPrices = true end
@@ -2424,84 +2671,7 @@ local function createPlanner()
   addon.OnLegacyRankChanged = function()
     if frame:IsShown() and active and not debugSelected then showRoute(active, true) end
   end
-  frame:SetScript("OnEvent", function(self, event, ...)
-    if event == "UNIT_SPELL_HASTE" or event == "PLAYER_EQUIPMENT_CHANGED" then
-      scheduleCraftTimeRefresh()
-      return
-    end
-    if event == "ITEM_DATA_LOAD_RESULT" or event == "GET_ITEM_INFO_RECEIVED" or event == "SPELL_DATA_LOAD_RESULT" then
-      local id, success = ...
-      local isSpell = event == "SPELL_DATA_LOAD_RESULT"
-      addon.RefreshHoveredRecipe(isSpell, id, success)
-      if isSpell and success and selectedPlan and selectedPlan.pendingCastTimes and selectedPlan.pendingCastTimes[id] then
-        scheduleCraftTimeRefresh()
-      end
-      local refreshName = isSpell and pendingPathNames[id]
-      if refreshName then pendingPathNames[id] = nil end
-      local refreshIcon = addon.IconDataReady(isSpell, id, success)
-      if refreshIcon or (refreshName and success ~= false) then
-        for row in pairs(iconRows) do
-          if (isSpell and row.iconSpellID == id) or (not isSpell and row.iconItemID == id) then
-            if refreshIcon then paintIcon(row) end
-            if refreshName and row.optionID and row:IsShown() and row:GetParent():IsShown() then
-              if paintPathName(row) then frame.requestRowLayout() end
-            end
-          end
-        end
-      end
-      return
-    end
-    if event == "UNIT_SPELLCAST_START" then
-      trackCraftingCast(self)
-      return
-    end
-    if event == "UNIT_SPELLCAST_SUCCEEDED" then
-      local cast = self.craftingCast
-      local _, castID = ...
-      if not cast or cast.finished or (issecretvalue and issecretvalue(castID)) or castID ~= cast.id then return end
-      cast.finished = true
-      local made = cast.guide.made
-      made[cast.step] = (made[cast.step] or 0) + 1
-      local plan = cast.guide.plan
-      for group, option in pairs(cast.paths) do
-        if plan.source.selectedPaths[group] == option then
-          plan.startedPaths[group] = option
-        end
-      end
-      local elapsed = GetTime() * 1000 - cast.startTime
-      if elapsed > 0 and self:IsShown() and not debugSelected and anchoredPlans[active] == cast.guide then
-        showCraftingFeedback(self, elapsed)
-      end
-      if not cast.step.prep and next(cast.before) then
-        C_Timer.After(0.5, function()
-          if not self:IsShown() or debugSelected or anchoredPlans[active] ~= cast.guide then return end
-          local current = learnedProfessions()[professionSkillLines[cast.guide.plan.name]]
-          if not current or current.rank ~= cast.rank then return end
-          local getCount = C_Item and C_Item.GetItemCount or GetItemCount
-          if not getCount then return end
-          local losses = {}
-          for key, count in pairs(cast.before) do
-            local difference = count - (getCount(key, false) or 0)
-            if difference > 0 then losses[key] = difference end
-          end
-          showRoute(active, true)
-          showMaterialLosses(losses)
-        end)
-      end
-    end
-    if event == "BAG_UPDATE_DELAYED" and active and anchoredPlans[active] then
-      anchoredPlans[active].checkBags = true
-    end
-    if event == "NEW_RECIPE_LEARNED" or event == "TRADE_SKILL_LIST_UPDATE" then
-      for _, guide in pairs(anchoredPlans) do guide.refreshInputs = true end
-    end
-    if not self:IsShown() then return end
-    if event == "BN_CONNECTED" or event == "BN_INFO_CHANGED" then
-      refreshDebugTab(self)
-      return
-    end
-    scheduleRefresh()
-  end)
+  registerPlannerEvents(scheduleRefresh)
 
   local trainerTop = contentTop + targetControlsHeight + 10
   frame.trainerStatus = label(body, fonts.heading, 30, trainerTop, 1)
@@ -2536,6 +2706,10 @@ local function createPlanner()
   frame.estimateHeading:ClearAllPoints()
   frame.estimateHeading:SetJustifyH("RIGHT")
   frame.estimateHeading:SetText("Estimates")
+  frame.estimateHeading:SetWidth(math.ceil(frame.estimateHeading:GetUnboundedStringWidth()) + 1)
+  local checkWidth = frame.pickCheapest:GetWidth() + 3 + frame.pickCheapest.captionWidth
+  local headerWidth = stepColumns.recipe + recipeHeading:GetWidth() + 10 + checkWidth
+    + rowPadding + frame.estimateHeading:GetWidth() + rowPadding
   frame.emptySteps = label(stepPanel, fonts.body, stepInset + stepColumns.skill, stepScrollTop + 8, 295)
   frame.emptySteps:SetText("No recipes for this skill range.")
   frame.stepScroll, frame.stepContent = scrollArea(stepPanel, stepInset, stepScrollTop, 1, 1)
@@ -2844,12 +3018,20 @@ local function createPlanner()
   end
 
   local layoutDirty, layoutScheduled
-  local lastWidth, lastHeight, lastTrainerHeight
+  local lastWidth, lastHeight, lastTrainerHeight, lastCastSpace
   local function layoutPanels(_, width, height)
     local locations = frame.trainerLocations
     if locations:GetWidth() ~= width - 60 then layoutRankLocations(locations, width - 60) end
     local trainerHeight = math.max(20, locations:GetHeight())
-    if width == lastWidth and height == lastHeight and trainerHeight == lastTrainerHeight then return end
+    local castSpace = frame.castBar:IsShown() and frame.castBar:GetHeight() + 5 or 0
+    if castSpace ~= lastCastSpace then
+      targetControls:SetHeight(targetControlsHeight + castSpace)
+      body:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -castSpace)
+      cappedBanner:SetPoint("TOP", 0, -(targetControlsHeight + castSpace + 14))
+    elseif width == lastWidth and height == lastHeight and trainerHeight == lastTrainerHeight then
+      return
+    end
+    lastCastSpace = castSpace
     lastWidth, lastHeight, lastTrainerHeight, layoutDirty = width, height, trainerHeight, true
     local contentWidth = width - panelSizing.outer
     panelTop = trainerTop + 29 + trainerHeight
@@ -2857,14 +3039,20 @@ local function createPlanner()
     rightPanel:SetPoint("TOPRIGHT", -18, -panelTop)
     local itemWidth = math.max(panelSizing.shoppingMin, math.floor(contentWidth * panelSizing.shoppingShare))
     local stepWidth = contentWidth - panelSizing.gap - itemWidth
-    local panelHeight = height - panelTop - footer:GetHeight() - 17
+    local panelHeight = height - castSpace - panelTop - footer:GetHeight() - 17
     stepPanel:SetSize(stepWidth, panelHeight)
     rightPanel:SetSize(itemWidth, panelHeight)
     local recipeWidth = stepWidth - panelSizing.guideInsets
-    local inline = recipeWidth >= inlineGuideWidth()
-    local headerTop = inline and stepHeaderTop or stepHeaderTop + 20
-    local scrollTop = inline and stepScrollTop or stepScrollTop + 20
-    frame.estimateHeading:SetPoint("TOPRIGHT", frame.stepScroll, "TOPRIGHT", -rowPadding, scrollTop - headerTop)
+    local scrollTop = stepScrollTop
+    frame.pickCheapest:ClearAllPoints()
+    if recipeWidth >= headerWidth then
+      frame.pickCheapest:SetPoint("LEFT", recipeHeading, "RIGHT", 10, 0)
+    else
+      local checkLeft = math.max(0, math.min(stepColumns.recipe, recipeWidth - checkWidth - rowPadding))
+      frame.pickCheapest:SetPoint("TOPLEFT", stepInset + checkLeft, -stepHeaderTop - 19)
+      scrollTop = scrollTop + frame.pickCheapest:GetHeight()
+    end
+    frame.estimateHeading:SetPoint("TOPRIGHT", frame.stepScroll, "TOPRIGHT", -rowPadding, scrollTop - stepHeaderTop)
     columnRule:SetPoint("TOPLEFT", stepInset, -scrollTop + 4)
     columnRule:SetPoint("TOPRIGHT", -12, -scrollTop + 4)
     frame.emptySteps:SetPoint("TOPLEFT", stepInset + stepColumns.skill, -scrollTop - 8)
@@ -2888,6 +3076,12 @@ local function createPlanner()
       end)
     end
   end
+  local function layoutCastSpace()
+    layoutPanels(frame, frame:GetSize())
+    if layoutDirty then frame.requestRowLayout() end
+  end
+  frame.castBar:SetScript("OnShow", layoutCastSpace)
+  frame.castBar:SetScript("OnHide", layoutCastSpace)
   frame:SetScript("OnSizeChanged", function(self, width, height)
     layoutPanels(self, width, height)
     if layoutDirty then frame.requestRowLayout() end
@@ -2924,6 +3118,11 @@ local function ensurePlanner()
   if not frame then
     if type(ForeverProfessionPlannerSettings) ~= "table" then ForeverProfessionPlannerSettings = {} end
     settings = ForeverProfessionPlannerSettings
+    if not settings.compactWidthMigrated then
+      local width = tonumber(settings.windowWidth)
+      if width then settings.windowWidth = math.floor(width * 0.8 + 0.5) end
+      settings.compactWidthMigrated = true
+    end
     settings.routeSource, settings.useBrokerRoute, settings.skipWool = nil, nil, nil
     settings.overtimeRank = nil
     settings.pickCheapest = settings.pickCheapest ~= false
@@ -2996,7 +3195,7 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_Professions", function()
   local professions = ProfessionsFrame
   if not professions or not professions.ProfessionsOverviewTab then return end
 
-  local launcher = createSideTab(professions, plannerIcon, function(tab)
+  local launcher = createSideTab(professions, nil, function(tab)
     ensurePlanner()
     setPlannerSize(professions, tonumber(settings.windowWidth), tonumber(settings.windowHeight))
 
@@ -3011,6 +3210,11 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_Professions", function()
     end
     showPlanner(active)
   end)
+  launcher.Icon:SetColorTexture(unpack(colors.window))
+  local initials = launcher:CreateFontString(nil, "ARTWORK")
+  initials:SetFontObject(fonts.title)
+  initials:SetPoint("CENTER", launcher.Icon, "CENTER")
+  initials:SetText("FPT")
   launcher.tooltipText = plannerTitle
   launcher.smartNavigationIgnored = true
 

@@ -197,7 +197,7 @@ function UnitFactionGroup() return "Alliance" end
 function GetTime() return wow.now end
 function UnitCastingInfo()
   local cast = wow.cast
-  if cast then return cast.name, nil, nil, cast.startTime, cast.endTime, true, cast.id, nil, cast.spellID end
+  if cast then return cast.name, nil, nil, cast.startTime, cast.endTime, cast.tradeSkill ~= false, cast.id, nil, cast.spellID end
 end
 function GetProfessions()
   return wow.professions[1] and 1, wow.professions[2] and 2, wow.professions[3] and 3,
